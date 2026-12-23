@@ -5,12 +5,18 @@ import { RealPhoto, type PhotoId } from '../components/RealPhoto';
 import {
   ApiFloatingStage,
   CheckoutFloatingStage,
-  HeroFloatingStage,
   StoreFloatingVisual,
 } from '../components/FloatingProductStages';
+import {
+  BankMarqueeWall78,
+  KiPayArtisticHero,
+  KiPayDashboardFeature,
+  KiPayQrGatewayFeature,
+  KiPaySpotlightAndBankOrbit,
+} from '../components/KiPayEditorialArt';
 import { Reveal } from '../components/Reveal';
 import { SeoHead } from '../components/SeoHead';
-import { FEATURED_BANKS, REAL_BANKS_META, REAL_PLATFORMS } from '../data/realEcosystem';
+import { FEATURED_BANKS, REAL_PLATFORMS } from '../data/realEcosystem';
 
 const LIVE_BANKS = FEATURED_BANKS.slice(0, 6);
 const INTEGRATIONS_PREVIEW = REAL_PLATFORMS.slice(0, 10);
@@ -72,8 +78,6 @@ export function HomePage() {
   const [selectedBankCode, setSelectedBankCode] = useState(LIVE_BANKS[0]?.code ?? 'VCB');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  const marqueeBanks = FEATURED_BANKS.slice(0, 14);
-  const row1 = [...marqueeBanks, ...marqueeBanks];
   const currentBank = LIVE_BANKS.find((b) => b.code === selectedBankCode) ?? LIVE_BANKS[0];
   const liveQrUrl = `https://img.vietqr.io/image/${currentBank.bin}-0000000000-compact2.png?amount=200000&addInfo=KIPAY&accountName=KIPAY`;
 
@@ -85,96 +89,19 @@ export function HomePage() {
         path="/"
       />
 
-      {/* 1. HERO: 3-COLOR BRAND PALETTE — FRAMELESS MULTI-SCREEN FLOATING STAGE (ZERO BOX BACKGROUND) */}
-      <section className="relative overflow-x-clip bg-gradient-to-b from-white via-[#FAF7F2] to-[#F5EFE7] pt-8 pb-20 sm:pt-12 lg:pt-14 lg:pb-28">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-32 bottom-0 bg-[radial-gradient(680px_480px_at_82%_42%,rgba(20,86,198,0.10),transparent_65%),radial-gradient(560px_440px_at_18%_78%,rgba(242,101,34,0.09),transparent_65%)]"
-        />
-        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="min-w-0 lg:col-span-8">
-              <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-5xl lg:text-[60px]">
-                Thanh toán nhanh gọn
-                <span className="mt-1 block text-[#1456C6]">Tiền về thẳng ngân hàng</span>
-              </h1>
-            </div>
+      {/* 1. BESPOKE ARTISTIC HERO (MẦM-INSPIRED FULL-BLEED SAND CANVAS + STEPPED VIETNAM MOSAIC + 4-CELL BAR) */}
+      <KiPayArtisticHero />
 
-            <div className="min-w-0 lg:col-span-4 lg:pb-1">
-              <p className="text-[15px] leading-relaxed text-[#4A5568]">
-                Khách quét mã là xong, cửa hàng nhận tiền ngay
-              </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Link
-                  to="/vietqr"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1456C6] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
-                >
-                  Thử tạo mã QR
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/ngan-hang"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0B1F3A] shadow-sm transition-colors hover:bg-[#E8DDD0]"
-                >
-                  Xem ngân hàng
-                </Link>
-              </div>
-            </div>
-          </div>
+      {/* 2. INTERACTIVE REAL-MERCHANT BANNER + ORBITING OFFICIAL BANK EMBLEM RING */}
+      <KiPaySpotlightAndBankOrbit />
 
-          {/* 4 Separate Frameless Floating KiPay Screens — Zero Box, Zero Clipping */}
-          <HeroFloatingStage />
-        </div>
-      </section>
+      {/* 3. EDITORIAL FLOATING PHONE + BESPOKE KIPAY GRAPHIC ORNAMENTS ON CLEAN WHITE */}
+      <KiPayQrGatewayFeature />
 
-      {/* 2. OFFICIAL VIETNAMESE BANKS RIBBON — SINGLE-LINE HEADING */}
-      <section className="bg-white py-16 lg:py-22">
-        <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-3 px-5 sm:flex-row sm:items-end sm:px-8">
-          <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0B1F3A] sm:text-3xl lg:text-[36px]">
-            Hỗ trợ {REAL_BANKS_META.totalInRegistry} ngân hàng Việt Nam
-          </h2>
-          <Link
-            to="/ngan-hang"
-            className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6] hover:text-[#F26522]"
-          >
-            Xem danh sách ngân hàng
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+      {/* 4. 3-ROW ALTERNATING MARQUEE WALL OF ALL 78 OFFICIAL VIETNAMESE BANKS */}
+      <BankMarqueeWall78 />
 
-        <div className="relative mt-9 overflow-hidden py-4">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-36"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-36"
-          />
-
-          <div className="animate-logo-glide items-center gap-12 sm:gap-16">
-            {row1.map((bank, i) => (
-              <Link
-                key={`${bank.code}-a-${i}`}
-                to={`/ngan-hang/${bank.code.toLowerCase()}`}
-                className="shrink-0 transition-transform duration-200 hover:scale-105"
-                title={bank.shortName}
-              >
-                <img
-                  src={bank.logoPath}
-                  alt={bank.shortName}
-                  width={96}
-                  height={36}
-                  decoding="async"
-                  className="h-9 w-auto object-contain sm:h-11"
-                />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. REAL HUMAN HAND HOLDING IPHONE WITH REAL KIPAY APP — SUNLIT CINEMA BAND */}
+      {/* 5. REAL HUMAN HAND HOLDING IPHONE WITH REAL KIPAY APP — SUNLIT CINEMA BAND */}
       <section className="bg-[#F5EFE7] py-24 lg:py-32">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -208,7 +135,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. ESPRESSO BROWN FRAMELESS FLOATING PAYMENT METHODS STAGE (ZERO INNER BOX) */}
+      {/* 6. ESPRESSO BROWN FRAMELESS FLOATING PAYMENT METHODS STAGE + BESPOKE GEOMETRIC ACCENTS */}
       <section className="relative overflow-x-clip bg-[#1F1611] py-24 text-white lg:py-32">
         <div
           aria-hidden="true"
@@ -239,7 +166,10 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. DEEP OBSIDIAN SEAMLESS 3D PHONE SHOWCASE */}
+      {/* 7. EDITORIAL MERCHANT DASHBOARD FEATURE OVER BESPOKE KIPAY GRAPHIC ORNAMENTS */}
+      <KiPayDashboardFeature />
+
+      {/* 8. DEEP OBSIDIAN SEAMLESS 3D PHONE SHOWCASE */}
       <section className="bg-black py-24 text-white lg:py-32">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -271,7 +201,7 @@ export function HomePage() {
             <div className="min-w-0 lg:col-span-7">
               <RealPhoto
                 id="art-v5-phone-dark"
-                alt="Tay cầm điện thoại hiển thị trang thanh toán KiPay nổi bật trong nền tối"
+                alt="Tay cầm điện thoại hiển thị trang thanh toán thành công KiPay nổi bật trong nền tối"
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="mx-auto aspect-[4/3] w-full max-w-3xl object-contain"
               />
@@ -280,7 +210,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 6. REAL-LIFE STORES + REAL KIPAY SCREENS (HUMAN + SPACE + PRODUCT) — 1-LINE HEADING */}
+      {/* 9. REAL-LIFE STORES + SEPARATE FLOATING KIPAY SCREENS */}
       <section className="bg-white py-24 lg:py-32">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -301,7 +231,6 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* Large Heroic Cafe + Independent Floating KiPay Phone & Paid Confirmation */}
           <Reveal>
             <Link
               to={STORE_SCENES[0].to}
@@ -324,7 +253,6 @@ export function HomePage() {
             </Link>
           </Reveal>
 
-          {/* 2 Side-by-Side Real Restaurant & Fashion Store Scenes with Separate Floating KiPay UI */}
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {STORE_SCENES.slice(1).map((scene) => (
               <Link
@@ -350,7 +278,6 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Additional Visual Pair: Hotel & E-Commerce Warehouse with Separate Floating KiPay UI */}
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <Link
               to="/giai-phap/khach-san-homestay"
@@ -395,7 +322,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. WARM BROWN SEAMLESS STUDIO + INTERACTIVE BANK QR PREVIEW (EDGE-BLENDED, ZERO BOX) */}
+      {/* 10. WARM BROWN SEAMLESS STUDIO + INTERACTIVE BANK QR PREVIEW */}
       <section className="bg-gradient-to-b from-[#E5D7CC] via-[#EFE7E0] to-[#F7F3F0] py-24 lg:py-32">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -478,7 +405,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. DEEP LOGO NAVY (#0B1F3A) FRAMELESS FLOATING API + DASHBOARD STAGE (ZERO BOX) */}
+      {/* 11. DEEP LOGO NAVY FRAMELESS FLOATING API + DASHBOARD STAGE */}
       <section className="relative overflow-x-clip bg-[#0B1F3A] py-24 text-white lg:py-32">
         <div
           aria-hidden="true"
@@ -511,12 +438,10 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* 3 Separate Frameless Floating KiPay Screens (API v1 + Dashboard + Lookup) */}
           <Reveal>
             <ApiFloatingStage />
           </Reveal>
 
-          {/* Clean Official Tool Marks */}
           <div className="mt-10 flex flex-wrap items-center gap-3">
             {INTEGRATIONS_PREVIEW.map((p) => (
               <Link
@@ -534,7 +459,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 9. ULTRA-CLEAN MINIMAL Q&A — PLAIN VIETNAMESE, ZERO JARGON */}
+      {/* 12. MINIMAL Q&A */}
       <section className="bg-white py-24 lg:py-28">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
@@ -582,7 +507,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10. SAIGON TWILIGHT FULL-BLEED CLOSING STAGE */}
+      {/* 13. SAIGON TWILIGHT FULL-BLEED CLOSING STAGE */}
       <section className="bg-[#F5EFE7] px-5 py-20 sm:px-8 lg:py-28">
         <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-[30px] sm:rounded-[38px]">
           <RealPhoto

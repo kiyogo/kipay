@@ -151,9 +151,17 @@ export function MegaHeader() {
   const [activeMenu, setActiveMenu] = useState<MenuKey>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<MenuKey>('product');
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const { pathname } = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 28);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Close menus on route change
   useEffect(() => {
@@ -193,11 +201,15 @@ export function MegaHeader() {
 
   const currentMega = MEGA_MENUS.find((m) => m.key === activeMenu) ?? null;
 
+  const isHomeTop = pathname === '/' && !scrolled && !activeMenu && !mobileOpen;
+
   return (
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className="sticky top-0 z-50 bg-white/92 backdrop-blur-md"
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        isHomeTop ? 'bg-[#EDE2D3]/95 backdrop-blur-sm' : 'bg-white/95 backdrop-blur-md'
+      }`}
     >
       {/* WCAG 2.2 AA skip link */}
       <a

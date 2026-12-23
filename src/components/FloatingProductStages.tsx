@@ -150,6 +150,25 @@ export function CheckoutFloatingStage() {
   return (
     <div className="relative mt-14">
       <div className="relative h-[540px] w-full xl:h-[600px]">
+        {/* Custom KiPay dark-canvas geometric accent layer */}
+        <svg
+          viewBox="0 0 1280 580"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          fill="none"
+        >
+          <g fill="#F26522" opacity="0.45">
+            {[0, 1, 2, 3].map((r) =>
+              [0, 1, 2, 3, 4, 5].map((c) => (
+                <circle key={`${r}-${c}`} cx={720 + c * 18 + r * 6} cy={468 + r * 18} r="2.8" />
+              )),
+            )}
+          </g>
+          <circle cx="1156" cy="72" r="54" stroke="#1456C6" strokeWidth="3" opacity="0.7" />
+          <circle cx="1156" cy="72" r="28" stroke="#F26522" strokeWidth="3" opacity="0.85" />
+          <circle cx="54" cy="526" r="10" fill="#F26522" />
+        </svg>
+
         {/* Left: Mộc Linen full payment methods selector */}
         <div className="absolute top-[22px] left-0 z-10 w-[58%] -rotate-[4deg] overflow-hidden rounded-[24px] bg-white shadow-[0_46px_96px_-18px_rgba(0,0,0,0.68)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:-rotate-[1.5deg] hover:scale-[1.02]">
           <RealPhoto
@@ -219,6 +238,25 @@ export function ApiFloatingStage() {
   return (
     <div className="relative mt-14">
       <div className="relative h-[570px] w-full xl:h-[630px]">
+        {/* Custom KiPay navy-canvas geometric accent layer */}
+        <svg
+          viewBox="0 0 1280 600"
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          fill="none"
+        >
+          <path d="M980 20H1164L1142 54H958L980 20Z" fill="#1456C6" opacity="0.48" />
+          <path d="M1018 70H1180L1162 98H1000L1018 70Z" fill="#F26522" opacity="0.65" />
+          <g fill="#60A5FA" opacity="0.4">
+            {[0, 1, 2, 3].map((r) =>
+              [0, 1, 2, 3, 4].map((c) => (
+                <circle key={`${r}-${c}`} cx={520 + c * 18 + r * 6} cy={518 + r * 18} r="2.8" />
+              )),
+            )}
+          </g>
+          <circle cx="1220" cy="112" r="10" fill="#F26522" />
+        </svg>
+
         {/* Top-left: Real KiPay Developer API v1 */}
         <div className="absolute top-[6px] left-0 z-10 w-[55%] -rotate-[3.5deg] overflow-hidden rounded-[22px] bg-white shadow-[0_46px_96px_-18px_rgba(0,0,0,0.62)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:-rotate-[1deg] hover:scale-[1.02]">
           <RealPhoto

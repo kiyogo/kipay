@@ -47,13 +47,60 @@
   }
 }
 
+@keyframes logo-glide-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes orbit-cw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-ccw {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
 .animate-logo-glide {
   display: flex;
   width: max-content;
-  animation: logo-glide 46s linear infinite;
+  animation: logo-glide 56s linear infinite;
 }
 
-.animate-logo-glide:hover {
+.animate-logo-glide-reverse {
+  display: flex;
+  width: max-content;
+  animation: logo-glide-reverse 62s linear infinite;
+}
+
+.animate-logo-glide:hover,
+.animate-logo-glide-reverse:hover {
+  animation-play-state: paused;
+}
+
+.animate-orbit-cw {
+  animation: orbit-cw 44s linear infinite;
+}
+
+.animate-orbit-ccw {
+  animation: orbit-ccw 44s linear infinite;
+}
+
+.orbit-wrap:hover .animate-orbit-cw,
+.orbit-wrap:hover .animate-orbit-ccw {
   animation-play-state: paused;
 }
 
@@ -83,11 +130,16 @@
   html {
     scroll-behavior: auto !important;
   }
-  .animate-logo-glide {
+  .animate-logo-glide,
+  .animate-logo-glide-reverse {
     animation: none !important;
     flex-wrap: wrap;
     width: auto;
     justify-content: center;
+  }
+  .animate-orbit-cw,
+  .animate-orbit-ccw {
+    animation: none !important;
   }
   .reveal-base {
     opacity: 1 !important;
