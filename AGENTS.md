@@ -25,7 +25,7 @@ Quy tắc làm việc và triển khai cho dự án **kipay** (`https://github.c
   - Đồng bộ đúng thư mục website `kipay.vn`, không chạm vào các website khác trong `/www/wwwroot/`.
   - Giữ nguyên cấu hình vhost/SSL/reverse proxy do aaPanel quản lý; chỉ sửa hoặc reload dịch vụ liên quan khi cần.
   - Đảm bảo quyền sở hữu file phù hợp với aaPanel (thường là `www:www` hoặc user chạy ứng dụng tương ứng).
-  - Kiểm tra site đã tồn tại trong aaPanel trước khi deploy lần đầu (tính đến thời điểm tạo file này, `/www/wwwroot/kipay.vn` và vhost `kipay.vn` chưa được tạo trên server).
+  - Site `kipay.vn` đã được tạo chuẩn trong aaPanel (`siteId: 77`, webroot `/www/wwwroot/kipay.vn`, rewrite SPA tại `/www/server/panel/vhost/rewrite/kipay.vn.conf`). Khi đồng bộ chỉ cập nhật nội dung `dist/` vào `/www/wwwroot/kipay.vn` (giữ nguyên `.user.ini` / `.htaccess` / `.well-known`).
 
 ## 4. Quy trình chuẩn mỗi lần thay đổi
 
