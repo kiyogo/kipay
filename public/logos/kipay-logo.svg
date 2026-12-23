@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 3 108 32" fill="none" role="img" aria-label="kipay">
+  <path d="M11.2 8.2H27.2C28.7 8.2 29.7 9.8 29 11.1L26.1 16.4C25.7 17.1 24.9 17.6 24.1 17.6H8.1C6.6 17.6 5.6 16 6.3 14.7L9.2 9.4C9.6 8.7 10.4 8.2 11.2 8.2Z" fill="#1456C6"/>
+  <path d="M5.9 19.4H21.9C23.4 19.4 24.4 21 23.7 22.3L20.8 27.6C20.4 28.3 19.6 28.8 18.8 28.8H2.8C1.3 28.8 0.3 27.2 1 25.9L3.9 20.6C4.3 19.9 5.1 19.4 5.9 19.4Z" fill="#0B1F3A"/>
+  <text x="37" y="26.5" fill="#0B1F3A" font-family="'Be Vietnam Pro', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-weight="800" font-size="26" letter-spacing="-0.04em">ki<tspan fill="#1456C6">pay</tspan></text>
+</svg>

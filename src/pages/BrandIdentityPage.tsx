@@ -5,10 +5,10 @@ import { KiPayLogo } from '../components/KiPayLogo';
 import { RealPhoto } from '../components/RealPhoto';
 
 const PALETTE = [
-  { name: 'Trắng sứ', hex: '#FFFFFF', role: 'Nền chính thoáng đãng', darkText: true },
-  { name: 'Đá ấm biên tập', hex: '#F6F4EF', role: 'Bề mặt phân tầng nhẹ, không cần viền', darkText: true },
-  { name: 'Mực đen Obsidian', hex: '#111318', role: 'Tiêu đề, nút hành động chính, vùng kỹ thuật', darkText: false },
-  { name: 'Đỏ cam KiPay', hex: '#E8432E', role: 'Điểm nhấn thương hiệu tiết chế, khác biệt xanh lá/xanh dương', darkText: false },
+  { name: 'Xanh KiPay', hex: '#1456C6', role: 'Màu xanh chính từ logo KiPay và nút hành động', darkText: false },
+  { name: 'Xanh đậm KiPay', hex: '#0B1F3A', role: 'Chữ tiêu đề, chân trang và khu vực nền sâu', darkText: false },
+  { name: 'Nâu kem ấm', hex: '#F5EFE7', role: 'Nền ấm thân thiện kết hợp nâu cà phê đậm #1F1611', darkText: true },
+  { name: 'Cam năng lượng', hex: '#F26522', role: 'Điểm nhấn nổi bật tạo sức sống cho giao diện', darkText: false },
 ];
 
 export function BrandIdentityPage() {
@@ -34,35 +34,33 @@ export function BrandIdentityPage() {
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="font-mono text-xs text-[#E8432E]">Brand System · kipay.vn</p>
-        <h1 className="mt-3 max-w-2xl text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl">
-          Nhận diện thương hiệu KiPay.
+        <h1 className="text-4xl font-bold tracking-tight text-[#0B1F3A] sm:text-5xl">
+          Nhận diện thương hiệu KiPay
         </h1>
-        <p className="mt-4 max-w-xl text-base text-[#4F5664]">
-          Ngôn ngữ thị giác tối giản, đề cao hình ảnh thực tế và bảng màu ấm khác biệt với nhóm màu
-          xanh lá / xanh dương quen thuộc trên thị trường thanh toán Việt Nam.
+        <p className="mt-4 max-w-xl text-base text-[#4A5568]">
+          Kết hợp hài hòa ba sắc thái chính gồm xanh dương logo KiPay, nâu ấm và điểm nhấn cam rực rõ ràng
         </p>
 
         {/* Light & Dark Logo Specimens */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[32px] bg-[#F6F4EF] p-10">
+          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[32px] bg-[#F5EFE7] p-10">
             <KiPayLogo size="lg" />
-            <p className="mt-6 font-mono text-xs text-[#4F5664]">Phiên bản trên nền sáng</p>
+            <p className="mt-6 text-xs text-[#4A5568]">Logo chính thức trên nền sáng</p>
           </div>
-          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[32px] bg-[#111318] p-10">
+          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[32px] bg-[#0B1F3A] p-10">
             <KiPayLogo dark size="lg" />
-            <p className="mt-6 font-mono text-xs text-white/65">Phiên bản trên nền tối</p>
+            <p className="mt-6 text-xs text-white/70">Logo chính thức trên nền tối</p>
           </div>
         </div>
 
         <div className="mt-5">
           <a
-            href="/favicon.svg"
-            download="kipay-mark.svg"
-            className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[#E8432E]"
+            href="/logos/kipay-logo.svg"
+            download="kipay-logo.svg"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1456C6] px-6 py-3 text-xs font-semibold text-white hover:bg-[#F26522]"
           >
             <Download className="h-3.5 w-3.5" />
-            Tải biểu tượng SVG (kipay-mark.svg)
+            Tải logo chính thức (kipay-logo.svg)
           </a>
         </div>
 

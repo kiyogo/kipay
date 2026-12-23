@@ -166,5 +166,68 @@
     "fallback": "/images/opt/art-vn-cafe-counter-1280w.webp",
     "avifSrcSet": "/images/opt/art-vn-cafe-counter-640w.avif 640w, /images/opt/art-vn-cafe-counter-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/art-vn-cafe-counter-640w.webp 640w, /images/opt/art-vn-cafe-counter-1280w.webp 1280w"
+  },
+  "art-v5-phone-sunlit": {
+    "width": 1400,
+    "height": 788,
+    "fallback": "/images/opt/art-v5-phone-sunlit-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-phone-sunlit-640w.avif 640w, /images/opt/art-v5-phone-sunlit-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-phone-sunlit-640w.webp 640w, /images/opt/art-v5-phone-sunlit-1280w.webp 1280w"
+  },
+  "art-v5-phone-dark": {
+    "width": 1080,
+    "height": 720,
+    "fallback": "/images/opt/art-v5-phone-dark-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-phone-dark-640w.avif 640w, /images/opt/art-v5-phone-dark-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-phone-dark-640w.webp 640w, /images/opt/art-v5-phone-dark-1280w.webp 1280w"
+  },
+  "art-v5-phone-brown": {
+    "width": 1400,
+    "height": 788,
+    "fallback": "/images/opt/art-v5-phone-brown-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-phone-brown-640w.avif 640w, /images/opt/art-v5-phone-brown-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-phone-brown-640w.webp 640w, /images/opt/art-v5-phone-brown-1280w.webp 1280w"
+  },
+  "art-v5-hero-sepay-fan": {
+    "width": 1440,
+    "height": 860,
+    "fallback": "/images/opt/art-v5-hero-sepay-fan-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-hero-sepay-fan-640w.avif 640w, /images/opt/art-v5-hero-sepay-fan-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-hero-sepay-fan-640w.webp 640w, /images/opt/art-v5-hero-sepay-fan-1280w.webp 1280w"
+  },
+  "art-v5-diagonal-checkout": {
+    "width": 1400,
+    "height": 820,
+    "fallback": "/images/opt/art-v5-diagonal-checkout-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-diagonal-checkout-640w.avif 640w, /images/opt/art-v5-diagonal-checkout-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-diagonal-checkout-640w.webp 640w, /images/opt/art-v5-diagonal-checkout-1280w.webp 1280w"
+  },
+  "art-v5-cafe-human-kipay": {
+    "width": 1400,
+    "height": 820,
+    "fallback": "/images/opt/art-v5-cafe-human-kipay-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-cafe-human-kipay-640w.avif 640w, /images/opt/art-v5-cafe-human-kipay-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-cafe-human-kipay-640w.webp 640w, /images/opt/art-v5-cafe-human-kipay-1280w.webp 1280w"
+  },
+  "art-v5-restaurant-kipay": {
+    "width": 1400,
+    "height": 860,
+    "fallback": "/images/opt/art-v5-restaurant-kipay-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-restaurant-kipay-640w.avif 640w, /images/opt/art-v5-restaurant-kipay-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-restaurant-kipay-640w.webp 640w, /images/opt/art-v5-restaurant-kipay-1280w.webp 1280w"
+  },
+  "art-v5-shop-kipay": {
+    "width": 1400,
+    "height": 860,
+    "fallback": "/images/opt/art-v5-shop-kipay-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-shop-kipay-640w.avif 640w, /images/opt/art-v5-shop-kipay-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-shop-kipay-640w.webp 640w, /images/opt/art-v5-shop-kipay-1280w.webp 1280w"
+  },
+  "art-v5-api-diagonal": {
+    "width": 1400,
+    "height": 820,
+    "fallback": "/images/opt/art-v5-api-diagonal-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-api-diagonal-640w.avif 640w, /images/opt/art-v5-api-diagonal-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-api-diagonal-640w.webp 640w, /images/opt/art-v5-api-diagonal-1280w.webp 1280w"
   }
 }

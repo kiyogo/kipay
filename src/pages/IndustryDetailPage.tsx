@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
 import { INDUSTRY_PAGES } from '../data/siteCatalog';
@@ -301,18 +301,10 @@ export function IndustryDetailPage() {
               <div className="flex items-center gap-4">
                 <Link
                   to={`/vietqr?bank=${primaryBank.code}`}
-                  className="inline-flex items-center gap-1 font-semibold text-[#E8432E] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1456C6] hover:text-[#F26522]"
                 >
-                  Tùy chỉnh trong Studio <ArrowRight className="h-3.5 w-3.5" />
+                  Tùy chỉnh mã thanh toán <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-                <a
-                  href={sampleQrUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#111318]"
-                >
-                  Ảnh gốc <ExternalLink className="h-3 w-3" />
-                </a>
               </div>
             </div>
           </div>

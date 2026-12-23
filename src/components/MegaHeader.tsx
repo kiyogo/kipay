@@ -48,10 +48,10 @@ const MEGA_MENUS: MegaGroup[] = [
     ],
     spotlight: {
       to: '/vietqr',
-      title: 'Thử VietQR Studio',
-      sub: 'Chọn ngân hàng, xem ảnh QR thật ngay lập tức.',
-      photo: 'art-hero-iphone-vietqr',
-      alt: 'Tay cầm iPhone hiển thị mã VietQR chuẩn NAPAS 247',
+      title: 'Tạo mã thanh toán',
+      sub: 'Chọn ngân hàng và xem mẫu mã QR ngay',
+      photo: 'art-v5-hero-sepay-fan',
+      alt: 'Giao diện thanh toán thực tế của KiPay',
     },
   },
   {
@@ -59,23 +59,23 @@ const MEGA_MENUS: MegaGroup[] = [
     label: 'Giải pháp',
     columns: [
       {
-        heading: 'F&B & Dịch vụ trực tiếp',
+        heading: 'Cửa hàng và dịch vụ',
         links: [
           { to: '/giai-phap/quan-ca-phe', label: 'Quán cà phê' },
-          { to: '/giai-phap/nha-hang', label: 'Nhà hàng & Ẩm thực' },
+          { to: '/giai-phap/nha-hang', label: 'Nhà hàng và quán ăn' },
           { to: '/giai-phap/cua-hang-ban-le', label: 'Cửa hàng bán lẻ' },
           { to: '/giai-phap/thoi-trang', label: 'Cửa hàng thời trang' },
-          { to: '/giai-phap/spa-lam-dep', label: 'Spa & Làm đẹp' },
+          { to: '/giai-phap/spa-lam-dep', label: 'Spa và làm đẹp' },
         ],
       },
       {
-        heading: 'Trực tuyến & Doanh nghiệp',
+        heading: 'Trực tuyến và doanh nghiệp',
         links: [
-          { to: '/giai-phap/thuong-mai-dien-tu', label: 'Thương mại điện tử' },
-          { to: '/giai-phap/khach-san-homestay', label: 'Khách sạn & Lưu trú' },
-          { to: '/giai-phap/giao-duc-dao-tao', label: 'Giáo dục & Đào tạo' },
-          { to: '/giai-phap/logistics-van-tai', label: 'Logistics & Vận tải' },
-          { to: '/giai-phap/phan-mem-saas', label: 'Phần mềm SaaS & Dịch vụ số' },
+          { to: '/giai-phap/thuong-mai-dien-tu', label: 'Bán hàng trực tuyến' },
+          { to: '/giai-phap/khach-san-homestay', label: 'Khách sạn và lưu trú' },
+          { to: '/giai-phap/giao-duc-dao-tao', label: 'Giáo dục và đào tạo' },
+          { to: '/giai-phap/logistics-van-tai', label: 'Giao nhận và vận tải' },
+          { to: '/giai-phap/phan-mem-saas', label: 'Phần mềm và dịch vụ số' },
         ],
       },
     ],
@@ -260,9 +260,9 @@ export function MegaHeader() {
           </Link>
           <Link
             to="/vietqr"
-            className="whitespace-nowrap rounded-full bg-[#111318] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+            className="whitespace-nowrap rounded-full bg-[#1456C6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
           >
-            VietQR Studio
+            Tạo mã QR
           </Link>
         </div>
 
@@ -413,9 +413,9 @@ export function MegaHeader() {
 
             <Link
               to="/vietqr"
-              className="mt-4 inline-flex w-full justify-center rounded-full bg-[#111318] px-6 py-3.5 text-sm font-semibold text-white"
+              className="mt-4 inline-flex w-full justify-center rounded-full bg-[#1456C6] px-6 py-3.5 text-sm font-semibold text-white"
             >
-              Mở VietQR Studio
+              Tạo mã QR
             </Link>
           </div>
         </div>

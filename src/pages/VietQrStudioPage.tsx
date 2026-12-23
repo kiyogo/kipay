@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Copy, ExternalLink } from 'lucide-react';
+import { Check, Copy } from 'lucide-react';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
 import { SeoHead } from '../components/SeoHead';
 import { FEATURED_BANKS, REAL_BANKS, type RealBank } from '../data/realEcosystem';
@@ -80,13 +80,11 @@ export function VietQrStudioPage() {
               <img src="/logos/napas247-official.svg" alt="NAPAS 247" width={78} height={16} className="h-3.5 w-auto" />
             </div>
 
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#111318]">
-              VietQR Studio.
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-[#0B1F3A]">
+              Tạo mã thanh toán
             </h1>
-            <p className="mt-2.5 text-sm text-[#4F5664]">
-              Tạo ảnh mã QR thật theo chuẩn công khai{' '}
-              <span className="font-mono text-[#111318]">img.vietqr.io</span> với đầy đủ{' '}
-              {REAL_BANKS.length} ngân hàng.
+            <p className="mt-2.5 text-sm text-[#4A5568]">
+              Chọn ngân hàng, nhập số tiền và xem ngay mẫu mã QR dành cho cửa hàng của bạn
             </p>
 
             <div className="mt-8">
@@ -224,20 +222,11 @@ export function VietQrStudioPage() {
               <button
                 type="button"
                 onClick={handleCopyUrl}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1456C6] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#F26522]"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-                {copied ? 'Đã chép link VietQR' : 'Sao chép URL ảnh'}
+                {copied ? 'Đã sao chép liên kết mã QR' : 'Sao chép liên kết mã QR'}
               </button>
-              <a
-                href={qrUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F6F4EF] px-5 py-2.5 text-xs font-semibold text-[#111318] hover:bg-[#EDE9E0]"
-              >
-                Mở ảnh gốc
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
             </div>
           </div>
 

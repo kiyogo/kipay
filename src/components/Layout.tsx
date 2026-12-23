@@ -29,17 +29,17 @@ export function Layout({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      {/* Clean, Factual, Zero-Fake-Certification Footer */}
-      <footer className="bg-[#111318] text-[#A2A8B4]">
+      {/* Clean Footer in Official Deep Logo Navy #0B1F3A */}
+      <footer className="bg-[#0B1F3A] text-[#B8C4D9]">
         <div className="mx-auto max-w-7xl px-5 pt-16 pb-12 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Link to="/" aria-label="KiPay Trang chủ">
                 <KiPayLogo dark />
               </Link>
-              <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#949AA7]">
-                Trang giới thiệu thương hiệu KiPay (<span className="font-mono text-white/85">kipay.vn</span>)
-                và tài liệu tham chiếu chuẩn VietQR / NAPAS 247 tại Việt Nam.
+              <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#A3B2CB]">
+                Trang giới thiệu thương hiệu KiPay và công cụ tạo mã thanh toán nhanh về thẳng ngân
+                hàng Việt Nam
               </p>
               <div className="mt-6 flex items-center gap-4">
                 <img

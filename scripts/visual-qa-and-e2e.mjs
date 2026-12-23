@@ -207,11 +207,11 @@ async function main() {
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Giải pháp' }).click();
   await page.waitForTimeout(250);
-  const megaOpen = await page.getByText('F&B & Dịch vụ trực tiếp').isVisible();
+  const megaOpen = await page.getByText('Cửa hàng và dịch vụ').isVisible();
   await page.screenshot({ path: 'visual-qa/laptop/mega-menu-open.png', fullPage: false });
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
-  const megaClosedByEsc = !(await page.getByText('F&B & Dịch vụ trực tiếp').isVisible());
+  const megaClosedByEsc = !(await page.getByText('Cửa hàng và dịch vụ').isVisible());
   report.interactions.megaMenu = { open: megaOpen, closedByEsc: megaClosedByEsc };
 
   // 3. Test Search, FAQ Accordion, Docs HMAC Tabs, Mobile Drawer
@@ -233,7 +233,7 @@ async function main() {
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Mở menu' }).click();
   await page.waitForTimeout(200);
-  const mobileDrawerVisible = await page.getByRole('link', { name: 'Mở VietQR Studio' }).first().isVisible();
+  const mobileDrawerVisible = await page.getByRole('link', { name: 'Tạo mã QR' }).first().isVisible();
   await page.screenshot({ path: 'visual-qa/mobile/mobile-drawer-open.png', fullPage: false });
   await page.getByRole('button', { name: 'Đóng menu' }).click();
   report.interactions.mobileDrawer = mobileDrawerVisible;

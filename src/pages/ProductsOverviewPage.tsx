@@ -53,8 +53,8 @@ export function ProductsOverviewPage() {
           <div className="min-w-0 lg:col-span-6">
             <div className="overflow-hidden rounded-[32px]">
               <RealPhoto
-                id="art-studio-phone-vietqr"
-                alt="Tay cầm điện thoại hiển thị mã thanh toán VietQR"
+                id="art-v5-diagonal-checkout"
+                alt="Giao diện thanh toán KiPay thực tế xếp nghiêng chéo"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[16/10] w-full object-cover"
