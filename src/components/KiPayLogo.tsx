@@ -3,9 +3,9 @@ export function KiPayLogo({
   size = 'md',
 }: {
   dark?: boolean;
-  size?: 'md' | 'lg';
+  size?: 'sm' | 'md' | 'lg';
 }) {
-  const heightCls = size === 'lg' ? 'h-10' : 'h-8';
+  const heightCls = size === 'lg' ? 'h-10' : size === 'sm' ? 'h-6' : 'h-8';
   return (
     <img
       src={dark ? '/logos/kipay-logo-dark.svg' : '/logos/kipay-logo.svg'}

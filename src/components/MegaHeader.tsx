@@ -50,8 +50,8 @@ const MEGA_MENUS: MegaGroup[] = [
       to: '/vietqr',
       title: 'Tạo mã thanh toán',
       sub: 'Chọn ngân hàng và xem mẫu mã QR ngay',
-      photo: 'art-v5-hero-sepay-fan',
-      alt: 'Giao diện thanh toán thực tế của KiPay',
+      photo: 'ui-dashboard',
+      alt: 'Bảng tổng quan cửa hàng KiPay',
     },
   },
   {
@@ -157,7 +157,7 @@ export function MegaHeader() {
   const { pathname } = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -201,31 +201,29 @@ export function MegaHeader() {
 
   const currentMega = MEGA_MENUS.find((m) => m.key === activeMenu) ?? null;
 
-  const isHomeTop = pathname === '/' && !scrolled && !activeMenu && !mobileOpen;
-
   return (
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
-        isHomeTop ? 'bg-[#EDE2D3]/95 backdrop-blur-sm' : 'bg-white/95 backdrop-blur-md'
+      className={`sticky top-0 z-50 border-b bg-[#F5EFE7]/95 backdrop-blur-md transition-colors duration-200 ${
+        scrolled || activeMenu || mobileOpen ? 'border-black/80' : 'border-transparent'
       }`}
     >
       {/* WCAG 2.2 AA skip link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#111318] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#0B1F3A] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         Bỏ qua tới nội dung chính
       </a>
 
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8">
         <Link to="/" aria-label="KiPay Trang chủ">
-          <KiPayLogo />
+          <KiPayLogo size="sm" />
         </Link>
 
         {/* Clean 5-item Desktop Navigation */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">
+        <nav className="hidden items-center gap-6 lg:flex" aria-label="Điều hướng chính">
           {MEGA_MENUS.map((item) => {
             const isOpen = activeMenu === item.key;
             return (
@@ -235,14 +233,14 @@ export function MegaHeader() {
                 aria-expanded={isOpen}
                 onMouseEnter={() => openMenu(item.key)}
                 onClick={() => setActiveMenu(isOpen ? null : item.key)}
-                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-2 text-sm font-medium transition-colors ${
-                  isOpen ? 'text-[#111318]' : 'text-[#4F5664] hover:text-[#111318]'
+                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors ${
+                  isOpen ? 'text-[#0B1F3A]' : 'text-[#3A271D] hover:text-[#1456C6]'
                 }`}
               >
                 {item.label}
                 <ChevronDown
                   className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-[#E8432E]' : ''
+                    isOpen ? 'rotate-180 text-[#F26522]' : ''
                   }`}
                 />
               </button>
@@ -252,8 +250,8 @@ export function MegaHeader() {
             to="/ve-kipay"
             onMouseEnter={() => setActiveMenu(null)}
             className={({ isActive }) =>
-              `whitespace-nowrap py-2 text-sm font-medium transition-colors ${
-                isActive ? 'font-semibold text-[#111318]' : 'text-[#4F5664] hover:text-[#111318]'
+              `whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors ${
+                isActive ? 'font-semibold text-[#0B1F3A]' : 'text-[#3A271D] hover:text-[#1456C6]'
               }`
             }
           >
@@ -261,18 +259,18 @@ export function MegaHeader() {
           </NavLink>
         </nav>
 
-        {/* Minimal Right Actions: Search + 1 Primary CTA */}
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* Minimal Right Actions: Search + 1 Slim Primary CTA */}
+        <div className="hidden items-center gap-2.5 lg:flex">
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm trên KiPay"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#4F5664] transition-colors hover:bg-[#F6F4EF] hover:text-[#111318]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#3A271D] transition-colors hover:bg-black/[0.06] hover:text-[#0B1F3A]"
           >
             <Search className="h-4 w-4" />
           </Link>
           <Link
             to="/vietqr"
-            className="whitespace-nowrap rounded-full bg-[#1456C6] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
+            className="whitespace-nowrap rounded-full bg-[#1456C6] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#F26522]"
           >
             Tạo mã QR
           </Link>
@@ -283,7 +281,7 @@ export function MegaHeader() {
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F6F4EF] text-[#111318]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#0B1F3A]"
           >
             <Search className="h-4 w-4" />
           </Link>
@@ -292,20 +290,20 @@ export function MegaHeader() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#F6F4EF] text-[#111318]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#0B1F3A]"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
-      {/* Desktop Mega Menu Panel — airy, zero link cards, 1 real editorial spotlight photo */}
+      {/* Desktop Mega Menu Panel — ABSOLUTE overlay so opening NEVER pushes page content down! */}
       {currentMega && (
         <div
           onMouseEnter={() => {
             if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
           }}
-          className="hidden bg-white shadow-[0_28px_60px_-24px_rgba(17,19,24,0.16)] lg:block"
+          className="absolute inset-x-0 top-full z-50 hidden border-b border-black/25 bg-[#F5EFE7] shadow-[0_28px_60px_-24px_rgba(11,31,58,0.22)] lg:block"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
             <div className="col-span-8 grid grid-cols-2 gap-10">
@@ -321,7 +319,7 @@ export function MegaHeader() {
                           to={link.to}
                           className="group block py-0.5 transition-colors"
                         >
-                          <span className="text-sm font-semibold text-[#111318] group-hover:text-[#E8432E]">
+                          <span className="text-sm font-semibold text-[#0B1F3A] group-hover:text-[#1456C6]">
                             {link.label}
                           </span>
                           {link.desc && (
@@ -341,7 +339,7 @@ export function MegaHeader() {
             <div className="col-span-4">
               <Link
                 to={currentMega.spotlight.to}
-                className="group block overflow-hidden rounded-3xl bg-[#F6F4EF]"
+                className="group block overflow-hidden rounded-3xl bg-white/85"
               >
                 <div className="overflow-hidden">
                   <RealPhoto
@@ -353,10 +351,10 @@ export function MegaHeader() {
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#111318] group-hover:text-[#E8432E]">
+                    <p className="text-sm font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
                       {currentMega.spotlight.title}
                     </p>
-                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-transform group-hover:translate-x-1 group-hover:text-[#E8432E]" />
+                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-transform group-hover:translate-x-1 group-hover:text-[#F26522]" />
                   </div>
                   <p className="mt-1 text-xs text-[#4F5664]">{currentMega.spotlight.sub}</p>
                 </div>
@@ -366,9 +364,9 @@ export function MegaHeader() {
         </div>
       )}
 
-      {/* Mobile Hierarchical Drawer (scroll-safe, no hover required) */}
+      {/* Mobile Hierarchical Drawer — ABSOLUTE overlay so opening NEVER pushes page down! */}
       {mobileOpen && (
-        <div className="max-h-[calc(100vh-5rem)] overflow-y-auto bg-white px-5 pt-2 pb-8 shadow-xl lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-black/15 bg-[#F5EFE7] px-5 pt-2 pb-8 shadow-xl lg:hidden">
           <div className="space-y-2">
             {MEGA_MENUS.map((group) => {
               const expanded = mobileGroup === group.key;
