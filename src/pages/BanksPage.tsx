@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, ExternalLink, Search } from 'lucide-react';
+import { RealPhoto } from '../components/RealPhoto';
+import { SeoHead } from '../components/SeoHead';
 import { REAL_BANKS, REAL_BANKS_META } from '../data/realEcosystem';
 
 type BankFilter = 'all' | 'transfer' | 'swift';
@@ -36,19 +38,28 @@ export function BanksPage() {
 
   return (
     <div className="bg-white py-14 lg:py-20">
+      <SeoHead
+        title={`Danh bạ ${REAL_BANKS_META.totalInRegistry} ngân hàng Việt Nam (BIN & SWIFT)`}
+        description="Tra cứu đầy đủ 78 ngân hàng và tổ chức thanh toán trong danh bạ công khai VietQR kèm logo chính thức, mã BIN 6 số và mã SWIFT."
+        path="/ngan-hang"
+        breadcrumbs={[
+          { name: 'Trang chủ', path: '/' },
+          { name: '78 Ngân hàng', path: '/ngan-hang' },
+        ]}
+      />
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        {/* Asymmetric Header with architectural photo accent */}
         <div className="grid items-end gap-10 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-7">
             <div className="flex items-center gap-3">
-              <img src="/logos/vietqr-official.svg" alt="VietQR" className="h-6 w-auto" />
-              <img src="/logos/napas247-official.svg" alt="NAPAS 247" className="h-3.5 w-auto" />
+              <img src="/logos/vietqr-official.svg" alt="VietQR" width={82} height={26} className="h-6 w-auto" />
+              <img src="/logos/napas247-official.svg" alt="NAPAS 247" width={78} height={16} className="h-3.5 w-auto" />
             </div>
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl">
               Danh bạ {REAL_BANKS_META.totalInRegistry} ngân hàng Việt Nam.
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5C6270]">
-              Toàn bộ tên, mã BIN, mã SWIFT và logo ngân hàng đều tải trực tiếp từ nguồn công khai{' '}
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#4F5664]">
+              Toàn bộ tên, mã BIN, mã SWIFT và logo ngân hàng tải trực tiếp từ{' '}
               <a
                 href={REAL_BANKS_META.source}
                 target="_blank"
@@ -58,31 +69,33 @@ export function BanksPage() {
                 api.vietqr.io/v2/banks
                 <ExternalLink className="h-3 w-3" />
               </a>
-              .
+              . Bấm từng ngân hàng để xem trang chi tiết &amp; tạo mã VietQR riêng.
             </p>
           </div>
 
           <div className="hidden lg:col-span-5 lg:block">
             <div className="overflow-hidden rounded-[28px] shadow-xl">
-              <img
-                src="/images/photo-arch-glass.jpg"
+              <RealPhoto
+                id="photo-arch-glass"
                 alt="Hệ thống ngân hàng thương mại"
+                priority
+                sizes="480px"
                 className="aspect-[21/9] w-full object-cover"
               />
             </div>
           </div>
         </div>
 
-        {/* Clean Borderless Search & Filter Bar */}
+        {/* Search & Filter */}
         <div className="mt-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-sm">
-            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#8A909E]" />
+            <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#6E7583]" />
             <input
-              type="text"
+              type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm tên ngân hàng, mã BIN (970436) hoặc SWIFT..."
-              className="w-full rounded-full bg-[#F6F4EF] py-3 pr-5 pl-11 text-sm text-[#111318] outline-none placeholder:text-[#8A909E] focus:ring-2 focus:ring-[#111318]/15"
+              className="w-full rounded-full bg-[#F6F4EF] py-3 pr-5 pl-11 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
             />
           </div>
 
@@ -96,10 +109,10 @@ export function BanksPage() {
                 key={item.key}
                 type="button"
                 onClick={() => setFilter(item.key)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all ${
+                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
                   filter === item.key
                     ? 'bg-[#111318] text-white'
-                    : 'bg-[#F6F4EF] text-[#4C5361] hover:bg-[#EBE7DD]'
+                    : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
                 }`}
               >
                 {item.label}
@@ -108,39 +121,41 @@ export function BanksPage() {
           </div>
         </div>
 
-        {/* Open Airy Bank Logo Grid — soft flat sand hover, ZERO nested borders */}
-        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Open Airy Bank Grid linking to dedicated /ngan-hang/:code pages */}
+        <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((bank) => (
             <Link
               key={`${bank.code}-${bank.bin}`}
-              to={`/vietqr?bank=${encodeURIComponent(bank.code)}`}
-              className="group flex items-center justify-between gap-4 rounded-3xl bg-[#FAF9F6] p-5 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#F3EFE6]"
+              to={`/ngan-hang/${bank.code.toLowerCase()}`}
+              className="group flex items-center justify-between gap-4 rounded-3xl bg-[#FAF9F6] p-5 transition-colors hover:bg-[#F3EFE6]"
             >
               <div className="flex min-w-0 items-center gap-4">
                 <div className="flex h-12 w-24 shrink-0 items-center justify-center rounded-2xl bg-white px-2.5 py-1.5">
                   <img
                     src={bank.logoPath}
                     alt={bank.shortName}
+                    width={96}
+                    height={36}
                     loading="lazy"
                     className="max-h-9 w-auto max-w-full object-contain"
                   />
                 </div>
                 <div className="min-w-0">
                   <p className="truncate text-sm font-bold text-[#111318]">{bank.shortName}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-[#6E7482]">{bank.name}</p>
-                  <div className="mt-1.5 flex items-center gap-3 font-mono text-[11px] text-[#4C5361]">
+                  <p className="mt-0.5 truncate text-[11px] text-[#4F5664]">{bank.name}</p>
+                  <div className="mt-1.5 flex items-center gap-3 font-mono text-[11px] text-[#373E4C]">
                     <span>BIN {bank.bin}</span>
-                    {bank.swiftCode && <span className="text-[#8A909E]">{bank.swiftCode}</span>}
+                    {bank.swiftCode && <span className="text-[#6E7583]">{bank.swiftCode}</span>}
                   </div>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#A0A6B2] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#E8432E]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
             </Link>
           ))}
         </div>
 
         {visible.length === 0 && (
-          <p className="py-16 text-center text-sm text-[#6E7482]">
+          <p className="py-16 text-center text-sm text-[#4F5664]">
             Không tìm thấy ngân hàng nào khớp với &ldquo;{query}&rdquo;.
           </p>
         )}

@@ -1,151 +1,145 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   DeveloperFlowComposite,
   SaigonCafeComposite,
   WarehouseCommerceComposite,
 } from '../components/CompositeArtwork';
-
-const SECTIONS = [
-  { id: 'fb', num: '01', label: 'Quán cà phê & F&B' },
-  { id: 'tmdt', num: '02', label: 'TMĐT & Kho vận' },
-  { id: 'ban-le', num: '03', label: 'Cửa hàng bán lẻ' },
-  { id: 'ky-thuat', num: '04', label: 'Phần mềm & Tự động hóa' },
-];
+import { RealPhoto } from '../components/RealPhoto';
+import { SeoHead } from '../components/SeoHead';
+import { INDUSTRY_PAGES } from '../data/siteCatalog';
 
 export function SolutionsPage() {
   return (
-    <div className="bg-white py-14 lg:py-24">
+    <div className="bg-white py-14 lg:py-22">
+      <SeoHead
+        title="Giải pháp thanh toán VietQR theo ngành nghề"
+        description="Khám phá 10 bối cảnh ứng dụng VietQR tại Việt Nam: quán cà phê, nhà hàng, bán lẻ, TMĐT, thời trang, khách sạn, giáo dục, spa, logistics và SaaS."
+        path="/giai-phap"
+        breadcrumbs={[
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Giải pháp', path: '/giai-phap' },
+        ]}
+      />
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        {/* Sticky Left Manifesto + Right Art-Directed Composites */}
         <div className="grid items-start gap-14 lg:grid-cols-12">
-          {/* Sticky Editorial Left Column — breaks standard SaaS grid */}
           <div className="min-w-0 lg:sticky lg:top-28 lg:col-span-4">
-            <img src="/logos/vietqr-official.svg" alt="VietQR" className="h-6 w-auto" />
+            <img src="/logos/vietqr-official.svg" alt="VietQR" width={82} height={26} className="h-6 w-auto" />
             <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
-              Một dòng tiền.
-              <span className="mt-1 block text-[#8A909E]">Nhiều bối cảnh bán hàng.</span>
+              Một chuẩn QR.
+              <span className="mt-1 block text-[#6E7583]">Mười bối cảnh kinh doanh.</span>
             </h1>
-            <p className="mt-5 text-sm leading-relaxed text-[#5C6270]">
-              Mỗi điểm chạm thanh toán tại Việt Nam có nhịp vận hành khác nhau — tất cả dùng chung
-              một chuẩn VietQR NAPAS 247.
+            <p className="mt-5 text-sm leading-relaxed text-[#4F5664]">
+              Từ quán cà phê phố Sài Gòn, nhà hàng, cửa hàng thời trang đến kho hàng TMĐT và phần
+              mềm SaaS — mỗi trang ngành được trình bày sát bối cảnh thực tế.
             </p>
 
-            <nav className="mt-10 hidden space-y-3 lg:block" aria-label="Mục giải pháp">
-              {SECTIONS.map((s) => (
-                <a
-                  key={s.id}
-                  href={`#${s.id}`}
-                  className="flex items-center gap-3 text-sm font-medium text-[#666D7B] transition-colors hover:text-[#111318]"
-                >
-                  <span className="font-mono text-xs text-[#E8432E]">{s.num}</span>
-                  <span>{s.label}</span>
-                </a>
-              ))}
-            </nav>
-
-            <div className="mt-10">
+            <div className="mt-8">
               <Link
                 to="/vietqr"
                 className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
               >
-                Thử tạo VietQR
+                Mở VietQR Studio
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
-          {/* Scrolling Right Art-Directed Photo Composites */}
-          <div className="min-w-0 space-y-24 lg:col-span-8">
-            <article id="fb" className="scroll-mt-28">
+          <div className="min-w-0 space-y-20 lg:col-span-8">
+            <article>
               <SaigonCafeComposite />
-              <div className="mt-6 max-w-xl">
-                <span className="font-mono text-xs font-semibold text-[#E8432E]">01 · F&amp;B</span>
-                <h2 className="mt-2 text-2xl font-extrabold text-[#111318] sm:text-3xl">
-                  Quán cà phê &amp; Nhà hàng tại quầy
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
-                  Đặt mã VietQR kèm đúng số tiền từng đơn tại quầy thu ngân. Khách mở ứng dụng ngân
-                  hàng quét nhanh, tiền đi thẳng vào tài khoản chủ quán.
-                </p>
+              <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="max-w-lg">
+                  <h2 className="text-2xl font-extrabold text-[#111318] sm:text-3xl">
+                    Quán cà phê &amp; Nhà hàng tại quầy
+                  </h2>
+                  <p className="mt-2 text-sm text-[#4F5664]">
+                    Giảm thời gian chờ giờ cao điểm nhờ mã QR điền sẵn tổng đơn và mã bàn.
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-4 text-sm font-semibold">
+                  <Link to="/giai-phap/quan-ca-phe" className="text-[#C93320] hover:underline">
+                    Quán cà phê →
+                  </Link>
+                  <Link to="/giai-phap/nha-hang" className="text-[#111318] hover:text-[#E8432E]">
+                    Nhà hàng →
+                  </Link>
+                </div>
               </div>
             </article>
 
-            <article id="tmdt" className="scroll-mt-28">
+            <article>
               <WarehouseCommerceComposite />
-              <div className="mt-6 max-w-xl">
-                <span className="font-mono text-xs font-semibold text-[#E8432E]">
-                  02 · THƯƠNG MẠI ĐIỆN TỬ
-                </span>
-                <h2 className="mt-2 text-2xl font-extrabold text-[#111318] sm:text-3xl">
-                  Website bán hàng &amp; Xử lý đơn kho vận
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
-                  Hiển thị mã QR chứa sẵn mã đơn hàng trên trang thanh toán WooCommerce, Shopify
-                  hoặc website riêng để hạn chế nhập sai nội dung chuyển khoản.
-                </p>
+              <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="max-w-lg">
+                  <h2 className="text-2xl font-extrabold text-[#111318] sm:text-3xl">
+                    Thương mại điện tử &amp; Logistics
+                  </h2>
+                  <p className="mt-2 text-sm text-[#4F5664]">
+                    Gắn mã đơn hàng hoặc mã vận đơn ngay vào mã VietQR trên trang thanh toán.
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-4 text-sm font-semibold">
+                  <Link to="/giai-phap/thuong-mai-dien-tu" className="text-[#C93320] hover:underline">
+                    TMĐT →
+                  </Link>
+                  <Link to="/giai-phap/logistics-van-tai" className="text-[#111318] hover:text-[#E8432E]">
+                    Logistics →
+                  </Link>
+                </div>
               </div>
             </article>
 
-            <article id="ban-le" className="scroll-mt-28">
-              <div className="grid items-end gap-6 sm:grid-cols-12">
-                <div className="overflow-hidden rounded-[32px] shadow-xl sm:col-span-8">
-                  <img
-                    src="/images/photo-boutique.jpg"
-                    alt="Cửa hàng thời trang bán lẻ"
-                    className="aspect-[16/11] w-full object-cover"
-                  />
-                </div>
-                <div className="overflow-hidden rounded-[26px] shadow-lg sm:col-span-4">
-                  <img
-                    src="/images/photo-cafe-warm.jpg"
-                    alt="Khách hàng tại cửa hàng"
-                    className="aspect-[4/5] w-full object-cover"
-                  />
-                </div>
-              </div>
-              <div className="mt-6 max-w-xl">
-                <span className="font-mono text-xs font-semibold text-[#E8432E]">03 · BÁN LẺ</span>
-                <h2 className="mt-2 text-2xl font-extrabold text-[#111318] sm:text-3xl">
-                  Cửa hàng độc lập &amp; Chuỗi nhiều điểm bán
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
-                  Chuẩn hóa nội dung chuyển khoản theo từng chi nhánh và quầy thanh toán, dễ dàng
-                  tổng hợp đối soát cuối ngày.
-                </p>
-              </div>
-            </article>
-
-            <article id="ky-thuat" className="scroll-mt-28">
+            <article>
               <DeveloperFlowComposite />
-              <div className="mt-6 max-w-xl">
-                <span className="font-mono text-xs font-semibold text-[#E8432E]">
-                  04 · KỸ THUẬT &amp; TỰ ĐỘNG HÓA
-                </span>
-                <h2 className="mt-2 text-2xl font-extrabold text-[#111318] sm:text-3xl">
-                  Phần mềm SaaS, Webhook &amp; Quy trình tự động
-                </h2>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
-                  Kết hợp URL ảnh VietQR chuẩn công khai với luồng xác thực chữ ký HMAC-SHA256 và
-                  thông báo về Telegram, Discord hoặc n8n.
-                </p>
-                <div className="mt-5 flex flex-wrap gap-5">
-                  <Link
-                    to="/tich-hop"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] hover:text-[#E8432E]"
-                  >
-                    Xem 19 công cụ tích hợp <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    to="/tai-lieu"
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5C6270] hover:text-[#111318]"
-                  >
-                    Đọc tài liệu kỹ thuật <ArrowRight className="h-4 w-4" />
-                  </Link>
+              <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="max-w-lg">
+                  <h2 className="text-2xl font-extrabold text-[#111318] sm:text-3xl">
+                    Phần mềm SaaS &amp; Đội ngũ kỹ thuật
+                  </h2>
+                  <p className="mt-2 text-sm text-[#4F5664]">
+                    Đồng bộ 78 ngân hàng qua JSON chuẩn và xác thực Webhook bằng HMAC-SHA256.
+                  </p>
                 </div>
+                <Link to="/giai-phap/phan-mem-saas" className="shrink-0 text-sm font-semibold text-[#C93320] hover:underline">
+                  Xem giải pháp SaaS →
+                </Link>
               </div>
             </article>
           </div>
         </div>
+
+        {/* Full 10-Industry Editorial Mosaic */}
+        <section className="mt-28">
+          <h2 className="text-3xl font-extrabold tracking-tight text-[#111318]">
+            Tất cả 10 ngành nghề.
+          </h2>
+          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {INDUSTRY_PAGES.map((ind) => (
+              <Link key={ind.slug} to={`/giai-phap/${ind.slug}`} className="group block">
+                <div className="overflow-hidden rounded-[26px]">
+                  <RealPhoto
+                    id={ind.primaryPhoto}
+                    alt={ind.primaryAlt}
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="mt-4 flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="text-lg font-bold text-[#111318] group-hover:text-[#E8432E]">
+                      {ind.name}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{ind.subtitle}</p>
+                  </div>
+                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

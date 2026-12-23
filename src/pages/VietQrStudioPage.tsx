@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Check, Copy, ExternalLink } from 'lucide-react';
+import { RealPhoto, type PhotoId } from '../components/RealPhoto';
+import { SeoHead } from '../components/SeoHead';
 import { FEATURED_BANKS, REAL_BANKS, type RealBank } from '../data/realEcosystem';
 
 type QrTemplate = 'compact2' | 'compact' | 'qr_only' | 'print';
@@ -9,10 +11,10 @@ type StageBackdrop = 'cafe' | 'office' | 'saigon' | 'clean';
 const QUICK_BANKS = FEATURED_BANKS.slice(0, 10);
 const AMOUNT_PRESETS = [50000, 150000, 500000, 1000000];
 
-const BACKDROPS: { key: StageBackdrop; label: string; img?: string }[] = [
-  { key: 'cafe', label: 'Quầy cà phê', img: '/images/photo-cafe-warm.jpg' },
-  { key: 'office', label: 'Văn phòng', img: '/images/photo-office.jpg' },
-  { key: 'saigon', label: 'Phố Sài Gòn', img: '/images/photo-saigon-cafe.jpg' },
+const BACKDROPS: { key: StageBackdrop; label: string; photo?: PhotoId }[] = [
+  { key: 'cafe', label: 'Quầy cà phê', photo: 'photo-cafe-warm' },
+  { key: 'office', label: 'Văn phòng', photo: 'photo-office' },
+  { key: 'saigon', label: 'Phố Sài Gòn', photo: 'photo-saigon-cafe' },
   { key: 'clean', label: 'Nền trắng' },
 ];
 
@@ -60,25 +62,35 @@ export function VietQrStudioPage() {
 
   return (
     <div className="bg-white py-14 lg:py-20">
+      <SeoHead
+        title="VietQR Studio — Tạo ảnh mã VietQR chuẩn công khai"
+        description="Chọn từ 78 ngân hàng Việt Nam, tùy chỉnh 4 mẫu hiển thị VietQR và xem trực tiếp ảnh mã QR chuẩn img.vietqr.io."
+        path="/vietqr"
+        breadcrumbs={[
+          { name: 'Trang chủ', path: '/' },
+          { name: 'VietQR Studio', path: '/vietqr' },
+        ]}
+      />
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Left: Minimal bare controls — NO nested borders */}
           <div className="min-w-0 lg:col-span-5">
             <div className="flex items-center gap-3">
-              <img src="/logos/vietqr-official.svg" alt="VietQR" className="h-6 w-auto" />
-              <img src="/logos/napas247-official.svg" alt="NAPAS 247" className="h-3.5 w-auto" />
+              <img src="/logos/vietqr-official.svg" alt="VietQR" width={82} height={26} className="h-6 w-auto" />
+              <img src="/logos/napas247-official.svg" alt="NAPAS 247" width={78} height={16} className="h-3.5 w-auto" />
             </div>
 
             <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-[#111318]">
               VietQR Studio.
             </h1>
-            <p className="mt-2.5 text-sm text-[#5C6270]">
-              Tạo ảnh mã QR thật theo chuẩn công khai <span className="font-mono text-[#111318]">img.vietqr.io</span> với đầy đủ {REAL_BANKS.length} ngân hàng.
+            <p className="mt-2.5 text-sm text-[#4F5664]">
+              Tạo ảnh mã QR thật theo chuẩn công khai{' '}
+              <span className="font-mono text-[#111318]">img.vietqr.io</span> với đầy đủ{' '}
+              {REAL_BANKS.length} ngân hàng.
             </p>
 
-            {/* Quick top-10 bank logo buttons */}
             <div className="mt-8">
-              <p className="text-xs font-semibold text-[#8A909E]">Chọn nhanh ngân hàng</p>
+              <p className="text-xs font-semibold text-[#4F5664]">Chọn nhanh ngân hàng</p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {QUICK_BANKS.map((item) => {
                   const active = item.code === bank.code;
@@ -90,19 +102,21 @@ export function VietQrStudioPage() {
                       className={`cursor-pointer rounded-2xl px-3 py-2 transition-all ${
                         active
                           ? 'bg-[#F5F3EE] ring-2 ring-[#111318]'
-                          : 'opacity-65 hover:bg-[#F5F3EE]/60 hover:opacity-100'
+                          : 'opacity-70 hover:bg-[#F5F3EE]/60 hover:opacity-100'
                       }`}
                       title={`${item.shortName} (BIN ${item.bin})`}
                     >
-                      <img src={item.logoPath} alt={item.shortName} className="h-6 w-auto object-contain" />
+                      <img src={item.logoPath} alt={item.shortName} width={64} height={24} className="h-6 w-auto object-contain" />
                     </button>
                   );
                 })}
               </div>
 
-              {/* Full 78-bank dropdown */}
+              <label htmlFor="bank-select" className="sr-only">
+                Chọn từ danh sách 78 ngân hàng
+              </label>
               <select
-                aria-label="Chọn từ 78 ngân hàng"
+                id="bank-select"
                 value={bank.code}
                 onChange={(e) => {
                   const found = REAL_BANKS.find((b) => b.code === e.target.value);
@@ -118,9 +132,8 @@ export function VietQrStudioPage() {
               </select>
             </div>
 
-            {/* Template selector */}
             <div className="mt-6">
-              <p className="text-xs font-semibold text-[#8A909E]">Mẫu hiển thị VietQR</p>
+              <p className="text-xs font-semibold text-[#4F5664]">Mẫu hiển thị VietQR</p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {(
                   [
@@ -134,10 +147,10 @@ export function VietQrStudioPage() {
                     key={key}
                     type="button"
                     onClick={() => setTemplate(key)}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                    className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
                       template === key
                         ? 'bg-[#111318] text-white'
-                        : 'bg-[#F6F4EF] text-[#4C5361] hover:bg-[#EAE5DB]'
+                        : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
                     }`}
                   >
                     {label}
@@ -146,19 +159,18 @@ export function VietQrStudioPage() {
               </div>
             </div>
 
-            {/* Amount */}
             <div className="mt-6">
-              <p className="text-xs font-semibold text-[#8A909E]">Số tiền</p>
+              <p className="text-xs font-semibold text-[#4F5664]">Số tiền minh họa</p>
               <div className="mt-2.5 flex flex-wrap gap-2">
                 {AMOUNT_PRESETS.map((val) => (
                   <button
                     key={val}
                     type="button"
                     onClick={() => setAmount(val)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-all ${
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
                       amount === val
                         ? 'bg-[#111318] text-white'
-                        : 'bg-[#F6F4EF] text-[#4C5361] hover:bg-[#EAE5DB]'
+                        : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
                     }`}
                   >
                     {formatVnd(val)}
@@ -167,11 +179,13 @@ export function VietQrStudioPage() {
               </div>
             </div>
 
-            {/* Account & Note inputs */}
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <div>
-                <label className="text-xs font-semibold text-[#8A909E]">Số tài khoản (mẫu)</label>
+                <label htmlFor="acc-no" className="text-xs font-semibold text-[#4F5664]">
+                  Số tài khoản (mẫu)
+                </label>
                 <input
+                  id="acc-no"
                   type="text"
                   value={accountNo}
                   onChange={(e) => setAccountNo(e.target.value)}
@@ -179,8 +193,11 @@ export function VietQrStudioPage() {
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-[#8A909E]">Tên chủ tài khoản</label>
+                <label htmlFor="acc-name" className="text-xs font-semibold text-[#4F5664]">
+                  Tên chủ tài khoản
+                </label>
                 <input
+                  id="acc-name"
                   type="text"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
@@ -190,8 +207,11 @@ export function VietQrStudioPage() {
             </div>
 
             <div className="mt-3">
-              <label className="text-xs font-semibold text-[#8A909E]">Nội dung chuyển khoản</label>
+              <label htmlFor="qr-note" className="text-xs font-semibold text-[#4F5664]">
+                Nội dung chuyển khoản
+              </label>
               <input
+                id="qr-note"
                 type="text"
                 maxLength={40}
                 value={addInfo}
@@ -200,7 +220,6 @@ export function VietQrStudioPage() {
               />
             </div>
 
-            {/* Real URL actions */}
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <button
                 type="button"
@@ -214,7 +233,7 @@ export function VietQrStudioPage() {
                 href={qrUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F6F4EF] px-5 py-2.5 text-xs font-semibold text-[#111318] hover:bg-[#EAE5DB]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F6F4EF] px-5 py-2.5 text-xs font-semibold text-[#111318] hover:bg-[#EDE9E0]"
               >
                 Mở ảnh gốc
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -222,10 +241,9 @@ export function VietQrStudioPage() {
             </div>
           </div>
 
-          {/* Right: Multi-scene real photography composite preview */}
           <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-xs text-[#6E7482]">
+              <span className="font-mono text-xs text-[#4F5664]">
                 {bank.shortName} · BIN {bank.bin}
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -234,10 +252,10 @@ export function VietQrStudioPage() {
                     key={item.key}
                     type="button"
                     onClick={() => setBackdrop(item.key)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       backdrop === item.key
                         ? 'bg-[#111318] text-white'
-                        : 'bg-[#F6F4EF] text-[#525866] hover:bg-[#EAE5DB]'
+                        : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
                     }`}
                   >
                     {item.label}
@@ -248,14 +266,16 @@ export function VietQrStudioPage() {
 
             <div
               className={`relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-[36px] p-6 sm:min-h-[560px] sm:p-12 ${
-                activeStage.img ? '' : 'bg-[#F6F4EF]'
+                activeStage.photo ? '' : 'bg-[#F6F4EF]'
               }`}
             >
-              {activeStage.img && (
+              {activeStage.photo && (
                 <>
-                  <img
-                    src={activeStage.img}
+                  <RealPhoto
+                    id={activeStage.photo}
                     alt={activeStage.label}
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 56vw"
                     className="absolute inset-0 h-full w-full object-cover"
                   />
                   <div
@@ -270,13 +290,14 @@ export function VietQrStudioPage() {
                   key={qrUrl}
                   src={qrUrl}
                   alt={`Mã VietQR thật của ${bank.shortName}`}
+                  width={540}
+                  height={640}
                   className="h-auto w-full rounded-2xl bg-white"
                 />
               </div>
 
-              {/* Floating real bank mark bottom-left */}
-              <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 rounded-full bg-white/92 px-4 py-2 shadow-lg backdrop-blur-md sm:flex">
-                <img src={bank.logoPath} alt={bank.shortName} className="h-5 w-auto object-contain" />
+              <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 rounded-full bg-white/95 px-4 py-2 shadow-lg sm:flex">
+                <img src={bank.logoPath} alt={bank.shortName} width={54} height={20} className="h-5 w-auto object-contain" />
                 <span className="font-mono text-[11px] font-semibold text-[#111318]">
                   BIN {bank.bin}
                 </span>

@@ -1,0 +1,125 @@
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
+import { RealPhoto } from '../components/RealPhoto';
+import { PRODUCT_PAGES } from '../data/siteCatalog';
+import { NotFoundPage } from './SystemPages';
+
+export function ProductDetailPage() {
+  const { slug } = useParams();
+  const product = PRODUCT_PAGES.find((p) => p.slug === slug);
+
+  if (!product) return <NotFoundPage />;
+
+  const related = PRODUCT_PAGES.filter((p) => p.slug !== product.slug).slice(0, 3);
+
+  return (
+    <div className="bg-white pb-24">
+      <SeoHead
+        title={product.name}
+        description={product.lead}
+        path={`/san-pham/${product.slug}`}
+        breadcrumbs={[
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Sản phẩm', path: '/san-pham' },
+          { name: product.name, path: `/san-pham/${product.slug}` },
+        ]}
+      />
+
+      {/* Editorial Product Hero */}
+      <section className="bg-[#F6F4EF] pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <Link
+            to="/san-pham"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Tất cả sản phẩm &amp; chuẩn VietQR
+          </Link>
+
+          <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-6">
+              <p className="font-mono text-xs text-[#E8432E]">{product.eyebrow}</p>
+              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
+                {product.headline}
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4F5664]">
+                {product.lead}
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  to={product.ctaTo}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                >
+                  {product.ctaLabel}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  to="/ve-kipay"
+                  className="font-mono text-xs text-[#4F5664] underline underline-offset-4 hover:text-[#111318]"
+                >
+                  Mã kiểm chứng: {product.evidenceId}
+                </Link>
+              </div>
+            </div>
+
+            <div className="relative min-w-0 pb-8 lg:col-span-6">
+              <div className="overflow-hidden rounded-[34px] shadow-2xl">
+                <RealPhoto
+                  id={product.photo}
+                  alt={product.photoAlt}
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+              {product.secondaryPhoto && (
+                <div className="hidden w-48 overflow-hidden rounded-2xl shadow-xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-6 sm:bottom-0 sm:block">
+                  <RealPhoto
+                    id={product.secondaryPhoto}
+                    alt={product.secondaryAlt ?? product.name}
+                    sizes="200px"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Clean Asymmetric Long-Form Sections */}
+      <section className="mx-auto mt-16 max-w-5xl px-5 sm:px-8 lg:mt-24">
+        <div className="space-y-14">
+          {product.sections.map((sec) => (
+            <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
+              <h2 className="text-xl font-bold text-[#111318] md:col-span-5">{sec.heading}</h2>
+              <p className="text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
+                {sec.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Related Navigation */}
+        <div className="mt-20 pt-12">
+          <p className="font-mono text-xs uppercase tracking-wider text-[#6E7583]">Xem tiếp</p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-3">
+            {related.map((r) => (
+              <Link
+                key={r.slug}
+                to={`/san-pham/${r.slug}`}
+                className="group block rounded-3xl bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
+              >
+                <p className="text-base font-bold text-[#111318] group-hover:text-[#E8432E]">
+                  {r.name}
+                </p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#4F5664]">{r.eyebrow}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

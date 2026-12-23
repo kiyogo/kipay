@@ -1,0 +1,1119 @@
+{
+  "capturedAt": "2026-12-23T11:15:49.567Z",
+  "total": 38,
+  "results": [
+    {
+      "slug": "sepay",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://sepay.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://sepay.vn/",
+      "title": "SePay - API Ngân Hàng & Webhook Thanh Toán Tự Động",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "Inter, sans-serif",
+        "h1Text": "API ngân hàng. Tự động hóa thanh toán.",
+        "h1Font": "Inter, sans-serif",
+        "h1Size": "27.2px",
+        "headerHeight": 72,
+        "navControls": 59,
+        "imgCount": 223,
+        "svgCount": 25,
+        "sectionCount": 2,
+        "scrollHeight": 8764
+      },
+      "screenshots": [
+        "design-research/references/sepay/laptop-1440-hero.png",
+        "design-research/references/sepay/desktop-1920-hero.png",
+        "design-research/references/sepay/desktop-1920-full.png",
+        "design-research/references/sepay/laptop-1440-footer.png",
+        "design-research/references/sepay/tablet-768.png",
+        "design-research/references/sepay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "pay2s",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://pay2s.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://pay2s.vn/",
+      "title": "PAY2S – Giải pháp thanh toán tự động qua API ngân hàng",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "\"Times New Roman\"",
+        "h1Text": "Tự động hóa thanh toán cho mọi mô hình kinh doanh",
+        "h1Font": "\"Pay2S Nunito\", Nunito, sans-serif",
+        "h1Size": "46px",
+        "headerHeight": 76,
+        "navControls": 20,
+        "imgCount": 46,
+        "svgCount": 119,
+        "sectionCount": 14,
+        "scrollHeight": 7039
+      },
+      "screenshots": [
+        "design-research/references/pay2s/laptop-1440-hero.png",
+        "design-research/references/pay2s/desktop-1920-hero.png",
+        "design-research/references/pay2s/desktop-1920-full.png",
+        "design-research/references/pay2s/laptop-1440-footer.png",
+        "design-research/references/pay2s/tablet-768.png",
+        "design-research/references/pay2s/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "payos",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://payos.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://payos.vn/",
+      "title": "Cổng thanh toán miễn phí payOS",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "\"Be Vietnam Pro\", \"Be Vietnam Pro Fallback\"",
+        "h1Text": "Cổng thanh toán miễn phí payOS",
+        "h1Font": "\"Be Vietnam Pro\", \"Be Vietnam Pro Fallback\"",
+        "h1Size": "39.2px",
+        "headerHeight": 93,
+        "navControls": 22,
+        "imgCount": 71,
+        "svgCount": 7,
+        "sectionCount": 12,
+        "scrollHeight": 7343
+      },
+      "screenshots": [
+        "design-research/references/payos/laptop-1440-hero.png",
+        "design-research/references/payos/desktop-1920-hero.png",
+        "design-research/references/payos/desktop-1920-full.png",
+        "design-research/references/payos/laptop-1440-footer.png",
+        "design-research/references/payos/tablet-768.png",
+        "design-research/references/payos/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "casso",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://casso.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://casso.vn/",
+      "title": "Casso | Robot tài chính doanh nghiệp",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "\"Be Vietnam Pro\", \"Be Vietnam Pro Fallback\"",
+        "h1Text": "Quản trị tài chính doanh nghiệp tinh gọn bằng các trợ thủ AI ✨",
+        "h1Font": "\"Be Vietnam Pro\", \"Be Vietnam Pro Fallback\"",
+        "h1Size": "32px",
+        "headerHeight": 88,
+        "navControls": 37,
+        "imgCount": 84,
+        "svgCount": 49,
+        "sectionCount": 10,
+        "scrollHeight": 6825
+      },
+      "screenshots": [
+        "design-research/references/casso/laptop-1440-hero.png",
+        "design-research/references/casso/desktop-1920-hero.png",
+        "design-research/references/casso/desktop-1920-full.png",
+        "design-research/references/casso/laptop-1440-footer.png",
+        "design-research/references/casso/tablet-768.png",
+        "design-research/references/casso/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "vnpay",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://vnpay.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://vnpay.vn/",
+      "title": "VNPAY - Công ty Cổ phần Giải pháp Thanh toán Việt Nam",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Inter",
+        "h1Text": null,
+        "h1Font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1Size": "14px",
+        "headerHeight": 92,
+        "navControls": 7,
+        "imgCount": 71,
+        "svgCount": 13,
+        "sectionCount": 7,
+        "scrollHeight": 8192
+      },
+      "screenshots": [
+        "design-research/references/vnpay/laptop-1440-hero.png",
+        "design-research/references/vnpay/desktop-1920-hero.png",
+        "design-research/references/vnpay/desktop-1920-full.png",
+        "design-research/references/vnpay/laptop-1440-footer.png",
+        "design-research/references/vnpay/tablet-768.png",
+        "design-research/references/vnpay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "zalopay",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://zalopay.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://zalopay.vn/",
+      "title": "Zalopay - Ứng dụng thanh toán tích thưởng",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "\"SF Pro\", \"Helvetica Neue\", \"sans-serif\"",
+        "h1Text": "Thanh toán mọi dịch vụ bạn yêu thích",
+        "h1Font": "\"SF Pro\", \"Helvetica Neue\", \"sans-serif\"",
+        "h1Size": "24px",
+        "headerHeight": null,
+        "navControls": 0,
+        "imgCount": 232,
+        "svgCount": 0,
+        "sectionCount": 3,
+        "scrollHeight": 7084
+      },
+      "screenshots": [
+        "design-research/references/zalopay/laptop-1440-hero.png",
+        "design-research/references/zalopay/desktop-1920-hero.png",
+        "design-research/references/zalopay/desktop-1920-full.png",
+        "design-research/references/zalopay/laptop-1440-footer.png",
+        "design-research/references/zalopay/tablet-768.png",
+        "design-research/references/zalopay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "momo-business",
+      "region": "VN",
+      "mandatory": true,
+      "url": "https://business.momo.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://business.momo.vn/",
+      "title": "MoMo for Business",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "h1Text": "Các hình thức tích hợp với MoMo Hãy để chúng tôi giúp bạn giải pháp thanh toán tốt nhất",
+        "h1Font": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "h1Size": "14px",
+        "headerHeight": 72,
+        "navControls": 6,
+        "imgCount": 50,
+        "svgCount": 11,
+        "sectionCount": 1,
+        "scrollHeight": 3178
+      },
+      "screenshots": [
+        "design-research/references/momo-business/laptop-1440-hero.png",
+        "design-research/references/momo-business/desktop-1920-hero.png",
+        "design-research/references/momo-business/desktop-1920-full.png",
+        "design-research/references/momo-business/laptop-1440-footer.png",
+        "design-research/references/momo-business/tablet-768.png",
+        "design-research/references/momo-business/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "stripe",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://stripe.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://stripe.com/",
+      "title": "Stripe | Financial Infrastructure to Grow Your Revenue",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "sohne-var, \"SF Pro Display\", sans-serif",
+        "h1Text": "Financial infrastructure to grow your revenue. Accept payments, handle business banking,1 and implem",
+        "h1Font": "sohne-var, \"SF Pro Display\", sans-serif",
+        "h1Size": "48px",
+        "headerHeight": 76,
+        "navControls": 14,
+        "imgCount": 40,
+        "svgCount": 189,
+        "sectionCount": 16,
+        "scrollHeight": 15000
+      },
+      "screenshots": [
+        "design-research/references/stripe/laptop-1440-hero.png",
+        "design-research/references/stripe/desktop-1920-hero.png",
+        "design-research/references/stripe/desktop-1920-full.png",
+        "design-research/references/stripe/laptop-1440-footer.png",
+        "design-research/references/stripe/tablet-768.png",
+        "design-research/references/stripe/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "adyen",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://www.adyen.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.adyen.com/",
+      "title": "Adyen: Fintech platform for enterprises - Adyen",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Adyen, Helvetica, Arial, sans-serif",
+        "h1Text": "Fintech built for the long run",
+        "h1Font": "Adyen, Helvetica, Arial, sans-serif",
+        "h1Size": "32px",
+        "headerHeight": 72,
+        "navControls": 11,
+        "imgCount": 5,
+        "svgCount": 57,
+        "sectionCount": 7,
+        "scrollHeight": 12248
+      },
+      "screenshots": [
+        "design-research/references/adyen/laptop-1440-hero.png",
+        "design-research/references/adyen/desktop-1920-hero.png",
+        "design-research/references/adyen/desktop-1920-full.png",
+        "design-research/references/adyen/laptop-1440-footer.png",
+        "design-research/references/adyen/tablet-768.png",
+        "design-research/references/adyen/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "mollie",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://www.mollie.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.mollie.com/",
+      "title": "Mollie – the platform for online and in-person payments",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "sans-serif",
+        "h1Text": "Mollie – Platform for every payment",
+        "h1Font": "Inter, \"Inter Placeholder\", sans-serif",
+        "h1Size": "2px",
+        "headerHeight": 54,
+        "navControls": 2,
+        "imgCount": 197,
+        "svgCount": 99,
+        "sectionCount": 6,
+        "scrollHeight": 8217
+      },
+      "screenshots": [
+        "design-research/references/mollie/laptop-1440-hero.png",
+        "design-research/references/mollie/desktop-1920-hero.png",
+        "design-research/references/mollie/desktop-1920-full.png",
+        "design-research/references/mollie/laptop-1440-footer.png",
+        "design-research/references/mollie/tablet-768.png",
+        "design-research/references/mollie/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "checkout",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://www.checkout.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.checkout.com/",
+      "title": "Payment services to power your performance | Checkout.com",
+      "metrics": {
+        "bgColor": "rgb(0, 0, 0)",
+        "bodyFont": "Inter, Arial, sans-serif",
+        "h1Text": "WHERE",
+        "h1Font": "\"Checkout Apercu SemiMono\", Arial, sans-serif",
+        "h1Size": "80px",
+        "headerHeight": 52,
+        "navControls": 50,
+        "imgCount": 260,
+        "svgCount": 69,
+        "sectionCount": 16,
+        "scrollHeight": 13161
+      },
+      "screenshots": [
+        "design-research/references/checkout/laptop-1440-hero.png",
+        "design-research/references/checkout/desktop-1920-hero.png",
+        "design-research/references/checkout/desktop-1920-full.png",
+        "design-research/references/checkout/laptop-1440-footer.png",
+        "design-research/references/checkout/tablet-768.png",
+        "design-research/references/checkout/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "airwallex",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://www.airwallex.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.airwallex.com/en-vn",
+      "title": "Airwallex VN: Trusted Global Payments & Financial Platform",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "AxLLCircular, Helvetica, Arial, sans-serif",
+        "h1Text": "The intelligent financial platform for global businesses",
+        "h1Font": "AxLLCircular, Helvetica, Arial, sans-serif",
+        "h1Size": "48px",
+        "headerHeight": 80,
+        "navControls": 56,
+        "imgCount": 115,
+        "svgCount": 118,
+        "sectionCount": 9,
+        "scrollHeight": 7444
+      },
+      "screenshots": [
+        "design-research/references/airwallex/laptop-1440-hero.png",
+        "design-research/references/airwallex/desktop-1920-hero.png",
+        "design-research/references/airwallex/desktop-1920-full.png",
+        "design-research/references/airwallex/laptop-1440-footer.png",
+        "design-research/references/airwallex/tablet-768.png",
+        "design-research/references/airwallex/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "razorpay",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://razorpay.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://razorpay.com/",
+      "title": "Razorpay - Best Payment Solution for Online Payments India",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "sans-serif",
+        "h1Text": "The all in one finance platform you’ve been looking for",
+        "h1Font": "\"TASA Orbiter Display SemiBold\", \"TASA Orbiter Display SemiBold Placeholder\", sans-serif",
+        "h1Size": "56px",
+        "headerHeight": 74,
+        "navControls": 6,
+        "imgCount": 125,
+        "svgCount": 101,
+        "sectionCount": 57,
+        "scrollHeight": 12549
+      },
+      "screenshots": [
+        "design-research/references/razorpay/laptop-1440-hero.png",
+        "design-research/references/razorpay/desktop-1920-hero.png",
+        "design-research/references/razorpay/desktop-1920-full.png",
+        "design-research/references/razorpay/laptop-1440-footer.png",
+        "design-research/references/razorpay/tablet-768.png",
+        "design-research/references/razorpay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "hitpay",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://hitpayapp.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://hitpayapp.com/",
+      "title": "HitPay: One Platform to Get Paid and Run Your Finances",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "sans-serif",
+        "h1Text": "Keep more of your sales. Zero monthly fees.",
+        "h1Font": "\"MD Nichrome Regular\", \"MD Nichrome Regular Placeholder\", sans-serif",
+        "h1Size": "48px",
+        "headerHeight": 72,
+        "navControls": 47,
+        "imgCount": 73,
+        "svgCount": 172,
+        "sectionCount": 1,
+        "scrollHeight": 11643
+      },
+      "screenshots": [
+        "design-research/references/hitpay/laptop-1440-hero.png",
+        "design-research/references/hitpay/desktop-1920-hero.png",
+        "design-research/references/hitpay/desktop-1920-full.png",
+        "design-research/references/hitpay/laptop-1440-footer.png",
+        "design-research/references/hitpay/tablet-768.png",
+        "design-research/references/hitpay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "midtrans",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://midtrans.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://midtrans.com/",
+      "title": "Midtrans | Solusi Payment Gateway Indonesia Terlengkap",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Poppins-Regular, Helvetica, Arial, sans-serif",
+        "h1Text": "Payment Gateway Indonesia Terlengkap untuk Bisnis Anda",
+        "h1Font": "Poppins-Bold",
+        "h1Size": "32px",
+        "headerHeight": null,
+        "navControls": 0,
+        "imgCount": 132,
+        "svgCount": 0,
+        "sectionCount": 0,
+        "scrollHeight": 5953
+      },
+      "screenshots": [
+        "design-research/references/midtrans/laptop-1440-hero.png",
+        "design-research/references/midtrans/desktop-1920-hero.png",
+        "design-research/references/midtrans/desktop-1920-full.png",
+        "design-research/references/midtrans/laptop-1440-footer.png",
+        "design-research/references/midtrans/tablet-768.png",
+        "design-research/references/midtrans/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "xendit",
+      "region": "GLOBAL",
+      "mandatory": true,
+      "url": "https://www.xendit.co/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.xendit.co/en/",
+      "title": "Best Payment Gateway in Indonesia, Philippines and SEA | Xendit",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\"",
+        "h1Text": null,
+        "h1Font": null,
+        "h1Size": null,
+        "headerHeight": 90,
+        "navControls": 5,
+        "imgCount": 33,
+        "svgCount": 32,
+        "sectionCount": 3,
+        "scrollHeight": 8496
+      },
+      "screenshots": [
+        "design-research/references/xendit/laptop-1440-hero.png",
+        "design-research/references/xendit/desktop-1920-hero.png",
+        "design-research/references/xendit/desktop-1920-full.png",
+        "design-research/references/xendit/laptop-1440-footer.png",
+        "design-research/references/xendit/tablet-768.png",
+        "design-research/references/xendit/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "vietqr",
+      "region": "VN",
+      "mandatory": false,
+      "url": "https://vietqr.io/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.vietqr.io/",
+      "title": "VietQR Kit by Casso - Public APIs for Payment",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "\"Nunito Sans\", \"Nunito Sans Fallback\"",
+        "h1Text": "Payment Kit cho mọi người",
+        "h1Font": "\"Nunito Sans\", \"Nunito Sans Fallback\"",
+        "h1Size": "68px",
+        "headerHeight": 63,
+        "navControls": 9,
+        "imgCount": 21,
+        "svgCount": 4,
+        "sectionCount": 4,
+        "scrollHeight": 2558
+      },
+      "screenshots": [
+        "design-research/references/vietqr/laptop-1440-hero.png",
+        "design-research/references/vietqr/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "9pay",
+      "region": "VN",
+      "mandatory": false,
+      "url": "https://9pay.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://9pay.vn/",
+      "title": "9Pay: Giải pháp thanh toán toàn diện cho doanh nghiệp",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "SVN-Poppins, sans-serif",
+        "h1Text": "Thanh toán số toàn diện Kết nối dòng tiền liền mạch",
+        "h1Font": "SVN-Poppins, sans-serif",
+        "h1Size": "48px",
+        "headerHeight": 80,
+        "navControls": 12,
+        "imgCount": 46,
+        "svgCount": 34,
+        "sectionCount": 13,
+        "scrollHeight": 5381
+      },
+      "screenshots": [
+        "design-research/references/9pay/laptop-1440-hero.png",
+        "design-research/references/9pay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "appotapay",
+      "region": "VN",
+      "mandatory": false,
+      "url": "https://appotapay.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://appotapay.com/",
+      "title": "AppotaPay | Hệ sinh thái thanh toán số cho doanh nghiệp",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Roboto, sans-serif",
+        "h1Text": "AppotaPay Hệ sinh thái thanh toán toàn diện",
+        "h1Font": "Roboto, sans-serif",
+        "h1Size": "16px",
+        "headerHeight": 133,
+        "navControls": 78,
+        "imgCount": 264,
+        "svgCount": 43,
+        "sectionCount": 19,
+        "scrollHeight": 7354
+      },
+      "screenshots": [
+        "design-research/references/appotapay/laptop-1440-hero.png",
+        "design-research/references/appotapay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "baokim",
+      "region": "VN",
+      "mandatory": false,
+      "url": "https://baokim.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://baokim.vn/",
+      "title": "Baokim - Thanh toán giản đơn",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "Roboto, sans-serif",
+        "h1Text": null,
+        "h1Font": null,
+        "h1Size": null,
+        "headerHeight": 66,
+        "navControls": 34,
+        "imgCount": 177,
+        "svgCount": 9,
+        "sectionCount": 0,
+        "scrollHeight": 4378
+      },
+      "screenshots": [
+        "design-research/references/baokim/laptop-1440-hero.png",
+        "design-research/references/baokim/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "onepay",
+      "region": "VN",
+      "mandatory": false,
+      "url": "https://onepay.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.onepay.vn/",
+      "title": "OnePay | Giải pháp thanh toán hiện đại cho kinh doanh của bạn",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Inter, sans-serif",
+        "h1Text": null,
+        "h1Font": null,
+        "h1Size": null,
+        "headerHeight": 71,
+        "navControls": 18,
+        "imgCount": 21,
+        "svgCount": 2,
+        "sectionCount": 10,
+        "scrollHeight": 5695
+      },
+      "screenshots": [
+        "design-research/references/onepay/laptop-1440-hero.png",
+        "design-research/references/onepay/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "tingee",
+      "region": "VN",
+      "mandatory": false,
+      "url": "https://tingee.vn/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://tingee.vn/",
+      "title": "Tingee – Nền tảng Ngân hàng mở và thanh toán Pay by Bank",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "\"Be Vietnam Pro-15520c13bb3c75f5\", \"Be Vietnam Pro-15520c13bb3c75f5 fallback: Arial\", \"Be Vietnam Pro-15520c13bb3c75f5 fallback: Arial Bold\", system-ui, \"Segoe UI\", Roboto, sans-serif",
+        "h1Text": "Thu tiền tự động, xác nhận tức thì",
+        "h1Font": "\"Be Vietnam Pro-15520c13bb3c75f5\", \"Be Vietnam Pro-15520c13bb3c75f5 fallback: Arial\", \"Be Vietnam Pro-15520c13bb3c75f5 fallback: Arial Bold\", system-ui, \"Segoe UI\", Roboto, sans-serif",
+        "h1Size": "56px",
+        "headerHeight": 69,
+        "navControls": 73,
+        "imgCount": 85,
+        "svgCount": 149,
+        "sectionCount": 12,
+        "scrollHeight": 9180
+      },
+      "screenshots": [
+        "design-research/references/tingee/laptop-1440-hero.png",
+        "design-research/references/tingee/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "polar",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://polar.sh/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://polar.sh/",
+      "title": "Polar — A billing platform for the intelligence era | Polar",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "\"PP Neue Montreal\", Inter, sans-serif",
+        "h1Text": "Meet Polar",
+        "h1Font": "\"PP Neue Montreal\", Inter, sans-serif",
+        "h1Size": "36px",
+        "headerHeight": 72,
+        "navControls": 6,
+        "imgCount": 15,
+        "svgCount": 122,
+        "sectionCount": 13,
+        "scrollHeight": 12774
+      },
+      "screenshots": [
+        "design-research/references/polar/laptop-1440-hero.png",
+        "design-research/references/polar/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "lemonsqueezy",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.lemonsqueezy.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.lemonsqueezy.com/",
+      "title": "Payments, tax & subscriptions for software companies • Lemon Squeezy",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Inter, sans-serif",
+        "h1Text": "Sell digital products globally, now on Stripe",
+        "h1Font": "\"Circularpro book\", sans-serif",
+        "h1Size": "80px",
+        "headerHeight": 818,
+        "navControls": 2,
+        "imgCount": 31,
+        "svgCount": 1,
+        "sectionCount": 4,
+        "scrollHeight": 2768
+      },
+      "screenshots": [
+        "design-research/references/lemonsqueezy/laptop-1440-hero.png",
+        "design-research/references/lemonsqueezy/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "paddle",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.paddle.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.paddle.com/",
+      "title": "Paddle - Subscriptions, Payments & Tax Compliance for SaaS & Mobile Apps",
+      "metrics": {
+        "bgColor": "oklch(0.9796 0.0017 67.8)",
+        "bodyFont": "\"Inter Variable\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Text": "Sell globally. Grow without the complexity.",
+        "h1Font": "\"Serrif Condensed\", \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+        "h1Size": "64px",
+        "headerHeight": 17,
+        "navControls": 10,
+        "imgCount": 42,
+        "svgCount": 59,
+        "sectionCount": 4,
+        "scrollHeight": 6213
+      },
+      "screenshots": [
+        "design-research/references/paddle/laptop-1440-hero.png",
+        "design-research/references/paddle/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "paystack",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://paystack.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://paystack.com/",
+      "title": "Paystack - Modern online and offline payments for Africa",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Graphik, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "h1Text": "Modern online and offline payments for Africa",
+        "h1Font": "Boing, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "h1Size": "48px",
+        "headerHeight": 106,
+        "navControls": 87,
+        "imgCount": 40,
+        "svgCount": 17,
+        "sectionCount": 7,
+        "scrollHeight": 7927
+      },
+      "screenshots": [
+        "design-research/references/paystack/laptop-1440-hero.png",
+        "design-research/references/paystack/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "gocardless",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://gocardless.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://gocardless.com/",
+      "title": "Online Payment Processing Solution | GoCardless",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "sans-serif",
+        "h1Text": null,
+        "h1Font": null,
+        "h1Size": null,
+        "headerHeight": 130,
+        "navControls": 8,
+        "imgCount": 19,
+        "svgCount": 142,
+        "sectionCount": 0,
+        "scrollHeight": 5667
+      },
+      "screenshots": [
+        "design-research/references/gocardless/laptop-1440-hero.png",
+        "design-research/references/gocardless/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "truelayer",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://truelayer.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://truelayer.com/",
+      "title": "TrueLayer - Europe's leading open banking platform | TrueLayer",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "Manrope, \"Manrope Fallback\", sans-serif",
+        "h1Text": "We’re leading the Pay by Bank revolution",
+        "h1Font": "ppFormulaCondensed, \"ppFormulaCondensed Fallback\", sans-serif",
+        "h1Size": "104px",
+        "headerHeight": 81,
+        "navControls": 8,
+        "imgCount": 17,
+        "svgCount": 50,
+        "sectionCount": 15,
+        "scrollHeight": 15252
+      },
+      "screenshots": [
+        "design-research/references/truelayer/laptop-1440-hero.png",
+        "design-research/references/truelayer/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "plaid",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://plaid.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://plaid.com/",
+      "title": "Plaid: Enabling all companies to build fintech solutions",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "Cern, Helvetica, Arial, sans-serif",
+        "h1Text": "Turn data into revolutionary financial products",
+        "h1Font": "\"Plaid Sans\", Cern, \"Avenir Next\", Avenir, \"Proxima Nova\", \"Jakarta Plus Sans\", Futura, \"Avant Garde\", Montserrat, \"Helvetica Neue\", Helvetica, \"Nimbus Sans\", system-ui, -apple-system, BlinkMacSystemFont, Arial, \"Segoe UI\", Roboto, Oxygen, sans-serif",
+        "h1Size": "76px",
+        "headerHeight": 95,
+        "navControls": 96,
+        "imgCount": 103,
+        "svgCount": 149,
+        "sectionCount": 15,
+        "scrollHeight": 9085
+      },
+      "screenshots": [
+        "design-research/references/plaid/laptop-1440-hero.png",
+        "design-research/references/plaid/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "wise",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://wise.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://wise.com/",
+      "title": "Wise: The international account | Money without borders | Wise Vietnam",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "Inter, Vazirmatn, \"Noto Sans SC\", \"Zen Kaku Gothic Antique\", \"Noto Sans KR\", \"Noto Sans Thai\", \"Noto Sans Hebrew\", Helvetica, Arial, sans-serif",
+        "h1Text": "Send money globally for less",
+        "h1Font": "\"Wise Sans\", Inter, Rubik, \"Noto Sans SC\", \"Zen Kaku Gothic Antique\", \"Noto Sans KR\", \"Noto Sans Thai\", \"Noto Sans Hebrew\", sans-serif",
+        "h1Size": "88.5px",
+        "headerHeight": 76,
+        "navControls": 25,
+        "imgCount": 40,
+        "svgCount": 42,
+        "sectionCount": 10,
+        "scrollHeight": 10729
+      },
+      "screenshots": [
+        "design-research/references/wise/laptop-1440-hero.png",
+        "design-research/references/wise/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "square",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://squareup.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://squareup.com/us/en",
+      "title": "Power your entire business | Square",
+      "metrics": {
+        "bgColor": "rgb(255, 255, 255)",
+        "bodyFont": "\"Square Sans Text VF\", \"Square Sans Text\", Helvetica, Arial, \"Hiragino Sans\", \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", sans-serif",
+        "h1Text": "Local legend or global icon. Make it big on your block.",
+        "h1Font": "\"Square Sans Display VF\", \"Square Sans Display\", Helvetica, Arial, \"Hiragino Sans\", \"ヒラギノ角ゴ Pro W3\", メイリオ, Meiryo, \"ＭＳ Ｐゴシック\", sans-serif",
+        "h1Size": "64px",
+        "headerHeight": 72,
+        "navControls": 292,
+        "imgCount": 126,
+        "svgCount": 169,
+        "sectionCount": 10,
+        "scrollHeight": 8873
+      },
+      "screenshots": [
+        "design-research/references/square/laptop-1440-hero.png",
+        "design-research/references/square/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "sumup",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.sumup.com/",
+      "status": "BLOCKED",
+      "httpStatus": 403,
+      "finalUrl": "https://www.sumup.com/",
+      "title": "",
+      "metrics": null,
+      "screenshots": [],
+      "note": "Anti-bot / challenge page encountered (not bypassed)"
+    },
+    {
+      "slug": "klarna",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.klarna.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.klarna.com/international/?grs=%2F&grr=empty",
+      "title": "Klarna International | Safe & easy-to-use payment solutions",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif",
+        "h1Text": "Klarna international",
+        "h1Font": "\"Klarna Title\", sans-serif",
+        "h1Size": "66px",
+        "headerHeight": 72,
+        "navControls": 11,
+        "imgCount": 0,
+        "svgCount": 77,
+        "sectionCount": 5,
+        "scrollHeight": 4229
+      },
+      "screenshots": [
+        "design-research/references/klarna/laptop-1440-hero.png",
+        "design-research/references/klarna/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "dlocal",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.dlocal.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.dlocal.com/",
+      "title": "Payment Infrastructure to Scale in Emerging Markets | dLocal",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "\"Roboto dLocal\", sans-serif",
+        "h1Text": "Financial technology for markets of the future",
+        "h1Font": "\"Plus Jakarta Sans dLocal\", sans-serif",
+        "h1Size": "69.984px",
+        "headerHeight": 120,
+        "navControls": 262,
+        "imgCount": 215,
+        "svgCount": 56,
+        "sectionCount": 6,
+        "scrollHeight": 11415
+      },
+      "screenshots": [
+        "design-research/references/dlocal/laptop-1440-hero.png",
+        "design-research/references/dlocal/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "opn",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.opn.ooo/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://omise.co/en",
+      "title": "Omise - Payment Solution for Your Business",
+      "metrics": {
+        "bgColor": "rgb(5, 8, 13)",
+        "bodyFont": "\"DM Sans\", sans-serif",
+        "h1Text": "PAYMENT TECH",
+        "h1Font": "Outfit, sans-serif",
+        "h1Size": "140px",
+        "headerHeight": 0,
+        "navControls": 8,
+        "imgCount": 117,
+        "svgCount": 2,
+        "sectionCount": 0,
+        "scrollHeight": 7709
+      },
+      "screenshots": [
+        "design-research/references/opn/laptop-1440-hero.png",
+        "design-research/references/opn/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "revolut-business",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.revolut.com/business/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.revolut.com/business/",
+      "title": "Business Account | Manage Your Finances | Revolut Business",
+      "metrics": {
+        "bgColor": "rgb(0, 0, 0)",
+        "bodyFont": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Helvetica, Arial, Arimo, sans-serif",
+        "h1Text": "This is business banking",
+        "h1Font": "\"Aeonik Pro\", sans-serif",
+        "h1Size": "58.0978px",
+        "headerHeight": 72,
+        "navControls": 53,
+        "imgCount": 28,
+        "svgCount": 3,
+        "sectionCount": 22,
+        "scrollHeight": 8455
+      },
+      "screenshots": [
+        "design-research/references/revolut-business/laptop-1440-hero.png",
+        "design-research/references/revolut-business/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "mercury",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://mercury.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://mercury.com/",
+      "title": "Online Business Banking For Startups, Small Businesses & Scaling Companies",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "arcadia, \"arcadia Fallback\"",
+        "h1Text": "Radically different banking",
+        "h1Font": "arcadiaDisplay, \"arcadiaDisplay Fallback\"",
+        "h1Size": "120px",
+        "headerHeight": 72,
+        "navControls": 64,
+        "imgCount": 33,
+        "svgCount": 87,
+        "sectionCount": 14,
+        "scrollHeight": 11697
+      },
+      "screenshots": [
+        "design-research/references/mercury/laptop-1440-hero.png",
+        "design-research/references/mercury/mobile-390.png"
+      ],
+      "note": ""
+    },
+    {
+      "slug": "brex",
+      "region": "GLOBAL",
+      "mandatory": false,
+      "url": "https://www.brex.com/",
+      "status": "PASS",
+      "httpStatus": 200,
+      "finalUrl": "https://www.brex.com/",
+      "title": "Brex: The Modern Finance Software Platform | Spend Smarter",
+      "metrics": {
+        "bgColor": "rgba(0, 0, 0, 0)",
+        "bodyFont": "BrexSiteInter, \"BrexSiteInter Fallback\", -apple-system, Helvetica, Arial, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+        "h1Text": "Finance built for speed and control.",
+        "h1Font": "BrexSiteInter, \"Inter Display Fallback\", BrexSiteInter, \"BrexSiteInter Fallback\", sans-serif",
+        "h1Size": "72px",
+        "headerHeight": 60,
+        "navControls": 9,
+        "imgCount": 50,
+        "svgCount": 34,
+        "sectionCount": 28,
+        "scrollHeight": 8587
+      },
+      "screenshots": [
+        "design-research/references/brex/laptop-1440-hero.png",
+        "design-research/references/brex/mobile-390.png"
+      ],
+      "note": ""
+    }
+  ]
+}

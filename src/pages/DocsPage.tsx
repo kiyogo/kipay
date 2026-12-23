@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
+import { SeoHead } from '../components/SeoHead';
 
 type LangKey = 'node' | 'php' | 'python' | 'go';
 
@@ -94,52 +95,57 @@ export function DocsPage() {
 
   return (
     <div className="bg-white py-14 lg:py-20">
+      <SeoHead
+        title="Tài liệu kỹ thuật chuẩn VietQR & Webhook"
+        description="Đặc tả công khai URL tạo ảnh img.vietqr.io, API danh bạ 78 ngân hàng api.vietqr.io/v2/banks và chuẩn xác thực chữ ký HMAC-SHA256."
+        path="/tai-lieu"
+        breadcrumbs={[
+          { name: 'Trang chủ', path: '/' },
+          { name: 'Tài liệu kỹ thuật', path: '/tai-lieu' },
+        ]}
+      />
+
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Sticky sidebar TOC */}
           <aside className="min-w-0 lg:sticky lg:top-28 lg:col-span-3">
-            <p className="font-mono text-xs uppercase tracking-widest text-[#E8432E]">
-              Tài liệu chuẩn mở
-            </p>
+            <p className="font-mono text-xs text-[#E8432E]">Tài liệu chuẩn mở</p>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111318]">
               Tham chiếu VietQR &amp; Webhook.
             </h1>
-            <p className="mt-3 text-xs leading-relaxed text-[#5C6270]">
+            <p className="mt-3 text-xs leading-relaxed text-[#4F5664]">
               Tổng hợp các chuẩn công khai thực tế đang được dùng tại Việt Nam — không giả lập
               endpoint nội bộ.
             </p>
 
-            <nav className="mt-8 space-y-2.5 text-sm font-medium text-[#5C6270]">
-              <a href="#spec-url" className="block hover:text-[#111318]">
-                01 · Cấu trúc URL img.vietqr.io
-              </a>
-              <a href="#spec-banks" className="block hover:text-[#111318]">
-                02 · API danh bạ 78 ngân hàng
-              </a>
-              <a href="#spec-hmac" className="block hover:text-[#111318]">
-                03 · Chuẩn xác thực HMAC-SHA256
-              </a>
+            <nav className="mt-8 space-y-2.5 text-sm font-medium text-[#4F5664]" aria-label="Mục lục tài liệu">
+              <a href="#spec-url" className="block hover:text-[#111318]">Cấu trúc URL img.vietqr.io</a>
+              <a href="#spec-banks" className="block hover:text-[#111318]">API danh bạ 78 ngân hàng</a>
+              <a href="#spec-hmac" className="block hover:text-[#111318]">Xác thực HMAC-SHA256</a>
+              <Link to="/tai-lieu/ma-bin-ngan-hang" className="block text-[#C93320] hover:underline">
+                Bảng tra cứu BIN &amp; SWIFT →
+              </Link>
+              <Link to="/tai-lieu/kiem-tra-chu-ky-webhook" className="block text-[#C93320] hover:underline">
+                Hướng dẫn bảo mật Webhook →
+              </Link>
             </nav>
 
             <div className="mt-8">
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E8432E] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
               >
                 Mở VietQR Studio thử ngay <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
           </aside>
 
-          {/* Main Documentation Column */}
           <div className="min-w-0 space-y-16 lg:col-span-9">
-            {/* Spec 01 */}
-            <section id="spec-url" className="scroll-mt-28">
-              <span className="font-mono text-xs font-semibold text-[#E8432E]">01 · VIETQR IMAGE URL</span>
+            <section id="spec-url">
+              <p className="font-mono text-xs font-semibold text-[#E8432E]">VIETQR QUICK LINK</p>
               <h2 className="mt-2 text-2xl font-extrabold text-[#111318]">
                 Cấu trúc link ảnh VietQR công khai
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4F5664]">
                 Chuẩn Quick Link của <span className="font-mono text-[#111318]">img.vietqr.io</span>{' '}
                 cho phép nhúng trực tiếp mã QR chuẩn EMVCo / NAPAS 247 bằng thẻ{' '}
                 <span className="font-mono">&lt;img&gt;</span> mà không cần thư viện vẽ QR phía
@@ -147,7 +153,7 @@ export function DocsPage() {
               </p>
 
               <div className="mt-5 overflow-hidden rounded-3xl bg-[#111318] p-5 text-[#E5E7EB]">
-                <div className="flex items-center justify-between gap-2 pb-3 font-mono text-[11px] text-[#8A909E]">
+                <div className="flex items-center justify-between gap-2 pb-3 font-mono text-[11px] text-[#949AA7]">
                   <span>QUICK LINK SPEC</span>
                   <button
                     type="button"
@@ -162,26 +168,10 @@ export function DocsPage() {
                   <code>{vietqrTemplateUrl}</code>
                 </pre>
               </div>
-
-              <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                <div className="rounded-2xl bg-[#F6F4EF] p-4">
-                  <p className="font-mono text-xs font-bold text-[#111318]">BANK_BIN</p>
-                  <p className="mt-1 text-xs text-[#5C6270]">
-                    Mã định danh 6 chữ số do NHNN / NAPAS cấp (ví dụ VCB: <span className="font-mono">970436</span>, MB: <span className="font-mono">970422</span>).
-                  </p>
-                </div>
-                <div className="rounded-2xl bg-[#F6F4EF] p-4">
-                  <p className="font-mono text-xs font-bold text-[#111318]">TEMPLATE</p>
-                  <p className="mt-1 text-xs text-[#5C6270]">
-                    Hỗ trợ 4 biến thể công khai: <span className="font-mono">compact2</span>, <span className="font-mono">compact</span>, <span className="font-mono">qr_only</span>, <span className="font-mono">print</span>.
-                  </p>
-                </div>
-              </div>
             </section>
 
-            {/* Spec 02 */}
-            <section id="spec-banks" className="scroll-mt-28">
-              <span className="font-mono text-xs font-semibold text-[#E8432E]">02 · PUBLIC BANK REGISTRY</span>
+            <section id="spec-banks">
+              <p className="font-mono text-xs font-semibold text-[#E8432E]">PUBLIC BANK REGISTRY</p>
               <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-2xl font-extrabold text-[#111318]">
                   API danh sách ngân hàng Việt Nam
@@ -190,18 +180,14 @@ export function DocsPage() {
                   href="https://api.vietqr.io/v2/banks"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-mono text-xs text-[#E8432E] hover:underline"
+                  className="inline-flex items-center gap-1 font-mono text-xs text-[#C93320] hover:underline"
                 >
                   GET api.vietqr.io/v2/banks <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
-                Endpoint công khai trả về toàn bộ 78 ngân hàng &amp; tổ chức thanh toán tại Việt Nam
-                kèm đường dẫn logo PNG chính thức, mã BIN và SWIFT.
-              </p>
 
               <div className="mt-5 overflow-hidden rounded-3xl bg-[#111318] p-5 text-[#E5E7EB]">
-                <div className="flex items-center justify-between pb-3 font-mono text-[11px] text-[#8A909E]">
+                <div className="flex items-center justify-between pb-3 font-mono text-[11px] text-[#949AA7]">
                   <span>RESPONSE JSON (MẪU THỰC TẾ)</span>
                   <button
                     type="button"
@@ -218,13 +204,12 @@ export function DocsPage() {
               </div>
             </section>
 
-            {/* Spec 03 */}
-            <section id="spec-hmac" className="scroll-mt-28">
-              <span className="font-mono text-xs font-semibold text-[#E8432E]">03 · WEBHOOK VERIFICATION</span>
+            <section id="spec-hmac">
+              <p className="font-mono text-xs font-semibold text-[#E8432E]">WEBHOOK VERIFICATION</p>
               <h2 className="mt-2 text-2xl font-extrabold text-[#111318]">
                 Chuẩn đối chiếu chữ ký HMAC-SHA256
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#5C6270]">
+              <p className="mt-2.5 text-sm leading-relaxed text-[#4F5664]">
                 Mẫu kiểm tra chữ ký theo thời gian hằng số (constant-time comparison) tránh tấn công
                 timing attack khi tiếp nhận Webhook thanh toán.
               </p>
@@ -237,15 +222,17 @@ export function DocsPage() {
                         key={key}
                         type="button"
                         onClick={() => setLang(key)}
-                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                           lang === key
                             ? 'bg-white text-[#111318]'
-                            : 'text-[#9A9FA9] hover:bg-white/10 hover:text-white'
+                            : 'text-[#A2A8B4] hover:bg-white/10 hover:text-white'
                         }`}
                       >
                         <img
                           src={HMAC_SNIPPETS[key].logo}
                           alt={HMAC_SNIPPETS[key].label}
+                          width={14}
+                          height={14}
                           className="h-3.5 w-3.5 object-contain"
                         />
                         {HMAC_SNIPPETS[key].label}
