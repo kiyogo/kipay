@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { RealPhoto, type PhotoId } from './RealPhoto';
 import { REAL_BANKS, FEATURED_BANKS } from '../data/realEcosystem';
 
@@ -19,41 +19,35 @@ function useMinWidth(px: number) {
 }
 
 /**
- * 1. BESPOKE KIPAY HERO — MẦM-INSPIRED FULL-BLEED ARCHITECTURAL CANVAS, 100% ORIGINAL KIPAY WORLD.
- * NO product UI screenshot dump at the top: instead, a sculptural stepped mosaic of real Vietnamese
- * commerce photography & KiPay 3-color blocks bleeding freely off the right edge + crisp 4-column
- * horizontal entry bar anchored cleanly across the bottom.
+ * 1. BESPOKE KIPAY HERO — MATHEMATICALLY SEALED 6-ROW VIETNAM PHOTO MOSAIC (ZERO EMPTY GAPS)
+ * + SMOOTH ROUNDED FLOATING ACTION DOCK WITH OFFICIAL BRAND LOGOS.
  */
 export function KiPayArtisticHero() {
   const isLg = useMinWidth(1024);
 
   return (
     <section className="relative overflow-hidden bg-[#EDE2D3]">
-      {/* Right-bleeding rounded architectural photographic mosaic — real Vietnam life + KiPay 3 colors */}
+      {/* Right-bleeding rounded architectural mosaic — exact 6-row grid, ZERO empty interior holes */}
       {isLg && (
         <div aria-hidden="true" className="pointer-events-none relative">
-          <div className="absolute top-3 -right-4 h-[600px] w-[54%] xl:w-[56%]">
-            <div className="grid h-full w-full grid-cols-12 grid-rows-8 gap-2.5">
-              {/* Row 1–3: stepped organic entry into Saigon skyline & smooth KiPay blue tile */}
-              <div className="col-span-3 row-span-2" />
-              <div className="col-span-2 row-span-1 rounded-[18px] bg-[#1456C6]" />
-              <div className="relative col-span-7 row-span-3 overflow-hidden rounded-[22px]">
+          <div className="absolute top-3 -right-4 h-[590px] w-[53%] xl:w-[55%]">
+            <div className="grid h-full w-full grid-cols-12 grid-rows-6 gap-2.5">
+              {/* LEFT STEPPED ZONE (cols 1–5) — clean organic step into sand #EDE2D3 */}
+              {/* Row 1–2, cols 3–5 */}
+              <div className="col-start-3 col-span-2 row-start-1 row-span-1 rounded-[18px] bg-[#1456C6]" />
+              <div className="col-start-5 col-span-1 row-start-1 row-span-1 rounded-[14px] bg-[#F26522]" />
+              <div className="relative col-start-4 col-span-2 row-start-2 row-span-1 overflow-hidden rounded-[16px]">
                 <RealPhoto
-                  id="art-saigon-bluehour"
-                  alt="Thành phố Hồ Chí Minh lúc lên đèn"
+                  id="photo-barista-pour"
+                  alt="Pha chế cà phê tại quầy"
                   priority
-                  sizes="40vw"
+                  sizes="14vw"
                   className="h-full w-full object-cover"
                 />
               </div>
 
-              {/* Row 2 accent orange block */}
-              <div className="col-span-1 row-span-1" />
-              <div className="col-span-1 row-span-1 rounded-[14px] bg-[#F26522]" />
-
-              {/* Row 3–5: Vietnamese coffee baristas + cashier + restaurant */}
-              <div className="col-span-1 row-span-2" />
-              <div className="relative col-span-4 row-span-3 overflow-hidden rounded-[22px]">
+              {/* Row 3–4, cols 1–5: Vietnamese coffee baristas */}
+              <div className="relative col-start-1 col-span-5 row-start-3 row-span-2 overflow-hidden rounded-[22px]">
                 <RealPhoto
                   id="art-vn-cafe-counter"
                   alt="Quầy cà phê Việt Nam đón khách"
@@ -63,46 +57,64 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div className="relative col-span-4 row-span-3 overflow-hidden rounded-[22px]">
-                <RealPhoto
-                  id="photo-checkout-smile"
-                  alt="Chủ cửa hàng phục vụ khách thanh toán"
-                  priority
-                  sizes="24vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-              <div className="relative col-span-3 row-span-2 overflow-hidden rounded-[20px]">
-                <RealPhoto
-                  id="photo-restaurant"
-                  alt="Không gian nhà hàng ấm cúng"
-                  priority
-                  sizes="20vw"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-
-              {/* Row 6–8: boutique + coastal resort + signature KiPay navy brand tile */}
-              <div className="col-span-2 row-span-2" />
-              <div className="relative col-span-3 row-span-2 overflow-hidden rounded-[20px]">
+              {/* Row 5–6, cols 2–5: Modern boutique */}
+              <div className="relative col-start-2 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
                   id="photo-fashion"
                   alt="Cửa hàng thời trang hiện đại"
                   priority
-                  sizes="20vw"
+                  sizes="22vw"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="relative col-span-4 row-span-2 overflow-hidden rounded-[20px]">
+
+              {/* RIGHT SEALED ZONE (cols 6–12) — 2 + 2 + 2 = 6 rows across EVERY column, ZERO gaps! */}
+              {/* Row 1–2, cols 6–12: Saigon river skyline */}
+              <div className="relative col-start-6 col-span-7 row-start-1 row-span-2 overflow-hidden rounded-[22px]">
+                <RealPhoto
+                  id="art-saigon-bluehour"
+                  alt="Thành phố Hồ Chí Minh bên sông Sài Gòn"
+                  priority
+                  sizes="38vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              {/* Row 3–4, cols 6–9: Saigon night coffee street */}
+              <div className="relative col-start-6 col-span-4 row-start-3 row-span-2 overflow-hidden rounded-[22px]">
+                <RealPhoto
+                  id="photo-saigon-cafe"
+                  alt="Quán cà phê Sài Gòn buổi tối"
+                  priority
+                  sizes="22vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              {/* Row 3–4, cols 10–12: Warm restaurant */}
+              <div className="relative col-start-10 col-span-3 row-start-3 row-span-2 overflow-hidden rounded-[20px]">
+                <RealPhoto
+                  id="photo-restaurant"
+                  alt="Không gian nhà hàng ấm cúng"
+                  priority
+                  sizes="18vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+
+              {/* Row 5–6, cols 6–9: Coastal resort */}
+              <div className="relative col-start-6 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
                   id="photo-hotel"
                   alt="Khu nghỉ dưỡng ven biển Việt Nam"
                   priority
-                  sizes="24vw"
+                  sizes="22vw"
                   className="h-full w-full object-cover"
                 />
               </div>
-              <div className="col-span-3 row-span-3 flex items-center justify-center rounded-[22px] bg-[#0B1F3A] p-6">
+
+              {/* Row 5–6, cols 10–12: Signature KiPay navy brand emblem tile */}
+              <div className="col-start-10 col-span-3 row-start-5 row-span-2 flex items-center justify-center rounded-[22px] bg-[#0B1F3A] p-6">
                 <svg viewBox="0 0 88 64" className="h-12 w-auto" fill="none">
                   <path d="M18 8H84L74 28H8L18 8Z" fill="#1456C6" />
                   <path d="M10 36H76L66 56H0L10 36Z" fill="#F26522" />
@@ -159,7 +171,7 @@ export function KiPayArtisticHero() {
           </div>
         )}
 
-        {/* Smooth Rounded Floating KiPay Action Dock (100% matching KiPay UI language & official marks) */}
+        {/* Smooth Rounded Floating KiPay Action Dock */}
         <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white/95 p-2.5 shadow-[0_28px_72px_-20px_rgba(11,31,58,0.18)] backdrop-blur-md sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
@@ -254,67 +266,69 @@ export function KiPayArtisticHero() {
 }
 
 /**
- * 2. EDITORIAL SCENE SHOWCASE BANNER + ORBITING OFFICIAL BANK EMBLEM (SePay Image 2 Top Inspired, 100% Real Data).
+ * 2. EDITORIAL REAL-MERCHANT SHOWCASE POSTER + BOLD 8-BANK ORBIT EMBLEM
+ * Named interactive store tabs, crisp straight device display, large legible bank orbit marks.
  */
 interface SpotlightSlide {
-  tag: string;
+  tabLabel: string;
   title: string;
   sub: string;
   bgPhoto: PhotoId;
   uiPhoto: PhotoId;
   uiAlt: string;
+  bankLogo: string;
+  bankName: string;
   to: string;
-  accentBg: string;
 }
 
 const SPOTLIGHT_SLIDES: SpotlightSlide[] = [
   {
-    tag: 'Quán cà phê và đồ uống',
-    title: 'Quét mã tại quầy Kiyo Coffee',
-    sub: 'Số tiền và mã bàn điền sẵn, báo đơn thành công ngay lập tức',
+    tabLabel: 'Kiyo Coffee',
+    title: 'Quét mã ngay tại quầy cà phê',
+    sub: 'Số tiền và mã bàn hiện sẵn, nhận đơn gọn gàng giờ cao điểm',
     bgPhoto: 'art-vn-cafe-counter',
     uiPhoto: 'ui-cafe',
     uiAlt: 'Màn hình thanh toán Kiyo Coffee trên KiPay',
+    bankLogo: '/logos/banks-opt/vcb.webp',
+    bankName: 'Vietcombank',
     to: '/giai-phap/quan-ca-phe',
-    accentBg: 'from-[#0B1F3A] via-[#1456C6]/90 to-[#0B1F3A]/85',
   },
   {
-    tag: 'Nhà hàng và quán ăn',
-    title: 'Tách rõ từng bàn tại Bếp Phố',
-    sub: 'Hiển thị mã VietQR MB Bank riêng cho từng hóa đơn bữa ăn',
+    tabLabel: 'Bếp Phố',
+    title: 'Tách rõ từng bàn tại nhà hàng',
+    sub: 'Mỗi hóa đơn bữa ăn có mã QR riêng về thẳng tài khoản MB Bank',
     bgPhoto: 'photo-restaurant',
     uiPhoto: 'ui-restaurant',
     uiAlt: 'Màn hình thanh toán Bếp Phố trên KiPay',
+    bankLogo: '/logos/banks-opt/mb.webp',
+    bankName: 'MB Bank',
     to: '/giai-phap/nha-hang',
-    accentBg: 'from-[#2A1B12] via-[#3A271D]/90 to-[#F26522]/75',
   },
   {
-    tag: 'Khách sạn và lưu trú',
+    tabLabel: 'Làng Biển Resort',
     title: 'Thu cọc phòng rõ mã đặt chỗ',
-    sub: 'Gửi ảnh mã QR BIDV giúp lễ tân Làng Biển Resort đối chiếu ngay',
+    sub: 'Gửi nhanh mã QR BIDV cho khách xác nhận cọc trước khi nhận phòng',
     bgPhoto: 'photo-hotel',
     uiPhoto: 'ui-hotel',
     uiAlt: 'Màn hình đặt cọc Làng Biển Resort trên KiPay',
+    bankLogo: '/logos/banks-opt/bidv.webp',
+    bankName: 'BIDV',
     to: '/giai-phap/khach-san-homestay',
-    accentBg: 'from-[#0B1F3A] via-[#0E4A6F]/88 to-[#1456C6]/82',
   },
 ];
 
-const ORBIT_BANKS = FEATURED_BANKS.slice(0, 10);
+const ORBIT_BANKS = FEATURED_BANKS.slice(0, 8);
 
 export function KiPaySpotlightAndBankOrbit() {
   const [activeSlide, setActiveSlide] = useState(0);
   const slide = SPOTLIGHT_SLIDES[activeSlide];
 
-  const prev = () => setActiveSlide((i) => (i - 1 + SPOTLIGHT_SLIDES.length) % SPOTLIGHT_SLIDES.length);
-  const next = () => setActiveSlide((i) => (i + 1) % SPOTLIGHT_SLIDES.length);
-
   return (
-    <section className="bg-white py-14 lg:py-20">
+    <section className="bg-white py-16 lg:py-22">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-stretch gap-6 lg:grid-cols-12">
-          {/* Left 8 cols: Interactive Real-Merchant Editorial Banner */}
-          <div className="relative overflow-hidden rounded-[28px] lg:col-span-8">
+          {/* Left 8 cols: Vivid Photographic Editorial Poster with Named Store Switcher Tabs */}
+          <div className="relative overflow-hidden rounded-[30px] bg-[#0B1F3A] lg:col-span-8">
             <RealPhoto
               id={slide.bgPhoto}
               alt={slide.title}
@@ -323,119 +337,118 @@ export function KiPaySpotlightAndBankOrbit() {
             />
             <div
               aria-hidden="true"
-              className={`absolute inset-0 bg-gradient-to-r ${slide.accentBg}`}
+              className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/92 via-[#0B1F3A]/74 to-[#0B1F3A]/30"
             />
 
-            <div className="relative z-10 grid min-h-[340px] items-center gap-6 p-7 sm:p-10 lg:min-h-[360px] lg:grid-cols-12">
-              <div className="text-white lg:col-span-6">
-                <span className="inline-block rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white">
-                  {slide.tag}
-                </span>
-                <p className="mt-4 text-2xl leading-tight font-bold sm:text-3xl">
-                  {slide.title}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-white/85">
-                  {slide.sub}
-                </p>
-
-                <div className="mt-6 flex items-center gap-3">
-                  <Link
-                    to={slide.to}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#F26522] px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-white hover:text-[#0B1F3A] sm:text-sm"
-                  >
-                    Xem giải pháp
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={prev}
-                    aria-label="Xem cảnh trước"
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
-                  >
-                    <ChevronLeft className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={next}
-                    aria-label="Xem cảnh tiếp theo"
-                    className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/30"
-                  >
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
-                </div>
+            <div className="relative z-10 flex h-full flex-col justify-between p-7 sm:p-10">
+              {/* Top Interactive Store Tabs */}
+              <div className="flex flex-wrap items-center gap-2">
+                {SPOTLIGHT_SLIDES.map((s, idx) => {
+                  const active = idx === activeSlide;
+                  return (
+                    <button
+                      key={s.tabLabel}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                        active
+                          ? 'bg-[#F26522] text-white shadow-md'
+                          : 'bg-white/14 text-white/90 backdrop-blur-md hover:bg-white/24'
+                      }`}
+                    >
+                      {s.tabLabel}
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="lg:col-span-6">
-                <div className="rotate-[2.5deg] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.5)] transition-transform duration-500 hover:rotate-0">
-                  <RealPhoto
-                    id={slide.uiPhoto}
-                    alt={slide.uiAlt}
-                    sizes="(max-width: 1024px) 92vw, 32vw"
-                    className="block h-auto w-full"
-                  />
+              {/* Center Split: Crisp Editorial Copy + Clean Straight Framed Screen */}
+              <div className="mt-7 grid items-center gap-7 lg:grid-cols-12">
+                <div className="text-white lg:col-span-6">
+                  <p className="text-2xl leading-tight font-bold sm:text-[32px]">
+                    {slide.title}
+                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-white/85">
+                    {slide.sub}
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center gap-4">
+                    <Link
+                      to={slide.to}
+                      className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#F26522] hover:text-white"
+                    >
+                      Xem giải pháp
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5">
+                      <img
+                        src={slide.bankLogo}
+                        alt={slide.bankName}
+                        width={60}
+                        height={20}
+                        className="h-4 w-auto object-contain"
+                      />
+                    </span>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6">
+                  <div className="overflow-hidden rounded-[20px] bg-white/12 p-2 ring-1 ring-white/25 backdrop-blur-md shadow-[0_32px_70px_-14px_rgba(0,0,0,0.55)]">
+                    <div className="overflow-hidden rounded-[14px] bg-white">
+                      <RealPhoto
+                        id={slide.uiPhoto}
+                        alt={slide.uiAlt}
+                        sizes="(max-width: 1024px) 90vw, 32vw"
+                        className="block h-auto w-full"
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-
-            {/* Minimal Slide Progress Dots */}
-            <div className="absolute right-8 bottom-4 z-20 flex items-center gap-2">
-              {SPOTLIGHT_SLIDES.map((s, idx) => (
-                <button
-                  key={s.title}
-                  type="button"
-                  onClick={() => setActiveSlide(idx)}
-                  aria-label={`Chọn cảnh ${idx + 1}`}
-                  className={`h-1.5 cursor-pointer rounded-full transition-all ${
-                    idx === activeSlide ? 'w-7 bg-[#F26522]' : 'w-2 bg-white/45 hover:bg-white/80'
-                  }`}
-                />
-              ))}
             </div>
           </div>
 
-          {/* Right 4 cols: KiPay Official Bank Orbit Ring (10 real banks orbiting KiPay mark) */}
-          <div className="orbit-wrap flex flex-col items-center justify-between rounded-[28px] bg-[#F4F7FC] px-6 py-8 text-center lg:col-span-4">
-            <div className="relative flex h-[220px] w-[220px] items-center justify-center">
-              {/* Dashed subtle orbit track */}
+          {/* Right 4 cols: Bold Large-Badge 8-Bank Orbit Around Royal Blue KiPay Signature Emblem */}
+          <div className="orbit-wrap flex flex-col items-center justify-between rounded-[30px] bg-gradient-to-b from-[#FAF6F0] to-[#EEF3FB] px-6 py-8 text-center lg:col-span-4">
+            <div className="relative flex h-[252px] w-[252px] items-center justify-center">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-4 rounded-full border border-dashed border-[#1456C6]/25"
+                className="pointer-events-none absolute inset-4 rounded-full border border-dashed border-[#1456C6]/30"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-12 rounded-full border border-[#F26522]/20"
+                className="pointer-events-none absolute inset-14 rounded-full border border-[#F26522]/25"
               />
 
-              {/* Center official KiPay mark */}
-              <div className="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl bg-white shadow-[0_12px_32px_-8px_rgba(20,86,198,0.28)]">
-                <svg viewBox="0 0 40 30" className="h-7 w-auto" fill="none" aria-label="KiPay">
-                  <path d="M8 3H38L33 13H3L8 3Z" fill="#1456C6" />
-                  <path d="M4 17H34L29 27H0L4 17Z" fill="#0B1F3A" />
+              {/* Sculpted Royal-Blue Center KiPay Emblem */}
+              <div className="relative z-10 flex h-[74px] w-[74px] items-center justify-center rounded-[22px] bg-[#1456C6] shadow-[0_18px_38px_-8px_rgba(20,86,198,0.5)]">
+                <svg viewBox="0 0 40 30" className="h-8 w-auto" fill="none" aria-label="KiPay">
+                  <path d="M8 3H38L33 13H3L8 3Z" fill="#FFFFFF" />
+                  <path d="M4 17H34L29 27H0L4 17Z" fill="#FFBE98" />
                 </svg>
               </div>
 
-              {/* Rotating ring of 10 official Vietnamese banks */}
+              {/* 8 Large Crisp Legible Official Vietnamese Banks */}
               <div className="animate-orbit-cw absolute inset-0">
                 {ORBIT_BANKS.map((bank, idx) => {
                   const angleRad = (idx / ORBIT_BANKS.length) * Math.PI * 2 - Math.PI / 2;
-                  const r = 92;
-                  const cx = 110 + Math.cos(angleRad) * r;
-                  const cy = 110 + Math.sin(angleRad) * r;
+                  const r = 102;
+                  const cx = 126 + Math.cos(angleRad) * r;
+                  const cy = 126 + Math.sin(angleRad) * r;
                   return (
                     <Link
                       key={bank.code}
                       to={`/ngan-hang/${bank.code.toLowerCase()}`}
                       title={bank.shortName}
-                      style={{ left: `${cx - 20}px`, top: `${cy - 20}px` }}
-                      className="animate-orbit-ccw absolute flex h-10 w-10 items-center justify-center rounded-full bg-white p-1.5 shadow-[0_6px_16px_-4px_rgba(11,31,58,0.16)] transition-transform hover:scale-115"
+                      style={{ left: `${cx - 26}px`, top: `${cy - 26}px` }}
+                      className="animate-orbit-ccw absolute flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white p-2 shadow-[0_8px_22px_-4px_rgba(11,31,58,0.16)] ring-1 ring-[#0B1F3A]/[0.05] transition-transform hover:scale-110"
                     >
                       <img
                         src={bank.logoPath}
                         alt={bank.shortName}
-                        width={28}
-                        height={28}
+                        width={36}
+                        height={36}
                         decoding="async"
-                        className="h-6 w-6 object-contain"
+                        className="max-h-7 max-w-9 object-contain"
                       />
                     </Link>
                   );
@@ -444,7 +457,7 @@ export function KiPaySpotlightAndBankOrbit() {
             </div>
 
             <div className="mt-4">
-              <p className="mx-auto max-w-[240px] text-sm leading-snug font-semibold text-[#0B1F3A]">
+              <p className="mx-auto max-w-[250px] text-sm leading-snug font-semibold text-[#0B1F3A]">
                 Kết nối chuẩn VietQR cùng 78 ngân hàng Việt Nam
               </p>
               <Link
@@ -463,20 +476,22 @@ export function KiPaySpotlightAndBankOrbit() {
 }
 
 /**
- * 3. BESPOKE EDITORIAL FEATURE — FLOATING PHONE WITH CUSTOM KIPAY GRAPHIC ORNAMENTS BEHIND IT
- * (Inspired by SePay Images 2 & 3, crafted in KiPay's original slanted geometry + 3 brand colors).
+ * 3. SIGNATURE KIPAY "TWO-LANE INSTANT FLOW" QR GATEWAY SHOWCASE
+ * Original KiPay identity: two bold parallel slanted architectural bands (#1456C6 + #F26522)
+ * echoing the KiPay logo behind completely unobstructed, side-by-side Kiyo Coffee mobile phone + Paid card.
  */
 export function KiPayQrGatewayFeature() {
   const isSm = useMinWidth(640);
+
   return (
-    <section className="overflow-x-clip bg-white py-20 lg:py-28">
+    <section className="overflow-x-clip bg-white py-22 lg:py-28">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-6">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-5">
             <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl lg:text-[42px]">
               Cổng thanh toán mã QR
             </h2>
-            <p className="mt-4 max-w-lg text-base leading-relaxed text-[#4A5568]">
+            <p className="mt-4 max-w-md text-base leading-relaxed text-[#4A5568]">
               Khách mở ứng dụng ngân hàng quét mã và chuyển đúng số tiền đơn hàng mà không cần gõ tay số tài khoản hay nội dung
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -496,63 +511,47 @@ export function KiPayQrGatewayFeature() {
             </div>
           </div>
 
-          {/* Right visual: Standalone Floating Phone + Paid Card over Bespoke KiPay Graphic Ornament Layer */}
-          <div className="relative flex min-h-[460px] items-center justify-center lg:col-span-6 lg:min-h-[540px]">
-            {/* Custom KiPay Graphic Ornament Layer — ZERO background box */}
+          {/* Right visual: Unobstructed Side-by-Side Paid Card + Mobile Phone on KiPay Dual-Slant Ribbon Art */}
+          <div className="relative flex min-h-[460px] items-center justify-center lg:col-span-7 lg:min-h-[540px]">
+            {/* KiPay's OWN Signature Dual Parallel Slanted Bands (echoing the official KiPay logo geometry) */}
             <svg
-              viewBox="0 0 560 520"
+              viewBox="0 0 740 500"
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
-              {/* Top-left KiPay slanted dot parallelogram in signature blue */}
-              <g fill="#1456C6" opacity="0.45">
-                {[0, 1, 2, 3, 4].map((row) =>
-                  [0, 1, 2, 3, 4, 5, 6].map((col) => (
-                    <circle
-                      key={`${row}-${col}`}
-                      cx={68 + col * 17 + row * 6}
-                      cy={64 + row * 17}
-                      r="3"
-                    />
-                  )),
-                )}
-              </g>
-
-              {/* Top-right warm orange accent dot */}
-              <circle cx="486" cy="68" r="11" fill="#F26522" />
-
-              {/* Mid-left warm sand architectural slanted bars */}
-              <path d="M24 316H118L108 334H14L24 316Z" fill="#EDE2D3" />
-              <path d="M36 346H112L102 364H26L36 346Z" fill="#F26522" opacity="0.22" />
-
-              {/* Bottom-right KiPay signature concentric target rings (Blue + Orange) */}
-              <circle cx="496" cy="414" r="64" fill="#1456C6" />
-              <circle cx="496" cy="414" r="40" stroke="#93C5FD" strokeWidth="3.5" />
-              <circle cx="496" cy="414" r="17" stroke="#F26522" strokeWidth="4" />
+              {/* Soft warm sand architectural slant backdrop */}
+              <path d="M96 86H696L636 238H36L96 86Z" fill="#F5EFE7" />
+              {/* Primary Royal Blue KiPay lane */}
+              <path d="M138 156H676L634 260H96L138 156Z" fill="#1456C6" />
+              {/* Energetic Orange KiPay lane */}
+              <path d="M92 288H630L588 392H50L92 288Z" fill="#F26522" />
             </svg>
 
-            {/* Floating Green Paid Confirmation Card (bottom-left of phone) */}
-            {isSm && (
-              <div className="relative z-30 -mr-14 mt-44 w-[210px] -rotate-[4deg] overflow-hidden rounded-[20px] bg-white shadow-[0_28px_64px_-14px_rgba(11,31,58,0.28)] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0">
-                <RealPhoto
-                  id="ui-paid-card"
-                  alt="Xác nhận thanh toán thành công 115.000 đ"
-                  sizes="220px"
-                  className="block h-auto w-full"
-                />
-              </div>
-            )}
+            {/* Clean Unobstructed Side-by-Side Pair — ZERO text covered! */}
+            <div className="relative z-10 flex items-center justify-center gap-6 sm:gap-8">
+              {/* Left: Crisp Green Payment Confirmed Card — 100% unobstructed */}
+              {isSm && (
+                <div className="mt-24 w-[240px] shrink-0 overflow-hidden rounded-[24px] bg-white shadow-[0_32px_72px_-16px_rgba(11,31,58,0.28)] ring-1 ring-[#0B1F3A]/[0.06] transition-transform duration-500 hover:-translate-y-2">
+                  <RealPhoto
+                    id="ui-paid-card"
+                    alt="Xác nhận thanh toán thành công 115.000 đ"
+                    sizes="250px"
+                    className="block h-auto w-full"
+                  />
+                </div>
+              )}
 
-            {/* Standalone Floating Phone — Kiyo Coffee Mobile VietQR */}
-            <div className="relative z-20 w-[265px] rounded-[38px] bg-[#0B1F3A] p-[9px] shadow-[0_42px_90px_-18px_rgba(11,31,58,0.42)] transition-transform duration-500 hover:-translate-y-2 sm:w-[290px]">
-              <div className="overflow-hidden rounded-[29px] bg-white">
-                <RealPhoto
-                  id="ui-cafe-mobile"
-                  alt="Màn hình điện thoại thanh toán VietQR Kiyo Coffee"
-                  sizes="300px"
-                  className="block h-auto w-full"
-                />
+              {/* Right: Straight Clean iPhone — Kiyo Coffee Mobile VietQR 100% unobstructed */}
+              <div className="w-[262px] shrink-0 rounded-[40px] bg-[#0B1F3A] p-[9px] shadow-[0_42px_90px_-18px_rgba(11,31,58,0.44)] transition-transform duration-500 hover:-translate-y-2 sm:w-[278px]">
+                <div className="overflow-hidden rounded-[31px] bg-white">
+                  <RealPhoto
+                    id="ui-cafe-mobile"
+                    alt="Màn hình điện thoại thanh toán VietQR Kiyo Coffee"
+                    sizes="290px"
+                    className="block h-auto w-full"
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -563,68 +562,35 @@ export function KiPayQrGatewayFeature() {
 }
 
 /**
- * 4. BESPOKE EDITORIAL FEATURE — FLOATING MERCHANT DASHBOARD OVER KIPAY GRAPHIC ORNAMENTS
- * (Alternating Left Visual / Right Text on Warm Sand #F5EFE7 — ZERO enclosing box!).
+ * 4. CLEAN STRAIGHT-ON MERCHANT DASHBOARD SHOWCASE — ZERO CROOKED OVERLAP, ZERO COVERED ROWS.
  */
 export function KiPayDashboardFeature() {
-  const isSm = useMinWidth(640);
   return (
-    <section className="overflow-x-clip bg-[#F5EFE7] py-20 lg:py-28">
+    <section className="overflow-x-clip bg-[#F5EFE7] py-22 lg:py-28">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-        <div className="grid items-center gap-14 lg:grid-cols-12">
-          {/* Left visual: Floating Dashboard + Paid Card + Custom KiPay Graphic Ornaments */}
-          <div className="relative order-2 flex min-h-[400px] items-center justify-center py-6 lg:order-1 lg:col-span-7 lg:min-h-[500px]">
-            <svg
-              viewBox="0 0 720 500"
+        <div className="grid items-center gap-12 lg:grid-cols-12">
+          {/* Left visual: Straight, Razor-Sharp, 100% Unobstructed Merchant Dashboard over KiPay Slant Accent */}
+          <div className="relative order-2 lg:order-1 lg:col-span-7">
+            {/* Subtle KiPay signature dual-bar color accents framing the clean device */}
+            <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 h-full w-full"
-              fill="none"
-            >
-              {/* Top-right KiPay dual slanted bars in orange + blue peeking boldly above dashboard */}
-              <path d="M510 10H678L660 44H492L510 10Z" fill="#F26522" />
-              <path d="M548 56H704L686 88H530L548 56Z" fill="#1456C6" opacity="0.28" />
+              className="pointer-events-none absolute -top-5 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[14px] bg-[#1456C6] sm:block"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-4 -bottom-5 hidden h-20 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522] sm:block"
+            />
 
-              {/* Bottom-left deep navy concentric target ring peeking boldly below dashboard */}
-              <circle cx="68" cy="430" r="60" fill="#0B1F3A" />
-              <circle cx="68" cy="430" r="38" stroke="#1456C6" strokeWidth="3.5" />
-              <circle cx="68" cy="430" r="16" stroke="#F26522" strokeWidth="4" />
-
-              {/* Top-left slanted dot matrix */}
-              <g fill="#1456C6" opacity="0.42">
-                {[0, 1, 2, 3].map((row) =>
-                  [0, 1, 2, 3, 4, 5].map((col) => (
-                    <circle
-                      key={`${row}-${col}`}
-                      cx={22 + col * 17 + row * 6}
-                      cy={24 + row * 17}
-                      r="3"
-                    />
-                  )),
-                )}
-              </g>
-            </svg>
-
-            {/* Main floating Merchant Dashboard */}
-            <div className="relative z-20 w-[85%] -rotate-[2deg] overflow-hidden rounded-[22px] bg-white shadow-[0_38px_86px_-18px_rgba(11,31,58,0.26)] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0">
-              <RealPhoto
-                id="ui-dashboard"
-                alt="Bảng tổng quan cửa hàng KiPay hiển thị doanh thu và giao dịch vừa nhận"
-                sizes="(max-width: 1024px) 90vw, 48vw"
-                className="block h-auto w-full"
-              />
-            </div>
-
-            {/* Overlapping crisp green Paid Confirmation Card */}
-            {isSm && (
-              <div className="absolute right-2 bottom-2 z-30 w-[32%] rotate-[4deg] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_72px_-14px_rgba(11,31,58,0.3)] transition-transform duration-500 hover:-translate-y-2 hover:rotate-0">
+            <div className="relative z-10 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-2 shadow-[0_40px_90px_-22px_rgba(11,31,58,0.3)] sm:p-2.5">
+              <div className="overflow-hidden rounded-[17px] bg-white">
                 <RealPhoto
-                  id="ui-paid-card"
-                  alt="Thẻ xác nhận thanh toán thành công tự động trên KiPay"
-                  sizes="22vw"
+                  id="ui-dashboard"
+                  alt="Bảng tổng quan cửa hàng KiPay hiển thị doanh thu 3.105.000 đ và 5 giao dịch thành công"
+                  sizes="(max-width: 1024px) 96vw, 56vw"
                   className="block h-auto w-full"
                 />
               </div>
-            )}
+            </div>
           </div>
 
           {/* Right text column */}
@@ -635,6 +601,15 @@ export function KiPayDashboardFeature() {
             <p className="mt-4 text-base leading-relaxed text-[#4A433C]">
               Mọi khoản chuyển khoản từ quán cà phê, nhà hàng đến đơn đặt trực tuyến đều hiện gọn gàng theo đúng mã đơn và ngân hàng nhận
             </p>
+
+            {/* Clean official bank strip */}
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={48} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={54} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={72} height={22} className="h-4 w-auto object-contain" />
+            </div>
+
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/cach-hoat-dong"
@@ -658,7 +633,7 @@ export function KiPayDashboardFeature() {
 }
 
 /**
- * 5. MULTI-ROW 3-LANE ALTERNATING WALL OF ALL 78 OFFICIAL VIETNAMESE BANKS (Image 4 Inspired, 100% Real Verified Banks).
+ * 5. MULTI-ROW 3-LANE ALTERNATING WALL OF ALL 78 OFFICIAL VIETNAMESE BANKS.
  */
 const ROW_1_BANKS = REAL_BANKS.slice(0, 26);
 const ROW_2_BANKS = REAL_BANKS.slice(26, 52);

@@ -327,5 +327,12 @@
     "fallback": "/images/screens/ui-lookup-1024w.webp",
     "avifSrcSet": "/images/screens/ui-lookup-640w.avif 640w, /images/screens/ui-lookup-1024w.avif 1024w",
     "webpSrcSet": "/images/screens/ui-lookup-640w.webp 640w, /images/screens/ui-lookup-1024w.webp 1024w"
+  },
+  "art-phone-hand-cutout": {
+    "width": 507,
+    "height": 771,
+    "fallback": "/images/opt/art-phone-hand-cutout-960w.webp",
+    "avifSrcSet": "/images/opt/art-phone-hand-cutout-540w.avif 540w, /images/opt/art-phone-hand-cutout-960w.avif 960w",
+    "webpSrcSet": "/images/opt/art-phone-hand-cutout-540w.webp 540w, /images/opt/art-phone-hand-cutout-960w.webp 960w"
   }
 }

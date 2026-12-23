@@ -298,5 +298,15 @@
       "edits": "Trimmed browser scrollbars and exported 12 standalone native 2x Retina AVIF + WebP product screens rendered as independent frameless floating DOM layers (zero enclosing box background) across Hero, Checkout Methods, API & Dashboard, and 5 Store scenes",
       "pagesUsed": ["/", "/san-pham", "/san-pham/*", "/giai-phap/*"]
     }
+    {
+      "path": "public/images/opt/art-phone-hand-cutout-{540w,960w}.{avif,webp}",
+      "optimized": "public/images/opt/art-phone-hand-cutout-*.{avif,webp}",
+      "source": "Unsplash (photo-1750056393356-d1de9d222a29) + Live KiPay Bếp Phố UI",
+      "originUrl": "https://images.unsplash.com/photo-1750056393356-d1de9d222a29",
+      "license": "Unsplash License + KiPay First-Party Product UI",
+      "downloadedAt": "2026-12-24",
+      "edits": "Flood-fill studio backdrop matting with 1px fringe erosion and 3x3 anti-aliased alpha channel producing a true transparent cutout floating seamlessly over warm sand background with zero rectangular seam",
+      "pagesUsed": ["/"]
+    }
   ]
 }

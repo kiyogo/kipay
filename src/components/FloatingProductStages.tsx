@@ -18,184 +18,106 @@ function useIsDesktop() {
 }
 
 /**
- * 1. HERO FLOATING MULTI-SCREEN STAGE — ZERO BACKGROUND BOX, ZERO CLIPPING.
- * Four independent real KiPay app screens suspended directly over the open page canvas.
+ * 1. INTERACTIVE ESPRESSO-BROWN PAYMENT METHODS STAGE — STRAIGHT, UNOBSTRUCTED, ZERO CROOKED OVERLAP.
+ * Visitors click between 4 real KiPay checkout views on the left while viewing the full crisp screen on the right.
  */
-export function HeroFloatingStage() {
-  const isDesktop = useIsDesktop();
-
-  if (!isDesktop) {
-    return (
-      <div className="relative mt-9">
-        <div className="-rotate-[1.5deg] overflow-hidden rounded-[20px] bg-white shadow-[0_26px_60px_-18px_rgba(11,31,58,0.26)]">
-          <RealPhoto
-            id="ui-cafe"
-            alt="Màn hình thanh toán VietQR Kiyo Coffee thực tế trên KiPay"
-            priority
-            sizes="96vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        <div className="relative z-10 -mt-5 grid grid-cols-12 items-start gap-3.5 px-1 sm:-mt-10 sm:gap-6">
-          <div className="col-span-6 mt-5 -rotate-[2.5deg] overflow-hidden rounded-[18px] bg-white shadow-[0_24px_54px_-14px_rgba(11,31,58,0.28)]">
-            <RealPhoto
-              id="ui-paid-card"
-              alt="Thông báo thanh toán thành công trên KiPay"
-              priority
-              sizes="48vw"
-              className="block h-auto w-full"
-            />
-          </div>
-
-          <div className="col-span-6 rotate-[3deg] rounded-[26px] bg-[#0B1F3A] p-[6px] shadow-[0_28px_64px_-14px_rgba(11,31,58,0.42)]">
-            <div className="overflow-hidden rounded-[20px] bg-white">
-              <RealPhoto
-                id="ui-cafe-mobile"
-                alt="Giao diện thanh toán di động KiPay"
-                priority
-                sizes="48vw"
-                className="block h-auto w-full"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative mt-11">
-      <div className="relative h-[600px] w-full xl:h-[635px]">
-        {/* Back-left: KiPay Merchant Dashboard */}
-        <div className="absolute top-[6px] left-0 z-10 w-[48%] -rotate-[5.5deg] overflow-hidden rounded-[22px] bg-white shadow-[0_32px_70px_-20px_rgba(11,31,58,0.22),0_4px_16px_-4px_rgba(11,31,58,0.08)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:-rotate-[2deg] hover:scale-[1.02]">
-          <RealPhoto
-            id="ui-dashboard"
-            alt="Bảng tổng quan cửa hàng KiPay hiển thị doanh thu và giao dịch vừa nhận"
-            priority
-            sizes="48vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Center hero focal: Kiyo Coffee VietQR Checkout */}
-        <div className="absolute top-[42px] left-[24%] z-20 w-[51%] -rotate-[2deg] overflow-hidden rounded-[24px] bg-white shadow-[0_44px_96px_-22px_rgba(11,31,58,0.32),0_8px_24px_-6px_rgba(11,31,58,0.12)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-0 hover:scale-[1.02]">
-          <RealPhoto
-            id="ui-cafe"
-            alt="Màn hình thanh toán VietQR Kiyo Coffee thực tế trên KiPay"
-            priority
-            sizes="51vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Bottom-left: Green Payment Confirmed Card — 100% unclipped above fold */}
-        <div className="absolute bottom-[20px] left-[7%] z-30 w-[24.5%] -rotate-[4deg] overflow-hidden rounded-[22px] bg-white shadow-[0_34px_76px_-18px_rgba(11,31,58,0.28),0_6px_18px_-4px_rgba(11,31,58,0.1)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-0 hover:scale-[1.03]">
-          <RealPhoto
-            id="ui-paid-card"
-            alt="Thông báo thanh toán thành công 115.000 đ xác nhận tự động trên KiPay"
-            priority
-            sizes="25vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Right: Deep-Navy Phone Frame with Kiyo Coffee Mobile VietQR — 100% unclipped */}
-        <div className="absolute top-[6px] right-[0.5%] z-30 w-[20.5%] rotate-[5.5deg] rounded-[34px] bg-[#0B1F3A] p-[8px] shadow-[0_44px_90px_-18px_rgba(11,31,58,0.44),0_10px_28px_-8px_rgba(11,31,58,0.22)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-[2deg] hover:scale-[1.02]">
-          <div className="overflow-hidden rounded-[26px] bg-white">
-            <RealPhoto
-              id="ui-cafe-mobile"
-              alt="Giao diện thanh toán di động Kiyo Coffee trên điện thoại"
-              priority
-              sizes="21vw"
-              className="block h-auto w-full"
-            />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+interface CheckoutView {
+  id: string;
+  label: string;
+  desc: string;
+  photo: PhotoId;
+  alt: string;
+  badgeLogo?: string;
 }
 
-/**
- * 2. CHECKOUT METHODS FLOATING STAGE — 3 separate floating screens over espresso brown canvas.
- * Zero outer frame, zero inner background box.
- */
+const CHECKOUT_VIEWS: CheckoutView[] = [
+  {
+    id: 'methods',
+    label: 'Chọn cách thanh toán',
+    desc: 'VietQR, thẻ quốc tế, ví và thẻ nội địa gọn trên một trang',
+    photo: 'ui-fashion',
+    alt: 'Trang chọn phương thức thanh toán Mộc Linen trên KiPay',
+  },
+  {
+    id: 'cafe-qr',
+    label: 'Quét mã VietQR tức thì',
+    desc: 'Điền sẵn số tiền và nội dung chuyển khoản về Vietcombank',
+    photo: 'ui-cafe',
+    alt: 'Trang mã thanh toán VietQR Kiyo Coffee trên KiPay',
+  },
+  {
+    id: 'restaurant',
+    label: 'Hóa đơn theo từng bàn',
+    desc: 'Tách riêng từng bàn ăn, chuyển thẳng về tài khoản MB Bank',
+    photo: 'ui-restaurant',
+    alt: 'Trang thanh toán Bếp Phố MB Bank trên KiPay',
+  },
+  {
+    id: 'hotel',
+    label: 'Thu cọc đặt phòng',
+    desc: 'Gắn sẵn mã đặt chỗ giúp lễ tân đối chiếu trong vài giây',
+    photo: 'ui-hotel',
+    alt: 'Trang đặt cọc Làng Biển Resort BIDV trên KiPay',
+  },
+];
+
 export function CheckoutFloatingStage() {
-  const isDesktop = useIsDesktop();
-
-  if (!isDesktop) {
-    return (
-      <div className="relative mt-10">
-        <div className="-rotate-[1.5deg] overflow-hidden rounded-[20px] bg-white shadow-[0_30px_68px_-14px_rgba(0,0,0,0.65)]">
-          <RealPhoto
-            id="ui-fashion"
-            alt="Trang chọn phương thức thanh toán KiPay"
-            sizes="96vw"
-            className="block h-auto w-full"
-          />
-        </div>
-        <div className="relative z-10 -mt-6 ml-auto w-[68%] rotate-[2.5deg] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.72)]">
-          <RealPhoto
-            id="ui-cafe-qr"
-            alt="Thẻ mã thanh toán VietQR KiPay"
-            sizes="68vw"
-            className="block h-auto w-full"
-          />
-        </div>
-      </div>
-    );
-  }
+  const [activeId, setActiveId] = useState<string>(CHECKOUT_VIEWS[0].id);
+  const current = CHECKOUT_VIEWS.find((v) => v.id === activeId) ?? CHECKOUT_VIEWS[0];
 
   return (
-    <div className="relative mt-14">
-      <div className="relative h-[540px] w-full xl:h-[600px]">
-        {/* Custom KiPay dark-canvas geometric accent layer */}
-        <svg
-          viewBox="0 0 1280 580"
+    <div className="mt-10 grid items-center gap-8 lg:mt-14 lg:grid-cols-12">
+      {/* Left 4 cols: Interactive Clean Scenario Tabs */}
+      <div className="space-y-2.5 lg:col-span-4">
+        {CHECKOUT_VIEWS.map((view) => {
+          const active = view.id === current.id;
+          return (
+            <button
+              key={view.id}
+              type="button"
+              onClick={() => setActiveId(view.id)}
+              className={`block w-full cursor-pointer rounded-[22px] p-5 text-left transition-all ${
+                active
+                  ? 'bg-white text-[#0B1F3A] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.5)]'
+                  : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.12]'
+              }`}
+            >
+              <div className="flex items-center justify-between gap-3">
+                <p className={`text-base font-bold ${active ? 'text-[#0B1F3A]' : 'text-white'}`}>
+                  {view.label}
+                </p>
+                <span
+                  aria-hidden="true"
+                  className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                    active ? 'bg-[#F26522]' : 'bg-white/25'
+                  }`}
+                />
+              </div>
+              <p className={`mt-1.5 text-xs leading-relaxed ${active ? 'text-[#4A5568]' : 'text-white/65'}`}>
+                {view.desc}
+              </p>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Right 8 cols: Full, Straight, Unobstructed Real KiPay Screen in Refined Glass Bezel */}
+      <div className="relative lg:col-span-8">
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          fill="none"
-        >
-          <g fill="#F26522" opacity="0.45">
-            {[0, 1, 2, 3].map((r) =>
-              [0, 1, 2, 3, 4, 5].map((c) => (
-                <circle key={`${r}-${c}`} cx={720 + c * 18 + r * 6} cy={468 + r * 18} r="2.8" />
-              )),
-            )}
-          </g>
-          <circle cx="1156" cy="72" r="54" stroke="#1456C6" strokeWidth="3" opacity="0.7" />
-          <circle cx="1156" cy="72" r="28" stroke="#F26522" strokeWidth="3" opacity="0.85" />
-          <circle cx="54" cy="526" r="10" fill="#F26522" />
-        </svg>
+          className="pointer-events-none absolute -top-4 -right-4 hidden h-24 w-48 -skew-x-[18deg] rounded-[16px] bg-[#F26522]/85 sm:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-4 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[16px] bg-[#1456C6]/75 sm:block"
+        />
 
-        {/* Left: Mộc Linen full payment methods selector */}
-        <div className="absolute top-[22px] left-0 z-10 w-[58%] -rotate-[4deg] overflow-hidden rounded-[24px] bg-white shadow-[0_46px_96px_-18px_rgba(0,0,0,0.68)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:-rotate-[1.5deg] hover:scale-[1.02]">
-          <RealPhoto
-            id="ui-fashion"
-            alt="Trang chọn phương thức thanh toán Mộc Linen với VietQR, thẻ quốc tế và ví KiPay"
-            sizes="58vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Center-right: Standalone VietQR Vietcombank Card */}
-        <div className="absolute top-[4px] right-[15%] z-20 w-[30%] rotate-[3.5deg] overflow-hidden rounded-[24px] bg-white shadow-[0_48px_100px_-18px_rgba(0,0,0,0.72)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-0 hover:scale-[1.03]">
-          <RealPhoto
-            id="ui-cafe-qr"
-            alt="Thẻ mã thanh toán VietQR Vietcombank rõ nét"
-            sizes="30vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Far-right: Angled Mobile Phone showing Bếp Phố MB Bank */}
-        <div className="absolute right-0 bottom-[6px] z-30 w-[19%] rotate-[7.5deg] rounded-[34px] bg-[#0B1F3A] p-[8px] shadow-[0_46px_96px_-16px_rgba(0,0,0,0.78)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-[3deg] hover:scale-[1.03]">
-          <div className="overflow-hidden rounded-[26px] bg-white">
+        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.08] p-2.5 ring-1 ring-white/15 backdrop-blur-md shadow-[0_46px_100px_-20px_rgba(0,0,0,0.75)] sm:p-3.5">
+          <div className="overflow-hidden rounded-[18px] bg-white">
             <RealPhoto
-              id="ui-restaurant-mobile"
-              alt="Màn hình điện thoại thanh toán Bếp Phố MB Bank trên KiPay"
-              sizes="20vw"
+              id={current.photo}
+              alt={current.alt}
+              sizes="(max-width: 1024px) 96vw, 62vw"
               className="block h-auto w-full"
             />
           </div>
@@ -206,85 +128,84 @@ export function CheckoutFloatingStage() {
 }
 
 /**
- * 3. API & DASHBOARD FLOATING STAGE — 3 separate floating screens directly on deep navy #0B1F3A.
- * Zero outer frame, zero inner background box.
+ * 2. INTERACTIVE DEEP-NAVY API & MERCHANT CONSOLE — 100% STRAIGHT, FULL-WIDTH, ZERO OVERLAP.
+ * Replaces crooked overlapping screens that sliced numbers off.
  */
-export function ApiFloatingStage() {
-  const isDesktop = useIsDesktop();
+interface DevView {
+  id: string;
+  label: string;
+  photo: PhotoId;
+  alt: string;
+}
 
-  if (!isDesktop) {
-    return (
-      <div className="relative mt-10 space-y-4">
-        <div className="-rotate-[1deg] overflow-hidden rounded-[18px] bg-white shadow-[0_28px_64px_-14px_rgba(0,0,0,0.6)]">
-          <RealPhoto
-            id="ui-api"
-            alt="Giao diện kết nối API KiPay"
-            sizes="96vw"
-            className="block h-auto w-full"
-          />
-        </div>
-        <div className="rotate-[1deg] overflow-hidden rounded-[18px] bg-white shadow-[0_28px_64px_-14px_rgba(0,0,0,0.6)]">
-          <RealPhoto
-            id="ui-dashboard"
-            alt="Bảng theo dõi giao dịch cửa hàng KiPay"
-            sizes="96vw"
-            className="block h-auto w-full"
-          />
-        </div>
-      </div>
-    );
-  }
+const DEV_VIEWS: DevView[] = [
+  {
+    id: 'api',
+    label: 'Thử gọi API trực tiếp',
+    photo: 'ui-api',
+    alt: 'Giao diện thử kết nối API v1 thực tế của KiPay',
+  },
+  {
+    id: 'dashboard',
+    label: 'Bảng theo dõi cửa hàng',
+    photo: 'ui-dashboard',
+    alt: 'Bảng tổng quan doanh thu và giao dịch vừa nhận trên KiPay',
+  },
+  {
+    id: 'ecommerce',
+    label: 'Trang thu tiền đơn hàng',
+    photo: 'ui-ecommerce',
+    alt: 'Trang thanh toán đơn hàng giao nhanh Kiyo Mart trên KiPay',
+  },
+];
+
+export function ApiFloatingStage() {
+  const [activeId, setActiveId] = useState<string>(DEV_VIEWS[0].id);
+  const current = DEV_VIEWS.find((v) => v.id === activeId) ?? DEV_VIEWS[0];
 
   return (
-    <div className="relative mt-14">
-      <div className="relative h-[570px] w-full xl:h-[630px]">
-        {/* Custom KiPay navy-canvas geometric accent layer */}
-        <svg
-          viewBox="0 0 1280 600"
+    <div className="mt-10 lg:mt-12">
+      {/* Crisp Interactive Tab Bar */}
+      <div className="flex flex-wrap items-center gap-2.5">
+        {DEV_VIEWS.map((tab) => {
+          const active = tab.id === current.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setActiveId(tab.id)}
+              className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
+                active
+                  ? 'bg-[#1456C6] text-white shadow-[0_10px_28px_-6px_rgba(20,86,198,0.6)]'
+                  : 'bg-white/10 text-white/80 hover:bg-white/18 hover:text-white'
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Full Straight Unobstructed Display Frame with KiPay Slant Accent */}
+      <div className="relative mt-7">
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          fill="none"
-        >
-          <path d="M980 20H1164L1142 54H958L980 20Z" fill="#1456C6" opacity="0.48" />
-          <path d="M1018 70H1180L1162 98H1000L1018 70Z" fill="#F26522" opacity="0.65" />
-          <g fill="#60A5FA" opacity="0.4">
-            {[0, 1, 2, 3].map((r) =>
-              [0, 1, 2, 3, 4].map((c) => (
-                <circle key={`${r}-${c}`} cx={520 + c * 18 + r * 6} cy={518 + r * 18} r="2.8" />
-              )),
-            )}
-          </g>
-          <circle cx="1220" cy="112" r="10" fill="#F26522" />
-        </svg>
+          className="pointer-events-none absolute -top-4 right-8 hidden h-20 w-52 -skew-x-[18deg] rounded-[16px] bg-[#1456C6]/75 sm:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-4 left-8 hidden h-16 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522]/80 sm:block"
+        />
 
-        {/* Top-left: Real KiPay Developer API v1 */}
-        <div className="absolute top-[6px] left-0 z-10 w-[55%] -rotate-[3.5deg] overflow-hidden rounded-[22px] bg-white shadow-[0_46px_96px_-18px_rgba(0,0,0,0.62)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:-rotate-[1deg] hover:scale-[1.02]">
-          <RealPhoto
-            id="ui-api"
-            alt="Giao diện thử kết nối API thanh toán thực tế của KiPay"
-            sizes="55vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Right-bottom: Real KiPay Merchant Dashboard */}
-        <div className="absolute right-0 bottom-[26px] z-20 w-[53%] rotate-[3deg] overflow-hidden rounded-[24px] bg-white shadow-[0_48px_100px_-18px_rgba(0,0,0,0.68)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-0 hover:scale-[1.02]">
-          <RealPhoto
-            id="ui-dashboard"
-            alt="Bảng tổng quan cửa hàng và giao dịch vừa nhận trên KiPay"
-            sizes="53vw"
-            className="block h-auto w-full"
-          />
-        </div>
-
-        {/* Bottom-left: Real Transaction Lookup Bar */}
-        <div className="absolute bottom-[6px] left-[4%] z-30 w-[37%] -rotate-[2deg] overflow-hidden rounded-[18px] bg-white p-2.5 shadow-[0_36px_80px_-16px_rgba(0,0,0,0.66)] transition-all duration-500 ease-out hover:z-40 hover:-translate-y-2 hover:rotate-0 hover:scale-[1.03]">
-          <RealPhoto
-            id="ui-lookup"
-            alt="Thanh tra cứu trạng thái giao dịch trực tiếp của KiPay"
-            sizes="37vw"
-            className="block h-auto w-full rounded-[10px]"
-          />
+        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.07] p-2.5 ring-1 ring-white/15 backdrop-blur-md shadow-[0_48px_100px_-20px_rgba(0,0,0,0.68)] sm:p-4">
+          <div className="overflow-hidden rounded-[18px] bg-white">
+            <RealPhoto
+              id={current.photo}
+              alt={current.alt}
+              sizes="(max-width: 1380px) 96vw, 1300px"
+              className="block h-auto w-full"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -292,9 +213,7 @@ export function ApiFloatingStage() {
 }
 
 /**
- * 4. REAL STORE PHOTO + SEPARATE INDEPENDENT FLOATING KIPAY UI SCREEN(S).
- * The store photograph stays pure & full-bleed while real Retina KiPay UI screens float cleanly
- * on top as separate interactive DOM elements (never cropped or baked into a JPEG).
+ * 3. REAL STORE PHOTO + SEPARATE INDEPENDENT FLOATING KIPAY UI SCREEN(S).
  */
 interface StoreFloatingOverlayProps {
   variant: 'cafe' | 'restaurant' | 'fashion' | 'hotel' | 'ecommerce';
@@ -329,7 +248,7 @@ export function StoreFloatingVisual({
       {variant === 'cafe' && (
         <>
           {isDesktop && (
-            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] -rotate-[4deg] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.58)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:-rotate-[2deg]">
+            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.58)] transition-transform duration-500 group-hover:-translate-y-2">
               <RealPhoto
                 id="ui-paid-card"
                 alt="Xác nhận thanh toán thành công Kiyo Coffee 115.000 đ"
@@ -338,7 +257,7 @@ export function StoreFloatingVisual({
               />
             </div>
           )}
-          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rotate-[4.5deg] rounded-[26px] bg-[#0B1F3A] p-[6px] shadow-[0_38px_84px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[2deg] sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
+          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[26px] bg-[#0B1F3A] p-[6px] shadow-[0_38px_84px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
             <div className="overflow-hidden rounded-[20px] bg-white sm:rounded-[26px]">
               <RealPhoto
                 id="ui-cafe-mobile"
@@ -352,7 +271,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'restaurant' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] rotate-[3deg] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[1deg] sm:w-[54%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[54%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-restaurant"
             alt="Trang thanh toán Bếp Phố 680.000 đ qua MB Bank VietQR"
@@ -363,7 +282,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'fashion' && (
-        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] -rotate-[3deg] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.66)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:-rotate-[1deg] sm:w-[54%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.66)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[54%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-fashion"
             alt="Trang chọn phương thức thanh toán Mộc Linen 490.000 đ"
@@ -374,7 +293,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'hotel' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] rotate-[3deg] overflow-hidden rounded-[16px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.66)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[1deg] sm:w-[60%] sm:rounded-[18px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[16px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.66)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[60%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-hotel"
             alt="Trang đặt cọc Làng Biển Resort 1.500.000 đ qua BIDV VietQR"
@@ -385,7 +304,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'ecommerce' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] -rotate-[3deg] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:-rotate-[1deg] sm:w-[52%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[52%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-ecommerce"
             alt="Trang thanh toán đơn giao nhanh Kiyo Mart 320.000 đ qua Techcombank"

@@ -322,22 +322,29 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10. WARM BROWN SEAMLESS STUDIO + INTERACTIVE BANK QR PREVIEW */}
-      <section className="bg-gradient-to-b from-[#E5D7CC] via-[#EFE7E0] to-[#F7F3F0] py-24 lg:py-32">
+      {/* 10. WARM SAND SEAMLESS TRANSPARENT HAND CUTOUT + LIVE INTERACTIVE BANK QR PICKER */}
+      <section className="overflow-hidden bg-[#F5EFE7] pt-20 pb-0 lg:pt-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-6">
-              <div className="[mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,black_70%,transparent_100%)]">
-                <RealPhoto
-                  id="art-v5-phone-brown"
-                  alt="Tay cầm điện thoại hiển thị trang thanh toán KiPay hòa liền nền nâu ấm"
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </div>
+          <div className="grid items-end gap-12 lg:grid-cols-12">
+            <div className="relative flex justify-center lg:col-span-6">
+              {/* Subtle KiPay slanted signature arc behind the real transparent cutout hand */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-10 left-1/2 h-72 w-72 -translate-x-1/2 -skew-x-[16deg] rounded-[36px] bg-[#E8DDD0]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-24 left-[18%] h-14 w-32 -skew-x-[18deg] rounded-[14px] bg-[#1456C6]/15"
+              />
+              <RealPhoto
+                id="art-phone-hand-cutout"
+                alt="Tay cầm điện thoại hiển thị mã thanh toán Bếp Phố trên KiPay tách nền hoàn toàn"
+                sizes="(max-width: 1024px) 92vw, 44vw"
+                className="relative z-10 h-auto w-[310px] sm:w-[390px] lg:w-[440px]"
+              />
             </div>
 
-            <div className="min-w-0 lg:col-span-6">
+            <div className="min-w-0 pb-20 lg:col-span-6 lg:pb-24">
               <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl lg:text-[38px]">
                 Chọn ngân hàng xem mã QR
               </h2>
