@@ -11,7 +11,7 @@
       "swiftCode": "ICBVVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/icb.png",
+      "logoPath": "/logos/banks-opt/icb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/ICB.png"
     },
     {
@@ -22,7 +22,7 @@
       "swiftCode": "BFTVVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vcb.png",
+      "logoPath": "/logos/banks-opt/vcb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VCB.png"
     },
     {
@@ -33,7 +33,7 @@
       "swiftCode": "BIDVVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/bidv.png",
+      "logoPath": "/logos/banks-opt/bidv.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BIDV.png"
     },
     {
@@ -44,7 +44,7 @@
       "swiftCode": "VBAAVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vba.png",
+      "logoPath": "/logos/banks-opt/vba.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VBA.png"
     },
     {
@@ -55,7 +55,7 @@
       "swiftCode": "ORCOVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/ocb.png",
+      "logoPath": "/logos/banks-opt/ocb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/OCB.png"
     },
     {
@@ -66,7 +66,7 @@
       "swiftCode": "MSCBVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/mb.png",
+      "logoPath": "/logos/banks-opt/mb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/MB.png"
     },
     {
@@ -77,7 +77,7 @@
       "swiftCode": "VTCBVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/tcb.png",
+      "logoPath": "/logos/banks-opt/tcb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/TCB.png"
     },
     {
@@ -88,7 +88,7 @@
       "swiftCode": "ASCBVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/acb.png",
+      "logoPath": "/logos/banks-opt/acb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/ACB.png"
     },
     {
@@ -99,7 +99,7 @@
       "swiftCode": "VPBKVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vpb.png",
+      "logoPath": "/logos/banks-opt/vpb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VPB.png"
     },
     {
@@ -110,7 +110,7 @@
       "swiftCode": "TPBVVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/tpb.png",
+      "logoPath": "/logos/banks-opt/tpb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/TPB.png"
     },
     {
@@ -121,7 +121,7 @@
       "swiftCode": "SGTTVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/stb.png",
+      "logoPath": "/logos/banks-opt/stb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SACOMBANK.png"
     },
     {
@@ -132,7 +132,7 @@
       "swiftCode": "HDBCVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/hdb.png",
+      "logoPath": "/logos/banks-opt/hdb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/HDB.png"
     },
     {
@@ -143,7 +143,7 @@
       "swiftCode": "VCBCVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vccb.png",
+      "logoPath": "/logos/banks-opt/vccb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VCCB.png"
     },
     {
@@ -154,7 +154,7 @@
       "swiftCode": "SACLVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/scb.png",
+      "logoPath": "/logos/banks-opt/scb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SCB.png"
     },
     {
@@ -165,7 +165,7 @@
       "swiftCode": "VNIBVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vib.png",
+      "logoPath": "/logos/banks-opt/vib.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VIB.png"
     },
     {
@@ -176,7 +176,7 @@
       "swiftCode": "SHBAVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/shb.png",
+      "logoPath": "/logos/banks-opt/shb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SHB.png"
     },
     {
@@ -187,7 +187,7 @@
       "swiftCode": "EBVIVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/eib.png",
+      "logoPath": "/logos/banks-opt/eib.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/EIB.png"
     },
     {
@@ -198,7 +198,7 @@
       "swiftCode": "MCOBVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/msb.png",
+      "logoPath": "/logos/banks-opt/msb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/MSB.png"
     },
     {
@@ -209,7 +209,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/cake.png",
+      "logoPath": "/logos/banks-opt/cake.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/CAKE.png"
     },
     {
@@ -220,7 +220,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/ubank.png",
+      "logoPath": "/logos/banks-opt/ubank.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/Ubank.png"
     },
     {
@@ -231,7 +231,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vtlmoney.png",
+      "logoPath": "/logos/banks-opt/vtlmoney.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VTLMONEY.png"
     },
     {
@@ -242,7 +242,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/timo.png",
+      "logoPath": "/logos/banks-opt/timo.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/TIMO.png"
     },
     {
@@ -253,7 +253,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vnptmoney.png",
+      "logoPath": "/logos/banks-opt/vnptmoney.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VNPTMONEY.png"
     },
     {
@@ -264,7 +264,7 @@
       "swiftCode": "SBITVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/sgicb.png",
+      "logoPath": "/logos/banks-opt/sgicb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SGICB.png"
     },
     {
@@ -275,7 +275,7 @@
       "swiftCode": "NASCVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/bab.png",
+      "logoPath": "/logos/banks-opt/bab.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BAB.png"
     },
     {
@@ -286,7 +286,7 @@
       "swiftCode": "WBVNVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/pvcb.png",
+      "logoPath": "/logos/banks-opt/pvcb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/PVCB.png"
     },
     {
@@ -297,7 +297,7 @@
       "swiftCode": "WBVNVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/pvdb.png",
+      "logoPath": "/logos/banks-opt/pvdb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/PVCB%20Pay.png"
     },
     {
@@ -308,7 +308,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/momo.png",
+      "logoPath": "/logos/banks-opt/momo.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/momo.png"
     },
     {
@@ -319,7 +319,7 @@
       "swiftCode": "OCBKUS3M",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/mbv.png",
+      "logoPath": "/logos/banks-opt/mbv.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/MBV.png"
     },
     {
@@ -330,7 +330,7 @@
       "swiftCode": "NVBAVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/ncb.png",
+      "logoPath": "/logos/banks-opt/ncb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/NCB.png"
     },
     {
@@ -341,7 +341,7 @@
       "swiftCode": "SHBKVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/shbvn.png",
+      "logoPath": "/logos/banks-opt/shbvn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SHBVN.png"
     },
     {
@@ -352,7 +352,7 @@
       "swiftCode": "ABBKVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/abb.png",
+      "logoPath": "/logos/banks-opt/abb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/ABB.png"
     },
     {
@@ -363,7 +363,7 @@
       "swiftCode": "VNACVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vab.png",
+      "logoPath": "/logos/banks-opt/vab.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VAB.png"
     },
     {
@@ -374,7 +374,7 @@
       "swiftCode": "NAMAVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/nab.png",
+      "logoPath": "/logos/banks-opt/nab.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/NAB.png"
     },
     {
@@ -385,7 +385,7 @@
       "swiftCode": "PGBLVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/pgb.png",
+      "logoPath": "/logos/banks-opt/pgb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/PGB.png"
     },
     {
@@ -396,7 +396,7 @@
       "swiftCode": "VNTTVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vietbank.png",
+      "logoPath": "/logos/banks-opt/vietbank.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VIETBANK.png"
     },
     {
@@ -407,7 +407,7 @@
       "swiftCode": "BVBVVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/bvb.png",
+      "logoPath": "/logos/banks-opt/bvb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BVB.png"
     },
     {
@@ -418,7 +418,7 @@
       "swiftCode": "SEAVVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/seab.png",
+      "logoPath": "/logos/banks-opt/seab.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SEAB.png"
     },
     {
@@ -429,7 +429,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/coopbank.png",
+      "logoPath": "/logos/banks-opt/coopbank.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/COOPBANK.png"
     },
     {
@@ -440,7 +440,7 @@
       "swiftCode": "LVBKVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/lpb.png",
+      "logoPath": "/logos/banks-opt/lpb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/LPBANK.png"
     },
     {
@@ -451,7 +451,7 @@
       "swiftCode": "KLBKVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/klb.png",
+      "logoPath": "/logos/banks-opt/klb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/KLB.png"
     },
     {
@@ -462,7 +462,7 @@
       "swiftCode": "KASIVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/kbank.png",
+      "logoPath": "/logos/banks-opt/kbank.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/KBank.png"
     },
     {
@@ -473,7 +473,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/kebhanahn.png",
+      "logoPath": "/logos/banks-opt/kebhanahn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/KEBHANAHN.png"
     },
     {
@@ -484,7 +484,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/cubhcm.png",
+      "logoPath": "/logos/banks-opt/cubhcm.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/CUB.png"
     },
     {
@@ -495,7 +495,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/mafc.png",
+      "logoPath": "/logos/banks-opt/mafc.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/MAFC.png"
     },
     {
@@ -506,7 +506,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/tnex.png",
+      "logoPath": "/logos/banks-opt/tnex.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/TNEX.png"
     },
     {
@@ -517,7 +517,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/zalopay.png",
+      "logoPath": "/logos/banks-opt/zalopay.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/ZALOPAY.png"
     },
     {
@@ -528,7 +528,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/baokim.png",
+      "logoPath": "/logos/banks-opt/baokim.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BAOKIM.png"
     },
     {
@@ -539,7 +539,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/kebhanahcm.png",
+      "logoPath": "/logos/banks-opt/kebhanahcm.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/KEBHANAHCM.png"
     },
     {
@@ -550,7 +550,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/vbsp.png",
+      "logoPath": "/logos/banks-opt/vbsp.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VBSP.png"
     },
     {
@@ -561,7 +561,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/mvas.png",
+      "logoPath": "/logos/banks-opt/mvas.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/MVAS.png"
     },
     {
@@ -572,7 +572,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/icbc.png",
+      "logoPath": "/logos/banks-opt/icbc.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/ICBC.png"
     },
     {
@@ -583,7 +583,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/esun.png",
+      "logoPath": "/logos/banks-opt/esun.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/ESUN.png"
     },
     {
@@ -594,7 +594,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/bsp.png",
+      "logoPath": "/logos/banks-opt/bsp.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BSP.png"
     },
     {
@@ -605,7 +605,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/bochk.png",
+      "logoPath": "/logos/banks-opt/bochk.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BOCHK.png"
     },
     {
@@ -616,7 +616,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/bnphn.png",
+      "logoPath": "/logos/banks-opt/bnphn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BNP.png"
     },
     {
@@ -627,7 +627,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/bidc.png",
+      "logoPath": "/logos/banks-opt/bidc.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BIDC.png"
     },
     {
@@ -638,7 +638,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/bnphcm.png",
+      "logoPath": "/logos/banks-opt/bnphcm.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/BNP.png"
     },
     {
@@ -649,7 +649,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/vicasso.png",
+      "logoPath": "/logos/banks-opt/vicasso.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VICASSO.png"
     },
     {
@@ -660,7 +660,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/ivb.png",
+      "logoPath": "/logos/banks-opt/ivb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/IVB.png"
     },
     {
@@ -671,7 +671,7 @@
       "swiftCode": "GTBAVNVX",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/cbb.png",
+      "logoPath": "/logos/banks-opt/cbb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VCBNeo.png"
     },
     {
@@ -682,7 +682,7 @@
       "swiftCode": "CIBBVNVN",
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/cimb.png",
+      "logoPath": "/logos/banks-opt/cimb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/CIMB.png"
     },
     {
@@ -693,7 +693,7 @@
       "swiftCode": "DBSSVNVX",
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/dbs.png",
+      "logoPath": "/logos/banks-opt/dbs.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/DBS.png"
     },
     {
@@ -704,7 +704,7 @@
       "swiftCode": "EACBVNVX",
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vikki.png",
+      "logoPath": "/logos/banks-opt/vikki.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/DOB.png"
     },
     {
@@ -715,7 +715,7 @@
       "swiftCode": "GBNKVNVX",
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/gpb.png",
+      "logoPath": "/logos/banks-opt/gpb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/GPB.png"
     },
     {
@@ -726,7 +726,7 @@
       "swiftCode": "HLBBVNVX",
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/hlbvn.png",
+      "logoPath": "/logos/banks-opt/hlbvn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/HLBVN.png"
     },
     {
@@ -737,7 +737,7 @@
       "swiftCode": "HSBCVNVX",
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/hsbc.png",
+      "logoPath": "/logos/banks-opt/hsbc.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/HSBC.png"
     },
     {
@@ -748,7 +748,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/ibkhn.png",
+      "logoPath": "/logos/banks-opt/ibkhn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/IBK.png"
     },
     {
@@ -759,7 +759,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/ibkhcm.png",
+      "logoPath": "/logos/banks-opt/ibkhcm.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/IBK.png"
     },
     {
@@ -770,7 +770,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/citibank.png",
+      "logoPath": "/logos/banks-opt/citibank.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/CITIBANK.png"
     },
     {
@@ -781,7 +781,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/nhbhn.png",
+      "logoPath": "/logos/banks-opt/nhbhn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/NHB%20HN.png"
     },
     {
@@ -792,7 +792,7 @@
       "swiftCode": "VIDPVNVX",
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/pbvn.png",
+      "logoPath": "/logos/banks-opt/pbvn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/PBVN.png"
     },
     {
@@ -803,7 +803,7 @@
       "swiftCode": "SCBLVNVX",
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/scvn.png",
+      "logoPath": "/logos/banks-opt/scvn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/SCVN.png"
     },
     {
@@ -814,7 +814,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/uob.png",
+      "logoPath": "/logos/banks-opt/uob.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/UOB.png"
     },
     {
@@ -825,7 +825,7 @@
       "swiftCode": null,
       "transferSupported": false,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/vrb.png",
+      "logoPath": "/logos/banks-opt/vrb.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/VRB.png"
     },
     {
@@ -836,7 +836,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": true,
-      "logoPath": "/logos/banks/wvn.png",
+      "logoPath": "/logos/banks-opt/wvn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/WVN.png"
     },
     {
@@ -847,7 +847,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/kbhn.png",
+      "logoPath": "/logos/banks-opt/kbhn.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/KB.png"
     },
     {
@@ -858,7 +858,7 @@
       "swiftCode": null,
       "transferSupported": true,
       "lookupSupported": false,
-      "logoPath": "/logos/banks/kbhcm.png",
+      "logoPath": "/logos/banks-opt/kbhcm.webp",
       "sourceUrl": "https://cdn.vietqr.io/img/KB.png"
     }
   ]

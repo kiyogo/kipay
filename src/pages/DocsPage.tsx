@@ -164,7 +164,7 @@ export function DocsPage() {
                     {copiedId === 'url' ? 'Đã chép' : 'Copy'}
                   </button>
                 </div>
-                <pre className="no-scrollbar overflow-x-auto font-mono text-xs leading-6 text-white">
+                <pre className="whitespace-pre-wrap break-all font-mono text-xs leading-6 text-white">
                   <code>{vietqrTemplateUrl}</code>
                 </pre>
               </div>

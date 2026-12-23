@@ -209,10 +209,15 @@ export function IndustryDetailPage() {
                   {spec.subtitle}
                 </p>
                 {matchedPlatforms.length > 0 && (
-                  <div className="mt-8 flex flex-wrap items-center gap-4">
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
                     {matchedPlatforms.map((p) => (
-                      <div key={p.name} className="inline-flex items-center gap-2 text-xs text-white/85">
-                        <img src={p.logo} alt={p.name} width={20} height={20} className="h-5 w-5 object-contain" />
+                      <div
+                        key={p.name}
+                        className="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pr-3.5 pl-2 text-xs font-medium text-white"
+                      >
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white p-1">
+                          <img src={p.logo} alt={p.name} width={16} height={16} className="h-4 w-4 object-contain" />
+                        </span>
                         <span>{p.name}</span>
                       </div>
                     ))}
@@ -240,9 +245,8 @@ export function IndustryDetailPage() {
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="min-w-0 space-y-8 lg:col-span-6">
             <div>
-              <p className="font-mono text-xs text-[#E8432E]">Điểm phù hợp cho {spec.name}</p>
-              <h2 className="mt-2 text-3xl font-extrabold text-[#111318]">
-                Gọn hơn ở mỗi lần khách chuyển khoản.
+              <h2 className="text-3xl font-extrabold tracking-tight text-[#111318]">
+                {spec.sectionHeading}
               </h2>
             </div>
 

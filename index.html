@@ -20,18 +20,34 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link
       rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/be-vietnam-pro-vietnamese-800.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/be-vietnam-pro-vietnamese-400.woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
       as="image"
       type="image/avif"
       href="/images/opt/photo-checkout-smile-1280w.avif"
       imagesrcset="/images/opt/photo-checkout-smile-640w.avif 640w, /images/opt/photo-checkout-smile-1280w.avif 1280w"
       imagesizes="(max-width: 1024px) 100vw, 58vw"
+      fetchpriority="high"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="style"
+      href="/fonts/fonts.css"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
   </head>
   <body class="bg-white text-[#111318] antialiased selection:bg-[#E8432E]/15 selection:text-[#111318]">
     <div id="root"></div>

@@ -193,12 +193,12 @@
       "pagesUsed": ["/ve-kipay", "/kien-thuc"]
     },
     {
-      "path": "public/logos/banks/*.png (78 files)",
+      "path": "public/logos/banks/*.png & public/logos/banks-opt/*.webp (78 files each)",
       "source": "VietQR Public Registry CDN",
       "originUrl": "https://api.vietqr.io/v2/banks",
       "license": "Official bank brand marks published in VietQR public registry for informational display",
       "downloadedAt": "2026-12-23",
-      "edits": "Stored locally unchanged without color alteration or cropping",
+      "edits": "Originals preserved in public/logos/banks/*.png; retina-optimized WebP (max height 96px, preserving exact brand colors, alpha & aspect ratio) generated via Sharp into public/logos/banks-opt/*.webp (1616 KiB -> 379 KiB)",
       "pagesUsed": ["/", "/ngan-hang", "/ngan-hang/:code", "/vietqr", "/giai-phap/*", "/bao-mat"]
     },
     {
@@ -218,6 +218,15 @@
       "downloadedAt": "2026-12-23",
       "edits": "Downloaded official single-color brand hex SVGs without distortion",
       "pagesUsed": ["/tich-hop", "/tich-hop/*", "/tai-lieu", "/giai-phap/*"]
+    },
+    {
+      "path": "public/fonts/*.woff2 & public/fonts/fonts.css (16 WOFF2 subsets)",
+      "source": "Google Fonts (Be Vietnam Pro & JetBrains Mono)",
+      "originUrl": "https://fonts.google.com/specimen/Be+Vietnam+Pro",
+      "license": "SIL Open Font License 1.1 (OFL-1.1)",
+      "downloadedAt": "2026-12-23",
+      "edits": "Self-hosted Vietnamese + Latin WOFF2 subsets locally with font-display: swap to eliminate external render-blocking font requests",
+      "pagesUsed": ["All 119 routes"]
     }
   ]
 }

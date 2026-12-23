@@ -13,6 +13,7 @@ export interface IndustrySpec {
   shortTag: string;
   headline: string;
   subtitle: string;
+  sectionHeading: string;
   layout: IndustryLayoutStyle;
   primaryPhoto: PhotoId;
   primaryAlt: string;
@@ -32,6 +33,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'F&B tại quầy',
     headline: 'Quét mã tại quầy, giảm chờ giờ cao điểm.',
     subtitle: 'Chuẩn VietQR giúp khách mở ứng dụng ngân hàng chuyển đúng số tiền ly nước chỉ trong một thao tác quét.',
+    sectionHeading: 'Khách tự quét mã, pha chế không bị gián đoạn.',
     layout: 'fullbleed',
     primaryPhoto: 'photo-saigon-cafe',
     primaryAlt: 'Không gian quán cà phê Sài Gòn buổi tối đông khách',
@@ -52,6 +54,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Bàn ăn & Thu ngân',
     headline: 'Thanh toán ngay tại bàn, gọn nhẹ cho thu ngân.',
     subtitle: 'Hiển thị mã VietQR kèm số bàn và tổng hóa đơn trực tiếp trên phiếu tính tiền hoặc màn hình quầy.',
+    sectionHeading: 'Tách rõ từng hóa đơn và số bàn ngay trên giao dịch.',
     layout: 'panorama',
     primaryPhoto: 'photo-restaurant',
     primaryAlt: 'Không gian nhà hàng ẩm thực ấm cúng',
@@ -72,6 +75,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Cửa hàng & Chuỗi',
     headline: 'Tách bạch giao dịch từng cửa hàng trên một chuẩn QR.',
     subtitle: 'Dễ dàng kiểm soát dòng tiền chuyển khoản từ cửa hàng độc lập đến điểm bán nhiều thu ngân.',
+    sectionHeading: 'Giảm sai sót ở quầy thu ngân mọi khung giờ.',
     layout: 'asymmetric-pair',
     primaryPhoto: 'photo-checkout-smile',
     primaryAlt: 'Thu ngân cửa hàng bán lẻ tiếp đón khách hàng',
@@ -92,6 +96,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Website & Kho vận',
     headline: 'Khách quét mã trên trang thanh toán, kho vận rõ đơn hơn.',
     subtitle: 'Nhúng ảnh VietQR chứa sẵn mã đơn hàng vào trang checkout để khách không phải gõ lại số tài khoản.',
+    sectionHeading: 'Đơn hàng khớp sẵn số tiền và mã định danh.',
     layout: 'split-dark',
     primaryPhoto: 'photo-packaging',
     primaryAlt: 'Kho đóng gói đơn hàng thương mại điện tử',
@@ -113,6 +118,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Boutique & Showroom',
     headline: 'Trải nghiệm thanh toán tinh gọn, giữ trọn không gian thương hiệu.',
     subtitle: 'Thay thế bảng số tài khoản in rối mắt bằng mã VietQR rõ nét tại quầy thử đồ và thu ngân.',
+    sectionHeading: 'Giữ trọn sự tinh tế ở quầy boutique lẫn đơn online.',
     layout: 'lookbook',
     primaryPhoto: 'photo-fashion',
     primaryAlt: 'Không gian cửa hàng thời trang boutique hiện đại',
@@ -133,6 +139,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Đặt phòng & Lễ tân',
     headline: 'Nhận cọc phòng rõ mã đặt chỗ, lễ tân đối chiếu tức thì.',
     subtitle: 'Gửi ảnh VietQR chứa sẵn mã booking cho khách xác nhận cọc trước khi nhận phòng.',
+    sectionHeading: 'Rõ ràng từng khoản cọc và phụ thu theo mã booking.',
     layout: 'fullbleed',
     primaryPhoto: 'photo-hotel',
     primaryAlt: 'Khu nghỉ dưỡng và homestay ven biển',
@@ -153,6 +160,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Học phí & Khóa học',
     headline: 'Chuẩn hóa nội dung chuyển khoản học phí theo mã học viên.',
     subtitle: 'Giúp bộ phận học vụ tránh tình trạng phụ huynh chuyển khoản quên ghi họ tên hoặc mã lớp.',
+    sectionHeading: 'Phân loại học phí theo mã lớp ngay khi nhận tiền.',
     layout: 'asymmetric-pair',
     primaryPhoto: 'photo-education',
     primaryAlt: 'Học viên và giảng viên trao đổi tại trung tâm đào tạo',
@@ -173,6 +181,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Lịch hẹn & Dịch vụ',
     headline: 'Thanh toán nhẹ nhàng tại lễ tân, không làm gián đoạn trải nghiệm.',
     subtitle: 'Quét mã VietQR nhanh cho cả tiền cọc giữ lịch lẫn thanh toán gói liệu trình tại quầy.',
+    sectionHeading: 'Mượt mà từ đặt cọc giữ lịch đến tất toán tại quầy.',
     layout: 'lookbook',
     primaryPhoto: 'photo-checkout-smile',
     primaryAlt: 'Quầy lễ tân salon và spa tiếp đón khách hàng',
@@ -193,6 +202,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'Giao nhận & COD',
     headline: 'Chuyển khoản thay tiền mặt ngay tại điểm giao hàng.',
     subtitle: 'Tạo mã VietQR gắn mã vận đơn để người nhận thanh toán trực tiếp về tài khoản đơn vị vận chuyển.',
+    sectionHeading: 'Khớp chính xác khoản thu hộ trên từng mã vận đơn.',
     layout: 'panorama',
     primaryPhoto: 'photo-packaging',
     primaryAlt: 'Hệ thống kho vận và phân loại hàng hóa',
@@ -213,6 +223,7 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
     shortTag: 'API & Tự động hóa',
     headline: 'Chuẩn mở cho đội ngũ kỹ thuật tự xây luồng thanh toán.',
     subtitle: 'Kết hợp chuẩn ảnh VietQR, danh bạ mã BIN công khai và xác thực chữ ký HMAC-SHA256.',
+    sectionHeading: 'Tích hợp dựa trên chuẩn mở, rõ ràng từng thông số.',
     layout: 'split-dark',
     primaryPhoto: 'photo-code-laptop',
     primaryAlt: 'Lập trình viên xây dựng ứng dụng phần mềm',

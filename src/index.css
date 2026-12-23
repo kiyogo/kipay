@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../src");
+@source "../index.html";
 
 @theme {
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -9,7 +10,7 @@
   --color-brand-hover: #C93320;
   --color-ink: #111318;
   --color-ink-muted: #4F5664;
-  --color-ink-subtle: #6E7583;
+  --color-ink-subtle: #5C6370;
   --color-surface: #FFFFFF;
   --color-surface-warm: #F6F4EF;
   --color-surface-warm-hover: #EDE9E0;

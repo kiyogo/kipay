@@ -53,8 +53,8 @@ export function ProductsOverviewPage() {
           <div className="relative min-w-0 pb-10 lg:col-span-6">
             <div className="overflow-hidden rounded-[34px] shadow-xl">
               <RealPhoto
-                id="photo-office"
-                alt="Không gian kiến trúc tối giản"
+                id="photo-studio-desk"
+                alt="Không gian làm việc và triển khai giải pháp VietQR"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[16/10] w-full object-cover"
@@ -62,8 +62,8 @@ export function ProductsOverviewPage() {
             </div>
             <div className="hidden w-52 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white sm:absolute sm:right-6 sm:bottom-0 sm:block">
               <RealPhoto
-                id="photo-checkout-smile"
-                alt="Thanh toán trực tiếp tại quầy"
+                id="photo-barista-pour"
+                alt="Thanh toán trực tiếp tại quầy F&B"
                 sizes="220px"
                 className="aspect-[16/10] w-full object-cover"
               />

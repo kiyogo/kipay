@@ -29,7 +29,7 @@ export function HeroComposite() {
       </div>
 
       {/* Real official VietQR tilted naturally breaking lower-left edge */}
-      <div className="relative z-10 -mt-20 ml-3 w-44 -rotate-3 rounded-2xl bg-white p-2.5 shadow-[0_28px_60px_-14px_rgba(17,19,24,0.3)] transition-transform duration-500 hover:rotate-0 sm:absolute sm:-bottom-12 sm:-left-10 sm:mt-0 sm:ml-0 sm:w-52">
+      <div className="relative z-10 -mt-20 ml-3 w-44 -rotate-3 rounded-2xl bg-white p-2.5 shadow-[0_28px_60px_-14px_rgba(17,19,24,0.3)] transition-transform duration-500 hover:rotate-0 sm:absolute sm:-bottom-10 sm:left-5 sm:mt-0 sm:ml-0 sm:w-48 lg:-bottom-12 lg:-left-10 lg:w-52">
         <img
           src="/images/vietqr-official-sample.svg"
           alt="Mã VietQR chuẩn NAPAS 247"
@@ -41,9 +41,9 @@ export function HeroComposite() {
 
       {/* Real bank logos floating clean top-right */}
       <div className="hidden items-center gap-4 rounded-full bg-white/95 px-5 py-3 shadow-[0_20px_44px_-12px_rgba(17,19,24,0.2)] sm:absolute sm:-top-6 sm:right-6 sm:flex">
-        <img src="/logos/banks/mb.png" alt="MB Bank" width={64} height={24} className="h-6 w-auto object-contain" />
-        <img src="/logos/banks/vcb.png" alt="Vietcombank" width={64} height={24} className="h-6 w-auto object-contain" />
-        <img src="/logos/banks/acb.png" alt="ACB" width={64} height={24} className="h-6 w-auto object-contain" />
+        <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={64} height={24} className="h-6 w-auto object-contain" />
+        <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={24} className="h-6 w-auto object-contain" />
+        <img src="/logos/banks-opt/acb.webp" alt="ACB" width={64} height={24} className="h-6 w-auto object-contain" />
       </div>
 
       {/* Real coffee bar inset breaking lower-right edge */}
@@ -82,8 +82,8 @@ export function SaigonCafeComposite() {
 
       <div className="absolute top-5 left-5 flex items-center gap-3 rounded-full bg-white/95 px-4 py-2 shadow-lg">
         <img src="/logos/vietqr-official.svg" alt="VietQR" width={60} height={18} className="h-4 w-auto" />
-        <img src="/logos/banks/vcb.png" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain" />
-        <img src="/logos/banks/tcb.png" alt="Techcombank" width={54} height={16} className="h-4 w-auto object-contain" />
+        <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain" />
+        <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={54} height={16} className="h-4 w-auto object-contain" />
       </div>
     </div>
   );

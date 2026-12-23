@@ -8,7 +8,7 @@ import { FEATURED_BANKS, REAL_BANKS, type RealBank } from '../data/realEcosystem
 type QrTemplate = 'compact2' | 'compact' | 'qr_only' | 'print';
 type StageBackdrop = 'cafe' | 'office' | 'saigon' | 'clean';
 
-const QUICK_BANKS = FEATURED_BANKS.slice(0, 10);
+const QUICK_BANKS = FEATURED_BANKS.slice(0, 9);
 const AMOUNT_PRESETS = [50000, 150000, 500000, 1000000];
 
 const BACKDROPS: { key: StageBackdrop; label: string; photo?: PhotoId }[] = [
@@ -91,7 +91,7 @@ export function VietQrStudioPage() {
 
             <div className="mt-8">
               <p className="text-xs font-semibold text-[#4F5664]">Chọn nhanh ngân hàng</p>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <div className="mt-3 grid grid-cols-3 gap-2">
                 {QUICK_BANKS.map((item) => {
                   const active = item.code === bank.code;
                   return (
@@ -99,10 +99,10 @@ export function VietQrStudioPage() {
                       key={item.code}
                       type="button"
                       onClick={() => handleSelectBank(item)}
-                      className={`cursor-pointer rounded-2xl px-3 py-2 transition-all ${
+                      className={`flex cursor-pointer items-center justify-center rounded-2xl px-3 py-2.5 transition-all ${
                         active
-                          ? 'bg-[#F5F3EE] ring-2 ring-[#111318]'
-                          : 'opacity-70 hover:bg-[#F5F3EE]/60 hover:opacity-100'
+                          ? 'bg-white ring-2 ring-[#111318]'
+                          : 'bg-white opacity-75 hover:opacity-100'
                       }`}
                       title={`${item.shortName} (BIN ${item.bin})`}
                     >
@@ -161,13 +161,13 @@ export function VietQrStudioPage() {
 
             <div className="mt-6">
               <p className="text-xs font-semibold text-[#4F5664]">Số tiền minh họa</p>
-              <div className="mt-2.5 flex flex-wrap gap-2">
+              <div className="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {AMOUNT_PRESETS.map((val) => (
                   <button
                     key={val}
                     type="button"
                     onClick={() => setAmount(val)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-full px-3 py-1.5 text-center font-mono text-xs font-semibold transition-colors ${
                       amount === val
                         ? 'bg-[#111318] text-white'
                         : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'

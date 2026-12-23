@@ -128,12 +128,12 @@ export function BankDetailPage() {
           <p className="font-mono text-xs uppercase tracking-wider text-[#6E7583]">
             Tra cứu nhanh ngân hàng khác
           </p>
-          <div className="mt-5 flex flex-wrap items-center gap-6">
+          <div className="mt-5 flex flex-wrap items-center gap-4">
             {neighbors.map((b) => (
               <Link
                 key={b.code}
                 to={`/ngan-hang/${b.code.toLowerCase()}`}
-                className="inline-flex items-center gap-3 rounded-2xl bg-[#F6F4EF] px-4 py-3 transition-colors hover:bg-[#EDE9E0]"
+                className="inline-flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_2px_10px_rgba(17,19,24,0.06)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,19,24,0.08)]"
               >
                 <img src={b.logoPath} alt={b.shortName} width={64} height={24} className="h-6 w-auto object-contain" />
                 <span className="font-mono text-xs text-[#4F5664]">{b.bin}</span>

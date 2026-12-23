@@ -55,8 +55,8 @@ const EXPLORE_ROWS: {
 
 export function HomePage() {
   const [hoveredIdx, setHoveredIdx] = useState(0);
-  const row1 = [...FEATURED_BANKS.slice(0, 13), ...FEATURED_BANKS.slice(0, 13)];
-  const row2 = [...FEATURED_BANKS.slice(12), ...FEATURED_BANKS.slice(12)];
+  const marqueeBanks = FEATURED_BANKS.slice(0, 14);
+  const row1 = [...marqueeBanks, ...marqueeBanks];
 
   return (
     <>
@@ -103,16 +103,21 @@ export function HomePage() {
                 </Link>
               </div>
 
-              {/* Unboxed real official bank marks */}
-              <div className="mt-14 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {/* Unboxed real official bank marks — balanced 3x2 editorial alignment */}
+              <div className="mt-12 grid max-w-sm grid-cols-3 items-center gap-x-6 gap-y-5">
                 {HERO_BANKS.map((bank) => (
-                  <Link key={bank.code} to={`/ngan-hang/${bank.code.toLowerCase()}`} title={bank.shortName}>
+                  <Link
+                    key={bank.code}
+                    to={`/ngan-hang/${bank.code.toLowerCase()}`}
+                    title={bank.shortName}
+                    className="flex items-center"
+                  >
                     <img
                       src={bank.logoPath}
                       alt={bank.shortName}
                       width={78}
                       height={28}
-                      className="h-7 w-auto object-contain transition-transform hover:scale-105 sm:h-8"
+                      className="h-7 w-auto object-contain transition-transform hover:scale-105"
                     />
                   </Link>
                 ))}
@@ -141,7 +146,7 @@ export function HomePage() {
           </Link>
         </div>
 
-        <div className="relative mt-10 space-y-7 overflow-hidden py-3">
+        <div className="relative mt-10 overflow-hidden py-4">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-32"
@@ -164,30 +169,7 @@ export function HomePage() {
                   alt={bank.shortName}
                   width={100}
                   height={38}
-                  loading="lazy"
-                  className="h-9 w-auto object-contain sm:h-11"
-                />
-              </Link>
-            ))}
-          </div>
-
-          <div
-            className="animate-logo-glide items-center gap-12 sm:gap-16"
-            style={{ animationDirection: 'reverse', animationDuration: '52s' }}
-          >
-            {row2.map((bank, i) => (
-              <Link
-                key={`${bank.code}-b-${i}`}
-                to={`/ngan-hang/${bank.code.toLowerCase()}`}
-                className="shrink-0 transition-transform duration-200 hover:scale-110"
-                title={`${bank.shortName} · BIN ${bank.bin}`}
-              >
-                <img
-                  src={bank.logoPath}
-                  alt={bank.shortName}
-                  width={100}
-                  height={38}
-                  loading="lazy"
+                  decoding="async"
                   className="h-9 w-auto object-contain sm:h-11"
                 />
               </Link>
@@ -239,9 +221,9 @@ export function HomePage() {
                     />
                   </div>
                   <div className="absolute right-5 -bottom-5 flex items-center gap-3.5 rounded-full bg-white px-4 py-2.5 shadow-xl">
-                    <img src="/logos/banks/vcb.png" alt="Vietcombank" width={54} height={20} loading="lazy" className="h-5 w-auto object-contain" />
-                    <img src="/logos/banks/mb.png" alt="MB Bank" width={54} height={20} loading="lazy" className="h-5 w-auto object-contain" />
-                    <img src="/logos/banks/tcb.png" alt="Techcombank" width={54} height={16} loading="lazy" className="h-4 w-auto object-contain" />
+                    <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} loading="lazy" className="h-5 w-auto object-contain" />
+                    <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={54} height={20} loading="lazy" className="h-5 w-auto object-contain" />
+                    <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={54} height={16} loading="lazy" className="h-4 w-auto object-contain" />
                   </div>
                 </div>
               </Reveal>
