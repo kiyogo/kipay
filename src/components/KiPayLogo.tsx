@@ -1,36 +1,37 @@
-interface KiPayLogoProps {
+export function KiPayLogo({
+  dark = false,
+  size = 'md',
+}: {
   dark?: boolean;
-  size?: 'sm' | 'md' | 'lg';
-}
-
-export function KiPayLogo({ dark = false, size = 'md' }: KiPayLogoProps) {
-  const boxSize = size === 'sm' ? 'h-8 w-8' : size === 'lg' ? 'h-10 w-10' : 'h-9 w-9';
-  const textSize = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
+  size?: 'md' | 'lg';
+}) {
+  const iconPx = size === 'lg' ? 38 : 28;
+  const textCls = size === 'lg' ? 'text-[28px]' : 'text-[21px]';
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
-      <span
-        className={`${boxSize} relative inline-flex items-center justify-center rounded-xl transition-transform duration-200 ${
-          dark ? 'bg-[#FAF9F6] text-[#0C0F14]' : 'bg-[#0C0F14] text-[#FAF9F6]'
-        }`}
+      <svg
+        width={iconPx}
+        height={iconPx}
+        viewBox="0 0 28 28"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="shrink-0"
       >
-        <svg viewBox="0 0 32 32" className="h-5 w-5" fill="none" aria-hidden="true">
-          <path
-            d="M8 6.5H13.2V14.8L20.4 6.5H25.8L17.8 15.3L26.2 25.5H20.4L13.2 16.7V25.5H8V6.5Z"
-            fill="currentColor"
-          />
-        </svg>
-        <span
-          className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[#FF542E] ring-2 ring-[#FAF9F6]"
-          style={dark ? { boxShadow: '0 0 0 2px #0C0F14' } : undefined}
+        <path d="M5 4.5H9.5V23.5H5V4.5Z" fill={dark ? '#FFFFFF' : '#111318'} />
+        <path
+          d="M11.5 14L20.2 4.5H25.2L16.3 14L25.5 23.5H20.3L11.5 14Z"
+          fill={dark ? '#FFFFFF' : '#111318'}
         />
-      </span>
+        <rect x="20" y="4.5" width="4.2" height="4.2" rx="1" fill="#E53924" />
+      </svg>
       <span
-        className={`${textSize} font-extrabold tracking-tight ${
-          dark ? 'text-[#FAF9F6]' : 'text-[#0C0F14]'
+        className={`${textCls} font-bold tracking-[-0.04em] ${
+          dark ? 'text-white' : 'text-[#111318]'
         }`}
       >
-        Ki<span className="text-[#FF542E]">Pay</span>
+        Ki<span className="text-[#E53924]">Pay</span>
       </span>
     </span>
   );

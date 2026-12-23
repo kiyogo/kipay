@@ -50,8 +50,8 @@ const MEGA_MENUS: MegaGroup[] = [
       to: '/vietqr',
       title: 'Thử VietQR Studio',
       sub: 'Chọn ngân hàng, xem ảnh QR thật ngay lập tức.',
-      photo: 'photo-checkout-smile',
-      alt: 'Thanh toán trực tiếp tại quầy',
+      photo: 'art-hero-iphone-vietqr',
+      alt: 'Tay cầm iPhone hiển thị mã VietQR chuẩn NAPAS 247',
     },
   },
   {

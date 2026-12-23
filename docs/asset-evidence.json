@@ -220,6 +220,56 @@
       "pagesUsed": ["/tich-hop", "/tich-hop/*", "/tai-lieu", "/giai-phap/*"]
     },
     {
+      "path": "public/images/photo-hand-iphone-sunlit.jpg -> art-hero-iphone-vietqr.jpg",
+      "optimized": "public/images/opt/art-hero-iphone-vietqr-*.{avif,webp}",
+      "source": "Unsplash + Official img.vietqr.io SVG + Official Vietcombank WebP",
+      "originUrl": "https://images.unsplash.com/photo-1759505210684-7e9bbdecbd40",
+      "license": "Unsplash License (commercial use permitted)",
+      "downloadedAt": "2026-12-23",
+      "edits": "PCA 4-corner perspective homography + pixel screen alpha mask + multiply ambient-lighting blend compositing real official VietQR specimen onto real sunlit iPhone screen (Dynamic Island & natural sunlight preserved); Sharp AVIF/WebP 640w & 1280w",
+      "pagesUsed": ["/", "/giai-phap/cua-hang-ban-le", "/giai-phap"]
+    },
+    {
+      "path": "public/images/photo-hand-phone-dark.jpg -> art-dark-phone-vietqr.jpg",
+      "optimized": "public/images/opt/art-dark-phone-vietqr-*.{avif,webp}",
+      "source": "Unsplash + Official img.vietqr.io SVG + Official MB Bank WebP",
+      "originUrl": "https://images.unsplash.com/photo-1510717029971-27681a0e9da9",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Rotation-invariant PCA 3D perspective homography + alpha screen mask + multiply blend compositing official MB Bank VietQR onto angled dark-studio phone; Sharp AVIF/WebP",
+      "pagesUsed": ["/"]
+    },
+    {
+      "path": "public/images/photo-hand-phone-studio.jpg -> art-studio-phone-vietqr.jpg",
+      "optimized": "public/images/opt/art-studio-phone-vietqr-*.{avif,webp}",
+      "source": "Unsplash + Official img.vietqr.io SVG + Official ACB WebP",
+      "originUrl": "https://images.unsplash.com/photo-1750056393356-d1de9d222a29",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "PCA 22-degree perspective homography + finger silhouette mask + multiply blend compositing official ACB VietQR onto studio champagne phone; Sharp AVIF/WebP",
+      "pagesUsed": ["/", "/san-pham"]
+    },
+    {
+      "path": "public/images/photo-vn-cafe-counter.jpg -> art-vn-cafe-counter.jpg",
+      "optimized": "public/images/opt/art-vn-cafe-counter-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1787329681780-749d6ba6989b",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Subtle editorial warmth color grading & AVIF/WebP optimization via Sharp",
+      "pagesUsed": ["/", "/giai-phap", "/giai-phap/quan-ca-phe"]
+    },
+    {
+      "path": "public/images/photo-saigon-bluehour.jpg -> art-saigon-bluehour.jpg",
+      "optimized": "public/images/opt/art-saigon-bluehour-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1789482679506-bd6adb4148f0",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Desaturated film color grading (brightness 0.90, saturation 0.72) & AVIF/WebP via Sharp",
+      "pagesUsed": ["/"]
+    },
+    {
       "path": "public/fonts/*.woff2 & public/fonts/fonts.css (16 WOFF2 subsets)",
       "source": "Google Fonts (Be Vietnam Pro & JetBrains Mono)",
       "originUrl": "https://fonts.google.com/specimen/Be+Vietnam+Pro",

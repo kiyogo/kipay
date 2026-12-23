@@ -14,17 +14,13 @@ export function HeroComposite() {
         className="pointer-events-none absolute -inset-6 -z-10 rounded-[48px] bg-[radial-gradient(circle_at_75%_25%,rgba(232,67,46,0.14),rgba(246,244,239,0.7)_48%,transparent_75%)]"
       />
 
-      <div className="relative overflow-hidden rounded-[36px] shadow-[0_36px_80px_-28px_rgba(17,19,24,0.28)]">
+      <div className="relative overflow-hidden rounded-[34px] shadow-[0_32px_70px_-24px_rgba(17,19,24,0.22)]">
         <RealPhoto
-          id="photo-checkout-smile"
-          alt="Thanh toán trực tiếp tại quầy cửa hàng"
+          id="art-hero-iphone-vietqr"
+          alt="Tay cầm iPhone hiển thị mã thanh toán VietQR"
           priority
           sizes="(max-width: 1024px) 100vw, 58vw"
-          className="aspect-[16/11] w-full object-cover object-center"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-[#111318]/30 via-transparent to-[#E8432E]/10"
+          className="aspect-[16/10] w-full object-cover object-center"
         />
       </div>
 
@@ -61,30 +57,13 @@ export function HeroComposite() {
 
 export function SaigonCafeComposite() {
   return (
-    <div className="relative pb-10 sm:pr-8">
-      <div className="overflow-hidden rounded-[34px] shadow-[0_32px_70px_-24px_rgba(17,19,24,0.26)]">
-        <RealPhoto
-          id="photo-saigon-cafe"
-          alt="Quán cà phê Sài Gòn buổi tối"
-          sizes="(max-width: 1024px) 100vw, 60vw"
-          className="aspect-[16/10] w-full object-cover"
-        />
-      </div>
-
-      <div className="absolute right-0 bottom-0 w-36 rotate-2 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white sm:w-48">
-        <RealPhoto
-          id="photo-barista-pour"
-          alt="Pha chế cà phê tại quầy"
-          sizes="220px"
-          className="aspect-[4/3] w-full object-cover"
-        />
-      </div>
-
-      <div className="absolute top-5 left-5 flex items-center gap-3 rounded-full bg-white/95 px-4 py-2 shadow-lg">
-        <img src="/logos/vietqr-official.svg" alt="VietQR" width={60} height={18} className="h-4 w-auto" />
-        <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain" />
-        <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={54} height={16} className="h-4 w-auto object-contain" />
-      </div>
+    <div className="overflow-hidden rounded-[32px] shadow-[0_28px_64px_-24px_rgba(17,19,24,0.22)]">
+      <RealPhoto
+        id="art-vn-cafe-counter"
+        alt="Quầy pha chế quán cà phê hiện đại tại Việt Nam"
+        sizes="(max-width: 1024px) 100vw, 60vw"
+        className="aspect-[16/10] w-full object-cover"
+      />
     </div>
   );
 }

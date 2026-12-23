@@ -131,5 +131,40 @@
     "fallback": "/images/opt/photo-team-1280w.webp",
     "avifSrcSet": "/images/opt/photo-team-640w.avif 640w, /images/opt/photo-team-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/photo-team-640w.webp 640w, /images/opt/photo-team-1280w.webp 1280w"
+  },
+  "art-hero-iphone-vietqr": {
+    "width": 1400,
+    "height": 788,
+    "fallback": "/images/opt/art-hero-iphone-vietqr-1280w.webp",
+    "avifSrcSet": "/images/opt/art-hero-iphone-vietqr-640w.avif 640w, /images/opt/art-hero-iphone-vietqr-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-hero-iphone-vietqr-640w.webp 640w, /images/opt/art-hero-iphone-vietqr-1280w.webp 1280w"
+  },
+  "art-dark-phone-vietqr": {
+    "width": 1080,
+    "height": 720,
+    "fallback": "/images/opt/art-dark-phone-vietqr-1280w.webp",
+    "avifSrcSet": "/images/opt/art-dark-phone-vietqr-640w.avif 640w, /images/opt/art-dark-phone-vietqr-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-dark-phone-vietqr-640w.webp 640w, /images/opt/art-dark-phone-vietqr-1280w.webp 1280w"
+  },
+  "art-studio-phone-vietqr": {
+    "width": 1400,
+    "height": 788,
+    "fallback": "/images/opt/art-studio-phone-vietqr-1280w.webp",
+    "avifSrcSet": "/images/opt/art-studio-phone-vietqr-640w.avif 640w, /images/opt/art-studio-phone-vietqr-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-studio-phone-vietqr-640w.webp 640w, /images/opt/art-studio-phone-vietqr-1280w.webp 1280w"
+  },
+  "art-saigon-bluehour": {
+    "width": 1600,
+    "height": 1067,
+    "fallback": "/images/opt/art-saigon-bluehour-1280w.webp",
+    "avifSrcSet": "/images/opt/art-saigon-bluehour-640w.avif 640w, /images/opt/art-saigon-bluehour-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-saigon-bluehour-640w.webp 640w, /images/opt/art-saigon-bluehour-1280w.webp 1280w"
+  },
+  "art-vn-cafe-counter": {
+    "width": 1400,
+    "height": 652,
+    "fallback": "/images/opt/art-vn-cafe-counter-1280w.webp",
+    "avifSrcSet": "/images/opt/art-vn-cafe-counter-640w.avif 640w, /images/opt/art-vn-cafe-counter-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-vn-cafe-counter-640w.webp 640w, /images/opt/art-vn-cafe-counter-1280w.webp 1280w"
   }
 }

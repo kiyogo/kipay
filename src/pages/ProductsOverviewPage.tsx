@@ -50,21 +50,13 @@ export function ProductsOverviewPage() {
             </div>
           </div>
 
-          <div className="relative min-w-0 pb-10 lg:col-span-6">
-            <div className="overflow-hidden rounded-[34px] shadow-xl">
+          <div className="min-w-0 lg:col-span-6">
+            <div className="overflow-hidden rounded-[32px]">
               <RealPhoto
-                id="photo-studio-desk"
-                alt="Không gian làm việc và triển khai giải pháp VietQR"
+                id="art-studio-phone-vietqr"
+                alt="Tay cầm điện thoại hiển thị mã thanh toán VietQR"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="aspect-[16/10] w-full object-cover"
-              />
-            </div>
-            <div className="hidden w-52 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white sm:absolute sm:right-6 sm:bottom-0 sm:block">
-              <RealPhoto
-                id="photo-barista-pour"
-                alt="Thanh toán trực tiếp tại quầy F&B"
-                sizes="220px"
                 className="aspect-[16/10] w-full object-cover"
               />
             </div>
