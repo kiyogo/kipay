@@ -3,24 +3,40 @@
 @theme {
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* KiPay Vietnamese Editorial Commerce Design Tokens */
+  --color-brand: #E8432E;
+  --color-brand-hover: #C93320;
+  --color-ink: #111318;
+  --color-ink-muted: #4F5664;
+  --color-ink-subtle: #6E7583;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #F6F4EF;
+  --color-surface-warm-hover: #EDE9E0;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #ffffff;
-    color: #111318;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    text-rendering: optimizeLegibility;
   }
 
-  section[id] {
-    scroll-margin-top: 5.5rem;
+  section[id],
+  article[id] {
+    scroll-margin-top: 6rem;
   }
 
-  section#khong-gian {
-    scroll-margin-top: 8.5rem;
+  /* Accessible keyboard focus indicator (WCAG 2.2 AA) */
+  :focus-visible {
+    outline: 2px solid #E8432E;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 }
 
+/* Subtle editorial motion */
 @keyframes logo-glide {
   0% {
     transform: translateX(0);
@@ -33,11 +49,24 @@
 .animate-logo-glide {
   display: flex;
   width: max-content;
-  animation: logo-glide 42s linear infinite;
+  animation: logo-glide 46s linear infinite;
 }
 
 .animate-logo-glide:hover {
   animation-play-state: paused;
+}
+
+.reveal-base {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .no-scrollbar {
@@ -47,4 +76,28 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* Strictly honor user reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-logo-glide {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+  .reveal-base {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,0 +1,135 @@
+{
+  "photo-arch-glass": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-arch-glass-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-arch-glass-640w.avif 640w, /images/opt/photo-arch-glass-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-arch-glass-640w.webp 640w, /images/opt/photo-arch-glass-1280w.webp 1280w"
+  },
+  "photo-barista-pour": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-barista-pour-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-barista-pour-640w.avif 640w, /images/opt/photo-barista-pour-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-barista-pour-640w.webp 640w, /images/opt/photo-barista-pour-1280w.webp 1280w"
+  },
+  "photo-boutique": {
+    "width": 1400,
+    "height": 934,
+    "fallback": "/images/opt/photo-boutique-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-boutique-640w.avif 640w, /images/opt/photo-boutique-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-boutique-640w.webp 640w, /images/opt/photo-boutique-1280w.webp 1280w"
+  },
+  "photo-cafe-laptop": {
+    "width": 1400,
+    "height": 2100,
+    "fallback": "/images/opt/photo-cafe-laptop-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-cafe-laptop-640w.avif 640w, /images/opt/photo-cafe-laptop-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-cafe-laptop-640w.webp 640w, /images/opt/photo-cafe-laptop-1280w.webp 1280w"
+  },
+  "photo-cafe-warm": {
+    "width": 1400,
+    "height": 960,
+    "fallback": "/images/opt/photo-cafe-warm-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-cafe-warm-640w.avif 640w, /images/opt/photo-cafe-warm-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-cafe-warm-640w.webp 640w, /images/opt/photo-cafe-warm-1280w.webp 1280w"
+  },
+  "photo-checkout-smile": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-checkout-smile-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-checkout-smile-640w.avif 640w, /images/opt/photo-checkout-smile-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-checkout-smile-640w.webp 640w, /images/opt/photo-checkout-smile-1280w.webp 1280w"
+  },
+  "photo-code-laptop": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-code-laptop-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-code-laptop-640w.avif 640w, /images/opt/photo-code-laptop-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-code-laptop-640w.webp 640w, /images/opt/photo-code-laptop-1280w.webp 1280w"
+  },
+  "photo-education": {
+    "width": 1600,
+    "height": 1067,
+    "fallback": "/images/opt/photo-education-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-education-640w.avif 640w, /images/opt/photo-education-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-education-640w.webp 640w, /images/opt/photo-education-1280w.webp 1280w"
+  },
+  "photo-fashion": {
+    "width": 1600,
+    "height": 1068,
+    "fallback": "/images/opt/photo-fashion-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-fashion-640w.avif 640w, /images/opt/photo-fashion-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-fashion-640w.webp 640w, /images/opt/photo-fashion-1280w.webp 1280w"
+  },
+  "photo-hotel": {
+    "width": 1600,
+    "height": 1067,
+    "fallback": "/images/opt/photo-hotel-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-hotel-640w.avif 640w, /images/opt/photo-hotel-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-hotel-640w.webp 640w, /images/opt/photo-hotel-1280w.webp 1280w"
+  },
+  "photo-ninhbinh": {
+    "width": 1600,
+    "height": 1067,
+    "fallback": "/images/opt/photo-ninhbinh-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-ninhbinh-640w.avif 640w, /images/opt/photo-ninhbinh-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-ninhbinh-640w.webp 640w, /images/opt/photo-ninhbinh-1280w.webp 1280w"
+  },
+  "photo-office": {
+    "width": 1600,
+    "height": 1068,
+    "fallback": "/images/opt/photo-office-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-office-640w.avif 640w, /images/opt/photo-office-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-office-640w.webp 640w, /images/opt/photo-office-1280w.webp 1280w"
+  },
+  "photo-packaging": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-packaging-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-packaging-640w.avif 640w, /images/opt/photo-packaging-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-packaging-640w.webp 640w, /images/opt/photo-packaging-1280w.webp 1280w"
+  },
+  "photo-restaurant": {
+    "width": 1600,
+    "height": 1067,
+    "fallback": "/images/opt/photo-restaurant-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-restaurant-640w.avif 640w, /images/opt/photo-restaurant-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-restaurant-640w.webp 640w, /images/opt/photo-restaurant-1280w.webp 1280w"
+  },
+  "photo-saigon-cafe": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-saigon-cafe-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-saigon-cafe-640w.avif 640w, /images/opt/photo-saigon-cafe-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-saigon-cafe-640w.webp 640w, /images/opt/photo-saigon-cafe-1280w.webp 1280w"
+  },
+  "photo-saigon-skyline": {
+    "width": 1600,
+    "height": 1067,
+    "fallback": "/images/opt/photo-saigon-skyline-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-saigon-skyline-640w.avif 640w, /images/opt/photo-saigon-skyline-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-saigon-skyline-640w.webp 640w, /images/opt/photo-saigon-skyline-1280w.webp 1280w"
+  },
+  "photo-studio-desk": {
+    "width": 1400,
+    "height": 935,
+    "fallback": "/images/opt/photo-studio-desk-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-studio-desk-640w.avif 640w, /images/opt/photo-studio-desk-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-studio-desk-640w.webp 640w, /images/opt/photo-studio-desk-1280w.webp 1280w"
+  },
+  "photo-supermarket": {
+    "width": 1600,
+    "height": 1200,
+    "fallback": "/images/opt/photo-supermarket-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-supermarket-640w.avif 640w, /images/opt/photo-supermarket-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-supermarket-640w.webp 640w, /images/opt/photo-supermarket-1280w.webp 1280w"
+  },
+  "photo-team": {
+    "width": 1400,
+    "height": 934,
+    "fallback": "/images/opt/photo-team-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-team-640w.avif 640w, /images/opt/photo-team-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-team-640w.webp 640w, /images/opt/photo-team-1280w.webp 1280w"
+  }
+}

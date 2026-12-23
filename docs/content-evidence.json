@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedAt": "2026-12-23",
+  "project": "KiPay (kipay.vn)",
+  "records": [
+    {
+      "id": "EV-001",
+      "claim": "Danh bạ công khai VietQR ghi nhận 78 ngân hàng và tổ chức thanh toán tại Việt Nam kèm mã BIN, mã SWIFT và logo chính thức.",
+      "source": "VietQR Public Banks API v2",
+      "url": "https://api.vietqr.io/v2/banks",
+      "verifiedDate": "2026-12-23",
+      "status": "VERIFIED",
+      "pagesUsed": ["/", "/ngan-hang", "/ngan-hang/:code", "/vietqr", "/tai-lieu", "/ve-kipay", "/san-pham/chuyen-khoan-napas-247"],
+      "scopeNote": "Số lượng 78 là tổng mục trong danh bạ công khai VietQR tại thời điểm tải, không đồng nghĩa KiPay đã ký hợp tác trực tiếp với từng ngân hàng."
+    },
+    {
+      "id": "EV-002",
+      "claim": "Chuẩn Quick Link img.vietqr.io tạo ảnh mã VietQR theo định dạng /image/<BANK_BIN>-<ACCOUNT>-<TEMPLATE>.png với 4 mẫu compact2, compact, qr_only, print và các tham số amount, addInfo, accountName.",
+      "source": "VietQR Public Image Endpoint",
+      "url": "https://img.vietqr.io/image/970436-0000000000-compact2.png?amount=100000&addInfo=KIPAY%20DEMO&accountName=KIPAY%20VIETNAM",
+      "verifiedDate": "2026-12-23",
+      "status": "VERIFIED",
+      "pagesUsed": ["/", "/vietqr", "/ngan-hang/:code", "/tai-lieu", "/san-pham/vietqr", "/san-pham/qr-truc-tuyen"],
+      "scopeNote": "Trang chỉ dùng số tài khoản mẫu 0000000000 mặc định và không lưu trữ dữ liệu tài khoản người dùng."
+    },
+    {
+      "id": "EV-003",
+      "claim": "Chuyển khoản nhanh NAPAS 247 bằng VietQR là mô hình chuyển tiền trực tiếp giữa tài khoản ngân hàng người gửi và người nhận (Account-to-Account), không đi qua ví trung gian giữ tiền.",
+      "source": "Chuẩn thanh toán VietQR / NAPAS 247 công khai",
+      "url": "https://www.vietqr.io/",
+      "verifiedDate": "2026-12-23",
+      "status": "VERIFIED",
+      "pagesUsed": ["/", "/cach-hoat-dong", "/bao-mat", "/san-pham/chuyen-khoan-napas-247", "/kien-thuc/napas-247-chuyen-khoan-truc-tiep"],
+      "scopeNote": "Mô tả nguyên lý kỹ thuật của chuẩn VietQR/NAPAS 247; KiPay hiện là website giới thiệu, không vận hành lõi chuyển tiền."
+    },
+    {
+      "id": "EV-004",
+      "claim": "Xác thực chữ ký Webhook bằng thuật toán mật mã học HMAC-SHA256 kèm so sánh constant-time (crypto.timingSafeEqual, hash_equals, hmac.compare_digest, hmac.Equal) là chuẩn bảo mật tiêu chuẩn công nghiệp.",
+      "source": "RFC 2104 (HMAC) & tài liệu thư viện chuẩn Node.js / PHP / Python / Go",
+      "url": "https://datatracker.ietf.org/doc/html/rfc2104",
+      "verifiedDate": "2026-12-23",
+      "status": "VERIFIED",
+      "pagesUsed": ["/tai-lieu", "/tai-lieu/kiem-tra-chu-ky-webhook", "/bao-mat", "/san-pham/webhook-doi-soat", "/kien-thuc/bao-mat-webhook-hmac-sha256"],
+      "scopeNote": "Trình bày nguyên lý mật mã học chuẩn mở, không tuyên bố hạ tầng Webhook sản xuất của KiPay đã đạt chứng nhận kiểm định bên thứ ba."
+    },
+    {
+      "id": "EV-005",
+      "claim": "Mã nguồn trang giới thiệu KiPay được lưu trữ công khai tại kho GitHub kiyogo/kipay và cấu hình triển khai tại tên miền kipay.vn.",
+      "source": "GitHub Repository kiyogo/kipay & cấu hình workspace AGENTS.md",
+      "url": "https://github.com/kiyogo/kipay",
+      "verifiedDate": "2026-12-23",
+      "status": "VERIFIED",
+      "pagesUsed": ["/", "/bao-mat", "/ve-kipay", "/lien-he", "/nhan-dien-thuong-hieu", "/so-do-trang"],
+      "scopeNote": "Kênh góp ý duy nhất đã xác minh là GitHub Issues tại github.com/kiyogo/kipay/issues."
+    },
+    {
+      "id": "EV-006",
+      "claim": "Danh sách 19 nền tảng & công cụ mã nguồn mở/thương mại phổ biến (WooCommerce, Shopify, WordPress, Telegram, Discord, Google Sheets, n8n, Node.js, PHP, Laravel, Python, FastAPI, Go, Next.js, React, PostgreSQL, Nginx, Docker, GitHub) kèm liên kết tài liệu chính thức.",
+      "source": "Trang chủ và tài liệu nhà phát triển chính thức của từng nền tảng",
+      "url": "https://simpleicons.org/",
+      "verifiedDate": "2026-12-23",
+      "status": "VERIFIED",
+      "pagesUsed": ["/tich-hop", "/tich-hop/thuong-mai-dien-tu", "/tich-hop/thong-bao-tu-dong", "/tich-hop/cong-nghe-backend", "/giai-phap/thuong-mai-dien-tu", "/giai-phap/phan-mem-saas"],
+      "scopeNote": "Giới thiệu định hướng tích hợp theo chuẩn mở, không tự nhận là đối tác chính thức hay đã có ứng dụng được phê duyệt trên chợ ứng dụng của từng nền tảng."
+    }
+  ]
+}

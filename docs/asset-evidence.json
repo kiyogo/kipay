@@ -1,0 +1,223 @@
+{
+  "schemaVersion": "1.0",
+  "verifiedAt": "2026-12-23",
+  "assets": [
+    {
+      "path": "public/images/photo-checkout-smile.jpg",
+      "optimized": "public/images/opt/photo-checkout-smile-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1556740758-90de374c12ad",
+      "license": "Unsplash License (commercial use permitted, no attribution required)",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to 640w/1280w AVIF & WebP via Sharp; composited via CSS layers with official VietQR SVG & bank PNG logos in HeroComposite",
+      "pagesUsed": ["/", "/giai-phap/cua-hang-ban-le", "/giai-phap/spa-lam-dep", "/san-pham/qr-tai-quay"]
+    },
+    {
+      "path": "public/images/photo-saigon-skyline.jpg",
+      "optimized": "public/images/opt/photo-saigon-skyline-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1583417319070-4a69db38a482",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; used as base for Sharp-composited public/og-kipay.{webp,jpg}",
+      "pagesUsed": ["/", "/ve-kipay", "/lien-he", "/nhan-dien-thuong-hieu"]
+    },
+    {
+      "path": "public/images/photo-saigon-cafe.jpg",
+      "optimized": "public/images/opt/photo-saigon-cafe-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1789482679262-b5377c84f804",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; layered with photo-barista-pour & official VietQR/bank logos",
+      "pagesUsed": ["/", "/giai-phap", "/giai-phap/quan-ca-phe", "/vietqr"]
+    },
+    {
+      "path": "public/images/photo-barista-pour.jpg",
+      "optimized": "public/images/opt/photo-barista-pour-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; used as inset composite element",
+      "pagesUsed": ["/", "/giai-phap", "/giai-phap/quan-ca-phe"]
+    },
+    {
+      "path": "public/images/photo-cafe-laptop.jpg",
+      "optimized": "public/images/opt/photo-cafe-laptop-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1715667553434-67fc3ed41b52",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; tall portrait boundary-breaking placement",
+      "pagesUsed": ["/", "/san-pham/qr-tai-quay", "/giai-phap/quan-ca-phe"]
+    },
+    {
+      "path": "public/images/photo-cafe-warm.jpg",
+      "optimized": "public/images/opt/photo-cafe-warm-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1554118811-1e0d58224f24",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; backdrop for VietQR Studio & retail scenes",
+      "pagesUsed": ["/giai-phap", "/vietqr", "/giai-phap/cua-hang-ban-le"]
+    },
+    {
+      "path": "public/images/photo-boutique.jpg",
+      "optimized": "public/images/opt/photo-boutique-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1441986300917-64674bd600d8",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/", "/giai-phap", "/giai-phap/cua-hang-ban-le"]
+    },
+    {
+      "path": "public/images/photo-fashion.jpg",
+      "optimized": "public/images/opt/photo-fashion-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/giai-phap/thoi-trang"]
+    },
+    {
+      "path": "public/images/photo-restaurant.jpg",
+      "optimized": "public/images/opt/photo-restaurant-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/giai-phap/nha-hang"]
+    },
+    {
+      "path": "public/images/photo-hotel.jpg",
+      "optimized": "public/images/opt/photo-hotel-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1566073771259-6a8506099945",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/giai-phap/khach-san-homestay"]
+    },
+    {
+      "path": "public/images/photo-ninhbinh.jpg",
+      "optimized": "public/images/opt/photo-ninhbinh-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1557750255-c76072a7aad1",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/giai-phap/khach-san-homestay", "/ve-kipay"]
+    },
+    {
+      "path": "public/images/photo-education.jpg",
+      "optimized": "public/images/opt/photo-education-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1523240795612-9a054b0db644",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/giai-phap/giao-duc-dao-tao"]
+    },
+    {
+      "path": "public/images/photo-supermarket.jpg",
+      "optimized": "public/images/opt/photo-supermarket-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1542838132-92c53300491e",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/giai-phap/cua-hang-ban-le", "/san-pham/quan-ly-dong-tien"]
+    },
+    {
+      "path": "public/images/photo-packaging.jpg",
+      "optimized": "public/images/opt/photo-packaging-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; composited with WooCommerce/Shopify SVGs",
+      "pagesUsed": ["/giai-phap", "/giai-phap/thuong-mai-dien-tu", "/giai-phap/logistics-van-tai", "/san-pham/qr-truc-tuyen"]
+    },
+    {
+      "path": "public/images/photo-code-laptop.jpg",
+      "optimized": "public/images/opt/photo-code-laptop-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp; composited with official backend/bot SVG icons",
+      "pagesUsed": ["/giai-phap", "/tich-hop", "/giai-phap/phan-mem-saas", "/san-pham/webhook-doi-soat"]
+    },
+    {
+      "path": "public/images/photo-arch-glass.jpg",
+      "optimized": "public/images/opt/photo-arch-glass-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/bao-mat", "/ngan-hang", "/san-pham/chuyen-khoan-napas-247"]
+    },
+    {
+      "path": "public/images/photo-office.jpg",
+      "optimized": "public/images/opt/photo-office-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1497366216548-37526070297c",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/vietqr", "/bao-mat", "/san-pham"]
+    },
+    {
+      "path": "public/images/photo-studio-desk.jpg",
+      "optimized": "public/images/opt/photo-studio-desk-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1497366811353-6870744d04b2",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/lien-he", "/cach-hoat-dong"]
+    },
+    {
+      "path": "public/images/photo-team.jpg",
+      "optimized": "public/images/opt/photo-team-*.{avif,webp}",
+      "source": "Unsplash",
+      "originUrl": "https://images.unsplash.com/photo-1522071820081-009f0129c71c",
+      "license": "Unsplash License",
+      "downloadedAt": "2026-12-23",
+      "edits": "Resized to AVIF & WebP via Sharp",
+      "pagesUsed": ["/ve-kipay", "/kien-thuc"]
+    },
+    {
+      "path": "public/logos/banks/*.png (78 files)",
+      "source": "VietQR Public Registry CDN",
+      "originUrl": "https://api.vietqr.io/v2/banks",
+      "license": "Official bank brand marks published in VietQR public registry for informational display",
+      "downloadedAt": "2026-12-23",
+      "edits": "Stored locally unchanged without color alteration or cropping",
+      "pagesUsed": ["/", "/ngan-hang", "/ngan-hang/:code", "/vietqr", "/giai-phap/*", "/bao-mat"]
+    },
+    {
+      "path": "public/logos/vietqr-official.svg & public/logos/napas247-official.svg",
+      "source": "VietQR Official Quick Link SVG",
+      "originUrl": "https://img.vietqr.io/image/VCB-0000000000-compact2.png",
+      "license": "Official VietQR / NAPAS 247 marks extracted intact from official vector output",
+      "downloadedAt": "2026-12-23",
+      "edits": "Extracted vector mark groups with exact original colors & proportions",
+      "pagesUsed": ["/", "/vietqr", "/ngan-hang", "/san-pham/*", "/bao-mat"]
+    },
+    {
+      "path": "public/logos/integrations/*.svg (19 files)",
+      "source": "Simple Icons official brand SVG catalog",
+      "originUrl": "https://simpleicons.org/",
+      "license": "CC0 1.0 Universal (icons) / respective brand trademark guidelines",
+      "downloadedAt": "2026-12-23",
+      "edits": "Downloaded official single-color brand hex SVGs without distortion",
+      "pagesUsed": ["/tich-hop", "/tich-hop/*", "/tai-lieu", "/giai-phap/*"]
+    }
+  ]
+}
