@@ -291,11 +291,11 @@ export function HomePage() {
             <div className="relative flex justify-center lg:col-span-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-10 left-1/2 h-72 w-72 -translate-x-1/2 -skew-x-[16deg] rounded-[36px] bg-[#F1F5FB]"
+                className="pointer-events-none absolute bottom-10 left-1/2 h-72 w-72 -translate-x-1/2 -skew-x-[16deg] rounded-[36px] bg-[#FFF0E6]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-24 left-[18%] h-14 w-32 -skew-x-[18deg] rounded-[14px] bg-[#1456C6]/15"
+                className="pointer-events-none absolute bottom-24 left-[18%] h-14 w-32 -skew-x-[18deg] rounded-[14px] bg-[#1456C6]/20"
               />
               <RealPhoto
                 id="art-phone-hand-cutout"
@@ -339,7 +339,7 @@ export function HomePage() {
               </div>
 
               <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-                <div className="w-48 shrink-0 overflow-hidden rounded-2xl bg-[#F5F7FA] p-3">
+                <div className="w-48 shrink-0 overflow-hidden rounded-2xl bg-[#F4EAE0] p-3">
                   <img
                     src={liveQrUrl}
                     alt={`Mã thanh toán mẫu ${currentBank.shortName}`}

@@ -156,11 +156,11 @@ export function KiPayArtisticHero() {
           </div>
         )}
 
-        {/* Clean Flat Rounded KiPay Action Dock — zero faint borders or blurry shadows */}
-        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-[#F5F7FA] p-2.5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
+        {/* Vibrant 3-Color KiPay Brand Dock — pure white cutout over mosaic, 4 distinct brand color tiles, zero gray/borders/shadows */}
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-3 rounded-[28px] bg-white p-2 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-white"
+            className="group flex flex-col justify-between rounded-[20px] bg-[#FFF0E6] p-5 transition-colors hover:bg-[#FFE2CE]"
           >
             <div className="flex items-center justify-between gap-2">
               <img
@@ -170,16 +170,18 @@ export function KiPayArtisticHero() {
                 height={24}
                 className="h-6 w-auto object-contain"
               />
-              <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-7 text-[17px] font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
+            <p className="mt-7 text-[17px] font-bold text-[#3A271D] group-hover:text-[#D95314]">
               Thu tiền tại quầy
             </p>
           </Link>
 
           <Link
             to="/san-pham/qr-truc-tuyen"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-white"
+            className="group flex flex-col justify-between rounded-[20px] bg-[#EAF2FF] p-5 transition-colors hover:bg-[#D8E8FF]"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -187,7 +189,9 @@ export function KiPayArtisticHero() {
                 <img src="/logos/integrations/shopify.svg" alt="Shopify" width={20} height={20} className="h-5 w-5 object-contain" />
                 <img src="/logos/integrations/wordpress.svg" alt="WordPress" width={20} height={20} className="h-5 w-5 object-contain" />
               </div>
-              <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </div>
             <p className="mt-7 text-[17px] font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
               Bán hàng trực tuyến
@@ -196,7 +200,7 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/ngan-hang"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-white"
+            className="group flex flex-col justify-between rounded-[20px] bg-[#F4EAE0] p-5 transition-colors hover:bg-[#E9DAC9]"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -204,9 +208,11 @@ export function KiPayArtisticHero() {
                 <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
                 <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
               </div>
-              <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </div>
-            <p className="mt-7 text-[17px] font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
+            <p className="mt-7 text-[17px] font-bold text-[#3A271D] group-hover:text-[#1456C6]">
               78 ngân hàng Việt Nam
             </p>
           </Link>
@@ -256,7 +262,7 @@ export function KiPayQrGatewayFeature() {
               </Link>
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-5 py-3 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E4ECF7]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-5 py-3 text-sm font-semibold text-[#1456C6] transition-colors hover:bg-[#D8E8FF]"
               >
                 Thử tạo mã QR
               </Link>
@@ -357,7 +363,7 @@ export function KiPayDashboardFeature() {
               </Link>
               <Link
                 to="/san-pham/quan-ly-dong-tien"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-5 py-3 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E4ECF7]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF0E6] px-5 py-3 text-sm font-semibold text-[#C84B11] transition-colors hover:bg-[#FFE2CE]"
               >
                 Tổ chức mã giao dịch
               </Link>
