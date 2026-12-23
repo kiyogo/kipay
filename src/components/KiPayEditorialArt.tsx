@@ -30,7 +30,7 @@ export function KiPayArtisticHero() {
       {/* Right-bleeding rounded architectural mosaic — exact 6-row grid, ZERO empty interior holes */}
       {isLg && (
         <div aria-hidden="true" className="pointer-events-none relative">
-          <div className="absolute top-3 -right-4 h-[590px] w-[53%] xl:w-[55%]">
+          <div className="absolute top-4 -right-4 h-[650px] w-[53%] xl:w-[55%]">
             <div className="grid h-full w-full grid-cols-12 grid-rows-6 gap-2.5">
               {/* LEFT STEPPED ZONE (cols 1–5) — clean organic step into sand #EDE2D3 */}
               {/* Row 1–2, cols 3–5 */}
@@ -126,8 +126,8 @@ export function KiPayArtisticHero() {
       )}
 
       {/* Main Hero Content Container */}
-      <div className="relative z-10 mx-auto max-w-[1380px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 lg:pt-24 lg:pb-16">
-        <div className="max-w-[640px] lg:min-h-[340px]">
+      <div className="relative z-10 mx-auto max-w-[1380px] px-5 pt-14 pb-12 sm:px-8 sm:pt-20 lg:pt-28 lg:pb-12">
+        <div className="max-w-[640px] lg:min-h-[420px]">
           <h1 className="text-[28px] leading-[1.12] font-extrabold tracking-[-0.03em] text-[#0B1F3A] sm:text-[46px] lg:text-[46px] xl:text-[52px]">
             Thanh toán nhanh gọn
             <span className="mt-1.5 block text-[#1456C6]">Tiền về thẳng ngân hàng</span>
@@ -171,8 +171,8 @@ export function KiPayArtisticHero() {
           </div>
         )}
 
-        {/* Smooth Rounded Floating KiPay Action Dock */}
-        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white/95 p-2.5 shadow-[0_28px_72px_-20px_rgba(11,31,58,0.18)] backdrop-blur-md sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        {/* Smooth Rounded Floating KiPay Action Dock — anchored low near bottom of Hero */}
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white/95 p-2.5 shadow-[0_28px_72px_-20px_rgba(11,31,58,0.18)] backdrop-blur-md sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
             className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
@@ -227,9 +227,9 @@ export function KiPayArtisticHero() {
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain" />
-                <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
-                <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
+                <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain mix-blend-multiply" />
+                <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain mix-blend-multiply" />
+                <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain mix-blend-multiply" />
               </div>
               <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
             </div>
