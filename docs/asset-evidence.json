@@ -277,6 +277,16 @@
       "downloadedAt": "2026-12-23",
       "edits": "Self-hosted Vietnamese + Latin WOFF2 subsets locally with font-display: swap to eliminate external render-blocking font requests",
       "pagesUsed": ["All 119 routes"]
+    },
+    {
+      "path": "public/images/art-v5-*.jpg (11 context-matched real-product artworks)",
+      "optimized": "public/images/opt/art-v5-*-{640w,1280w}.{avif,webp}",
+      "source": "Live KiPay Product UI (/showcase/{cafe,paid,restaurant,fashion,hotel,ecommerce,dashboard} & /developer) + Unsplash Real Photography",
+      "originUrl": "http://localhost:5173/showcase/cafe",
+      "license": "KiPay First-Party Product UI + Unsplash License (commercial use permitted)",
+      "downloadedAt": "2026-12-24",
+      "edits": "Context-matched real KiPay merchant screens (Kiyo Coffee VietQR, Thanh toán thành công, Bếp Phố MB Bank, Mộc Linen payment methods, Làng Biển Resort BIDV deposit, Kiyo Mart Techcombank, KiPay Merchant Dashboard & API v1) composited via PCA perspective homography, natural multiply blending, and diagonal multi-screen SePay-inspired layouts; AVIF + WebP optimized via Sharp",
+      "pagesUsed": ["/", "/san-pham/*", "/giai-phap/*"]
     }
   ]
 }

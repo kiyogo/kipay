@@ -229,5 +229,19 @@
     "fallback": "/images/opt/art-v5-api-diagonal-1280w.webp",
     "avifSrcSet": "/images/opt/art-v5-api-diagonal-640w.avif 640w, /images/opt/art-v5-api-diagonal-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/art-v5-api-diagonal-640w.webp 640w, /images/opt/art-v5-api-diagonal-1280w.webp 1280w"
+  },
+  "art-v5-hotel-kipay": {
+    "width": 1280,
+    "height": 960,
+    "fallback": "/images/opt/art-v5-hotel-kipay-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-hotel-kipay-640w.avif 640w, /images/opt/art-v5-hotel-kipay-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-hotel-kipay-640w.webp 640w, /images/opt/art-v5-hotel-kipay-1280w.webp 1280w"
+  },
+  "art-v5-ecommerce-kipay": {
+    "width": 1400,
+    "height": 860,
+    "fallback": "/images/opt/art-v5-ecommerce-kipay-1280w.webp",
+    "avifSrcSet": "/images/opt/art-v5-ecommerce-kipay-640w.avif 640w, /images/opt/art-v5-ecommerce-kipay-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/art-v5-ecommerce-kipay-640w.webp 640w, /images/opt/art-v5-ecommerce-kipay-1280w.webp 1280w"
   }
 }

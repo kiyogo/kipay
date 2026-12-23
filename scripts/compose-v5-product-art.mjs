@@ -3,7 +3,8 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { chromium } from 'playwright-core';
 
-const SRC_SHOTS = '/home/ngson/.gemini/antigravity/brain/fdb88ae9-d0b8-497e-923d-c9ba8b219ca8/browser_sandbox/screenshots';
+const SRC_DEV_SHOTS = '/home/ngson/.gemini/antigravity/brain/fdb88ae9-d0b8-497e-923d-c9ba8b219ca8/browser_sandbox/screenshots';
+const SRC_SHOWCASE = '/tmp/kipay-showcase-shots';
 const OUT_DIR = 'public/images';
 const OPT_DIR = 'public/images/opt';
 fs.mkdirSync(OPT_DIR, { recursive: true });
@@ -207,31 +208,61 @@ async function renderRealAppIntoPhone(browser, cfg) {
   await renderHtmlToJpg(browser, html, W, H, cfg.outName, cfg.crop, cfg.grade);
 }
 
+async function cleanCropRight(inPath, outPath, trimPx = 28) {
+  const m = await sharp(inPath).metadata();
+  await sharp(inPath)
+    .extract({ left: 0, top: 0, width: m.width - trimPx, height: m.height })
+    .png()
+    .toFile(outPath);
+  return outPath;
+}
+
 async function main() {
-  // Prepare crisp cropped real KiPay app screenshots (removing scrollbars & browser edge)
-  const sMethods = '/tmp/kipay-real-methods.png';
-  const sQrDesktop = '/tmp/kipay-real-qr-desktop.png';
-  const sQrCard = '/tmp/kipay-real-qr-card.png';
-  const sQrMobile = '/tmp/kipay-real-qr-mobile.png';
-  const sApi = '/tmp/kipay-real-api.png';
-  const sLookup = '/tmp/kipay-real-lookup.png';
+  // Trim any hairline right-edge scrollbar from freshly captured 2x live KiPay showcase screenshots
+  const sCafe = await cleanCropRight(`${SRC_SHOWCASE}/cafe.png`, '/tmp/kc-cafe.png', 28);
+  const sPaid = await cleanCropRight(`${SRC_SHOWCASE}/paid.png`, '/tmp/kc-paid.png', 28);
+  const sRest = await cleanCropRight(`${SRC_SHOWCASE}/restaurant.png`, '/tmp/kc-rest.png', 28);
+  const sFashion = await cleanCropRight(`${SRC_SHOWCASE}/fashion.png`, '/tmp/kc-fashion.png', 28);
+  const sHotel = await cleanCropRight(`${SRC_SHOWCASE}/hotel.png`, '/tmp/kc-hotel.png', 28);
+  const sEcom = await cleanCropRight(`${SRC_SHOWCASE}/ecommerce.png`, '/tmp/kc-ecom.png', 28);
+  const sDash = await cleanCropRight(`${SRC_SHOWCASE}/dashboard.png`, '/tmp/kc-dash.png', 32);
 
-  const m6 = await sharp(`${SRC_SHOTS}/step_6_shot_1.png`).metadata();
-  await sharp(`${SRC_SHOTS}/step_6_shot_1.png`).extract({ left: 0, top: 0, width: m6.width - 14, height: m6.height }).png().toFile(sMethods);
+  const sMobCafe = await cleanCropRight(`${SRC_SHOWCASE}/mobile-cafe.png`, '/tmp/kc-mob-cafe.png', 28);
+  const sMobPaid = await cleanCropRight(`${SRC_SHOWCASE}/mobile-paid.png`, '/tmp/kc-mob-paid.png', 28);
+  const sMobRest = await cleanCropRight(`${SRC_SHOWCASE}/mobile-restaurant.png`, '/tmp/kc-mob-rest.png', 28);
 
-  const m8 = await sharp(`${SRC_SHOTS}/step_8_shot_1.png`).metadata();
-  await sharp(`${SRC_SHOTS}/step_8_shot_1.png`).extract({ left: 0, top: 0, width: m8.width - 14, height: m8.height }).png().toFile(sQrDesktop);
-  // Tight right-hand VietQR KiPay card from step_8
-  await sharp(`${SRC_SHOTS}/step_8_shot_1.png`).extract({ left: Math.floor(m8.width * 0.39), top: Math.floor(m8.height * 0.095), width: Math.floor(m8.width * 0.59), height: Math.floor(m8.height * 0.88) }).png().toFile(sQrCard);
+  // Extract tight right-hand VietQR card from cafe.png and right-hand green success card from paid.png
+  const mCafe = await sharp(sCafe).metadata();
+  const sCafeQrCard = '/tmp/kc-cafe-qr-card.png';
+  await sharp(sCafe)
+    .extract({
+      left: Math.floor(mCafe.width * 0.415),
+      top: Math.floor(mCafe.height * 0.105),
+      width: Math.floor(mCafe.width * 0.50),
+      height: Math.floor(mCafe.height * 0.835),
+    })
+    .png()
+    .toFile(sCafeQrCard);
 
-  const m20 = await sharp(`${SRC_SHOTS}/step_20_shot_1.png`).metadata();
-  await sharp(`${SRC_SHOTS}/step_20_shot_1.png`).extract({ left: 0, top: 0, width: m20.width - 10, height: m20.height }).png().toFile(sQrMobile);
+  const mPaid = await sharp(sPaid).metadata();
+  const sPaidCard = '/tmp/kc-paid-card.png';
+  await sharp(sPaid)
+    .extract({
+      left: Math.floor(mPaid.width * 0.415),
+      top: Math.floor(mPaid.height * 0.105),
+      width: Math.floor(mPaid.width * 0.50),
+      height: Math.floor(mPaid.height * 0.68),
+    })
+    .png()
+    .toFile(sPaidCard);
 
-  const m10 = await sharp(`${SRC_SHOTS}/step_10_shot_1.png`).metadata();
-  await sharp(`${SRC_SHOTS}/step_10_shot_1.png`).extract({ left: 0, top: 0, width: m10.width - 10, height: Math.floor(m10.height * 0.86) }).png().toFile(sApi);
-
-  const m22 = await sharp(`${SRC_SHOTS}/step_22_shot_1.png`).metadata();
-  await sharp(`${SRC_SHOTS}/step_22_shot_1.png`).extract({ left: Math.floor(m22.width * 0.10), top: Math.floor(m22.height * 0.11), width: Math.floor(m22.width * 0.80), height: Math.floor(m22.height * 0.34) }).png().toFile(sLookup);
+  // Real KiPay /developer API v1 screenshot (captured live from localhost:5173/developer)
+  const sApi = '/tmp/kc-api.png';
+  const m10 = await sharp(`${SRC_DEV_SHOTS}/step_10_shot_1.png`).metadata();
+  await sharp(`${SRC_DEV_SHOTS}/step_10_shot_1.png`)
+    .extract({ left: 0, top: 0, width: m10.width - 10, height: Math.floor(m10.height * 0.86) })
+    .png()
+    .toFile(sApi);
 
   const browser = await chromium.launch({
     executablePath: '/usr/bin/google-chrome',
@@ -240,21 +271,21 @@ async function main() {
   });
 
   try {
-    // 1. REAL SUNLIT HAND HOLDING IPHONE WITH REAL KIPAY MOBILE APP (step_20)
+    // 1. REAL SUNLIT HAND HOLDING IPHONE -> REAL KIYO COFFEE MOBILE VIETQR
     await renderRealAppIntoPhone(browser, {
       photoPath: 'public/images/photo-hand-iphone-sunlit.jpg',
-      screenPngPath: sQrMobile,
+      screenPngPath: sMobCafe,
       outName: 'art-v5-phone-sunlit',
-      topPad: 52,
+      topPad: 50,
       detect: { thresh: 185, maxSat: 35, roi: [0.42, 0.66, 0.18, 0.82], lrRange: [0.18, 0.78], tbRange: [0.22, 0.78] },
       crop: { left: 0, top: 68, width: 1400, height: 788 },
       grade: { brightness: 1.02, saturation: 1.06 },
     });
 
-    // 2. REAL DARK STUDIO ANGLED PHONE WITH REAL KIPAY MOBILE APP (step_20)
+    // 2. REAL DARK STUDIO ANGLED PHONE -> REAL GREEN "THANH TOÁN THÀNH CÔNG 115.000 Đ"
     await renderRealAppIntoPhone(browser, {
       photoPath: 'public/images/photo-hand-phone-dark.jpg',
-      screenPngPath: sQrMobile,
+      screenPngPath: sMobPaid,
       outName: 'art-v5-phone-dark',
       topPad: 22,
       detect: { thresh: 180, maxSat: 35, roi: [0.42, 0.65, 0.14, 0.66], lrRange: [0.16, 0.72], tbRange: [0.22, 0.76] },
@@ -262,53 +293,58 @@ async function main() {
       grade: { brightness: 1.0, saturation: 1.05 },
     });
 
-    // 3. REAL CHAMPAGNE STUDIO PHONE WITH REAL KIPAY MOBILE APP (step_20)
+    // 3. REAL CHAMPAGNE STUDIO PHONE -> REAL BẾP PHỐ MB BANK VIETQR
     await renderRealAppIntoPhone(browser, {
       photoPath: 'public/images/photo-hand-phone-studio.jpg',
-      screenPngPath: sQrMobile,
+      screenPngPath: sMobRest,
       outName: 'art-v5-phone-brown',
       topPad: 24,
       detect: { thresh: 245, maxSat: 12, roi: [0.34, 0.68, 0.04, 0.80], lrRange: [0.12, 0.56], tbRange: [0.18, 0.78] },
       grade: { brightness: 1.0, saturation: 1.02 },
     });
 
-    const bMethods = fs.readFileSync(sMethods).toString('base64');
-    const bQrDesk = fs.readFileSync(sQrDesktop).toString('base64');
-    const bQrCard = fs.readFileSync(sQrCard).toString('base64');
-    const bQrMob = fs.readFileSync(sQrMobile).toString('base64');
+    const bCafe = fs.readFileSync(sCafe).toString('base64');
+    const bCafeQrCard = fs.readFileSync(sCafeQrCard).toString('base64');
+    const bPaidCard = fs.readFileSync(sPaidCard).toString('base64');
+    const bRest = fs.readFileSync(sRest).toString('base64');
+    const bFashion = fs.readFileSync(sFashion).toString('base64');
+    const bHotel = fs.readFileSync(sHotel).toString('base64');
+    const bEcom = fs.readFileSync(sEcom).toString('base64');
+    const bDash = fs.readFileSync(sDash).toString('base64');
+    const bMobCafe = fs.readFileSync(sMobCafe).toString('base64');
     const bApi = fs.readFileSync(sApi).toString('base64');
-    const bLookup = fs.readFileSync(sLookup).toString('base64');
-    const bCafe = fs.readFileSync('public/images/art-vn-cafe-counter.jpg').toString('base64');
-    const bRest = fs.readFileSync('public/images/photo-restaurant.jpg').toString('base64');
-    const bShop = fs.readFileSync('public/images/photo-fashion.jpg').toString('base64');
-    const bLogo = fs.readFileSync('public/logos/kipay-logo.svg').toString('base64');
 
-    // 4. SEPAY-INSPIRED DIAGONAL MULTI-SCREEN HERO SHOWCASE (3-color brand harmony: #1456C6 blue + #F5EFE7 brown + #F26522 orange!)
+    const bgCafe = fs.readFileSync('public/images/art-vn-cafe-counter.jpg').toString('base64');
+    const bgRest = fs.readFileSync('public/images/photo-restaurant.jpg').toString('base64');
+    const bgShop = fs.readFileSync('public/images/photo-fashion.jpg').toString('base64');
+    const bgHotel = fs.readFileSync('public/images/photo-hotel.jpg').toString('base64');
+    const bgEcom = fs.readFileSync('public/images/photo-packaging.jpg').toString('base64');
+
+    // 4. SEPAY-INSPIRED HERO FAN: DASHBOARD + KIYO COFFEE VIETQR + PAID SUCCESS CARD + MOBILE PHONE
     const heroFanHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{width:1440px;height:860px;overflow:hidden;position:relative;
       background:
         radial-gradient(640px 520px at 82% 20%, rgba(20,86,198,0.16), transparent 65%),
-        radial-gradient(560px 440px at 22% 85%, rgba(242,101,34,0.14), transparent 65%),
+        radial-gradient(560px 440px at 20% 85%, rgba(242,101,34,0.15), transparent 65%),
         linear-gradient(135deg, #F8F4EE 0%, #EFE6DA 52%, #E8EEF9 100%);
     }
     .sheet{position:absolute;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 36px 80px -22px rgba(11,31,58,0.28), 0 8px 24px -8px rgba(11,31,58,0.12)}
     .sheet img{display:block;width:100%;height:auto}
-    .s-back{width:690px;top:76px;left:52px;transform:rotate(-9deg);opacity:0.96}
-    .s-main{width:670px;top:98px;left:370px;transform:rotate(-5deg);z-index:4;box-shadow:0 48px 100px -20px rgba(11,31,58,0.34)}
-    .s-phone{width:288px;top:165px;right:68px;transform:rotate(8deg);z-index:6;border-radius:38px;padding:10px;background:#0B1F3A;box-shadow:0 44px 90px -18px rgba(11,31,58,0.45)}
+    .s-dash{width:700px;top:64px;left:44px;transform:rotate(-8deg);z-index:2}
+    .s-main{width:680px;top:116px;left:368px;transform:rotate(-4deg);z-index:4;box-shadow:0 48px 100px -20px rgba(11,31,58,0.34)}
+    .s-paid{width:356px;bottom:42px;left:134px;transform:rotate(-3deg);z-index:5;border-radius:24px;box-shadow:0 34px 72px -16px rgba(11,31,58,0.30)}
+    .s-phone{width:288px;top:154px;right:64px;transform:rotate(7deg);z-index:6;border-radius:38px;padding:10px;background:#0B1F3A;box-shadow:0 44px 90px -18px rgba(11,31,58,0.45)}
     .s-phone img{border-radius:28px;width:100%;height:auto;display:block}
-    .s-lookup{width:520px;bottom:48px;left:130px;transform:rotate(-4deg);z-index:5;padding:16px;border-radius:22px;background:#fff;box-shadow:0 32px 70px -16px rgba(11,31,58,0.28)}
-    .s-lookup img{width:100%;height:auto;border-radius:12px}
     </style></head><body>
-      <div class="sheet s-back"><img src="data:image/png;base64,${bMethods}" /></div>
-      <div class="sheet s-main"><img src="data:image/png;base64,${bQrDesk}" /></div>
-      <div class="sheet s-lookup"><img src="data:image/png;base64,${bLookup}" /></div>
-      <div class="sheet s-phone"><img src="data:image/png;base64,${bQrMob}" /></div>
+      <div class="sheet s-dash"><img src="data:image/png;base64,${bDash}" /></div>
+      <div class="sheet s-main"><img src="data:image/png;base64,${bCafe}" /></div>
+      <div class="sheet s-paid"><img src="data:image/png;base64,${bPaidCard}" /></div>
+      <div class="sheet s-phone"><img src="data:image/png;base64,${bMobCafe}" /></div>
     </body></html>`;
     await renderHtmlToJpg(browser, heroFanHtml, 1440, 860, 'art-v5-hero-sepay-fan');
 
-    // 5. DIAGONAL CHECKOUT + VIETQR SPLIT SHOWCASE ON WARM ESPRESSO-BROWN + BLUE GLOW
+    // 5. DIAGONAL CHECKOUT METHODS (MỘC LINEN) + VIETQR CARD (KIYO COFFEE) ON WARM ESPRESSO BROWN
     const diagCheckoutHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{width:1400px;height:820px;overflow:hidden;position:relative;
@@ -319,64 +355,93 @@ async function main() {
     }
     .card{position:absolute;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 42px 96px -18px rgba(0,0,0,0.65)}
     .card img{display:block;width:100%;height:auto}
-    .c1{width:760px;top:86px;left:70px;transform:rotate(-6deg);z-index:2}
-    .c2{width:460px;top:110px;right:76px;transform:rotate(7deg);z-index:4;padding:12px;background:#fff}
-    .c2 img{border-radius:18px}
+    .c1{width:790px;top:92px;left:64px;transform:rotate(-5.5deg);z-index:2}
+    .c2{width:450px;top:116px;right:74px;transform:rotate(6.5deg);z-index:4;border-radius:26px}
     </style></head><body>
-      <div class="card c1"><img src="data:image/png;base64,${bMethods}" /></div>
-      <div class="card c2"><img src="data:image/png;base64,${bQrCard}" /></div>
+      <div class="card c1"><img src="data:image/png;base64,${bFashion}" /></div>
+      <div class="card c2"><img src="data:image/png;base64,${bCafeQrCard}" /></div>
     </body></html>`;
     await renderHtmlToJpg(browser, diagCheckoutHtml, 1400, 820, 'art-v5-diagonal-checkout');
 
-    // 6. REAL CAFE SCENE + FLOATING KIPAY PHONE IN HARMONIOUS WARM LIGHTING (SEPAY HUMAN + PRODUCT STYLE)
+    // 6. REAL CAFE SCENE + KIYO COFFEE MOBILE PHONE + GREEN PAID CONFIRMATION CARD
     const cafeHumanHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{width:1400px;height:820px;overflow:hidden;position:relative;background:#1C140F}
     .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.84) contrast(1.04)}
-    .vignette{position:absolute;inset:0;background:linear-gradient(105deg, rgba(26,18,13,0.45) 0%, rgba(11,31,58,0.12) 48%, rgba(11,31,58,0.72) 100%)}
-    .phone{position:absolute;right:86px;top:64px;width:330px;padding:11px;border-radius:42px;background:#0B1F3A;transform:rotate(5deg);box-shadow:0 46px 96px -16px rgba(0,0,0,0.65)}
+    .vignette{position:absolute;inset:0;background:linear-gradient(105deg, rgba(26,18,13,0.42) 0%, rgba(11,31,58,0.12) 48%, rgba(11,31,58,0.72) 100%)}
+    .phone{position:absolute;right:78px;top:58px;width:332px;padding:11px;border-radius:42px;background:#0B1F3A;transform:rotate(5deg);box-shadow:0 46px 96px -16px rgba(0,0,0,0.65);z-index:4}
     .phone img{width:100%;height:auto;border-radius:32px;display:block}
-    .qr-chip{position:absolute;right:378px;bottom:68px;width:270px;padding:10px;border-radius:22px;background:#fff;transform:rotate(-5deg);box-shadow:0 36px 76px -14px rgba(0,0,0,0.55)}
-    .qr-chip img{width:100%;height:auto;border-radius:14px;display:block}
+    .paid-chip{position:absolute;right:374px;bottom:66px;width:334px;border-radius:24px;overflow:hidden;background:#fff;transform:rotate(-5deg);box-shadow:0 36px 76px -14px rgba(0,0,0,0.58);z-index:3}
+    .paid-chip img{width:100%;height:auto;display:block}
     </style></head><body>
-      <img class="bg" src="data:image/jpeg;base64,${bCafe}" />
+      <img class="bg" src="data:image/jpeg;base64,${bgCafe}" />
       <div class="vignette"></div>
-      <div class="qr-chip"><img src="data:image/png;base64,${bQrCard}" /></div>
-      <div class="phone"><img src="data:image/png;base64,${bQrMob}" /></div>
+      <div class="paid-chip"><img src="data:image/png;base64,${bPaidCard}" /></div>
+      <div class="phone"><img src="data:image/png;base64,${bMobCafe}" /></div>
     </body></html>`;
     await renderHtmlToJpg(browser, cafeHumanHtml, 1400, 820, 'art-v5-cafe-human-kipay');
 
-    // 7. REAL RESTAURANT + REAL KIPAY VIETQR SCREEN COMPOSITE
+    // 7. REAL RESTAURANT + BẾP PHỐ (680.000 Đ · MB BANK VIETQR)
     const restHumanHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{width:1400px;height:860px;overflow:hidden;position:relative;background:#16100C}
     .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.80)}
     .vignette{position:absolute;inset:0;background:linear-gradient(120deg, rgba(11,31,58,0.18) 0%, rgba(28,18,12,0.72) 100%)}
-    .screen{position:absolute;right:68px;top:84px;width:620px;border-radius:26px;overflow:hidden;transform:rotate(4deg);box-shadow:0 46px 94px -16px rgba(0,0,0,0.68)}
+    .screen{position:absolute;right:64px;top:92px;width:660px;border-radius:26px;overflow:hidden;transform:rotate(4deg);box-shadow:0 46px 94px -16px rgba(0,0,0,0.68)}
     .screen img{width:100%;height:auto;display:block}
     </style></head><body>
-      <img class="bg" src="data:image/jpeg;base64,${bRest}" />
+      <img class="bg" src="data:image/jpeg;base64,${bgRest}" />
       <div class="vignette"></div>
-      <div class="screen"><img src="data:image/png;base64,${bQrDesk}" /></div>
+      <div class="screen"><img src="data:image/png;base64,${bRest}" /></div>
     </body></html>`;
     await renderHtmlToJpg(browser, restHumanHtml, 1400, 860, 'art-v5-restaurant-kipay');
 
-    // 8. REAL FASHION SHOP + REAL KIPAY PAYMENT METHODS SCREEN COMPOSITE
+    // 8. REAL FASHION SHOP + MỘC LINEN (490.000 Đ · ĐA PHƯƠNG THỨC THANH TOÁN)
     const shopHumanHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{width:1400px;height:860px;overflow:hidden;position:relative;background:#1D1713}
     .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.82)}
     .vignette{position:absolute;inset:0;background:linear-gradient(110deg, rgba(36,24,17,0.22) 0%, rgba(11,31,58,0.68) 100%)}
-    .screen{position:absolute;right:64px;bottom:64px;width:630px;border-radius:26px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 46px 94px -16px rgba(0,0,0,0.62)}
+    .screen{position:absolute;right:60px;bottom:76px;width:660px;border-radius:26px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 46px 94px -16px rgba(0,0,0,0.62)}
     .screen img{width:100%;height:auto;display:block}
     </style></head><body>
-      <img class="bg" src="data:image/jpeg;base64,${bShop}" />
+      <img class="bg" src="data:image/jpeg;base64,${bgShop}" />
       <div class="vignette"></div>
-      <div class="screen"><img src="data:image/png;base64,${bMethods}" /></div>
+      <div class="screen"><img src="data:image/png;base64,${bFashion}" /></div>
     </body></html>`;
     await renderHtmlToJpg(browser, shopHumanHtml, 1400, 860, 'art-v5-shop-kipay');
 
-    // 9. DIAGONAL REAL KIPAY API + LOOKUP SHOWCASE ON DEEP LOGO NAVY (#0B1F3A + #1456C6 + #F26522)
+    // 9. NEW! REAL RESORT + LÀNG BIỂN RESORT (ĐẶT CỌC 1.500.000 Đ · BIDV VIETQR)
+    const hotelHumanHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{width:1280px;height:960px;overflow:hidden;position:relative;background:#0F1E2E}
+    .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.84)}
+    .vignette{position:absolute;inset:0;background:linear-gradient(135deg, rgba(11,31,58,0.16) 0%, rgba(11,31,58,0.72) 100%)}
+    .screen{position:absolute;right:52px;top:92px;width:650px;border-radius:26px;overflow:hidden;transform:rotate(4deg);box-shadow:0 46px 94px -16px rgba(0,0,0,0.65)}
+    .screen img{width:100%;height:auto;display:block}
+    </style></head><body>
+      <img class="bg" src="data:image/jpeg;base64,${bgHotel}" />
+      <div class="vignette"></div>
+      <div class="screen"><img src="data:image/png;base64,${bHotel}" /></div>
+    </body></html>`;
+    await renderHtmlToJpg(browser, hotelHumanHtml, 1280, 960, 'art-v5-hotel-kipay');
+
+    // 10. NEW! REAL FULFILLMENT WAREHOUSE + KIYO MART (320.000 Đ · TECHCOMBANK VIETQR)
+    const ecomHumanHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{width:1400px;height:860px;overflow:hidden;position:relative;background:#161A22}
+    .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(0.80)}
+    .vignette{position:absolute;inset:0;background:linear-gradient(110deg, rgba(11,31,58,0.18) 0%, rgba(11,31,58,0.74) 100%)}
+    .screen{position:absolute;right:62px;top:86px;width:680px;border-radius:26px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 46px 94px -16px rgba(0,0,0,0.68)}
+    .screen img{width:100%;height:auto;display:block}
+    </style></head><body>
+      <img class="bg" src="data:image/jpeg;base64,${bgEcom}" />
+      <div class="vignette"></div>
+      <div class="screen"><img src="data:image/png;base64,${bEcom}" /></div>
+    </body></html>`;
+    await renderHtmlToJpg(browser, ecomHumanHtml, 1400, 860, 'art-v5-ecommerce-kipay');
+
+    // 11. DIAGONAL REAL KIPAY API v1 + MERCHANT DASHBOARD ON DEEP LOGO NAVY (#0B1F3A)
     const apiDiagHtml = `<!doctype html><html><head><meta charset="utf-8"><style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{width:1400px;height:820px;overflow:hidden;position:relative;
@@ -385,17 +450,17 @@ async function main() {
         radial-gradient(540px 440px at 84% 80%, rgba(242,101,34,0.24), transparent 64%),
         #0B1F3A;
     }
-    .s1{position:absolute;width:820px;top:66px;left:72px;border-radius:24px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 48px 100px -18px rgba(0,0,0,0.65)}
+    .s1{position:absolute;width:780px;top:58px;left:64px;border-radius:24px;overflow:hidden;transform:rotate(-4deg);box-shadow:0 48px 100px -18px rgba(0,0,0,0.65);z-index:2}
     .s1 img{width:100%;height:auto;display:block}
-    .s2{position:absolute;width:620px;bottom:56px;right:68px;border-radius:22px;background:#fff;padding:18px;transform:rotate(4deg);box-shadow:0 42px 90px -16px rgba(0,0,0,0.62)}
-    .s2 img{width:100%;height:auto;border-radius:12px;display:block}
+    .s2{position:absolute;width:720px;bottom:48px;right:56px;border-radius:24px;overflow:hidden;transform:rotate(4deg);box-shadow:0 44px 94px -16px rgba(0,0,0,0.66);z-index:4}
+    .s2 img{width:100%;height:auto;display:block}
     </style></head><body>
       <div class="s1"><img src="data:image/png;base64,${bApi}" /></div>
-      <div class="s2"><img src="data:image/png;base64,${bLookup}" /></div>
+      <div class="s2"><img src="data:image/png;base64,${bDash}" /></div>
     </body></html>`;
     await renderHtmlToJpg(browser, apiDiagHtml, 1400, 820, 'art-v5-api-diagonal');
 
-    // Optimize all 9 new art-v5-* artworks into AVIF + WebP and update src/data/imageManifest.json
+    // Optimize all 11 context-matched artworks into AVIF + WebP and update src/data/imageManifest.json
     const ids = [
       'art-v5-phone-sunlit',
       'art-v5-phone-dark',
@@ -405,6 +470,8 @@ async function main() {
       'art-v5-cafe-human-kipay',
       'art-v5-restaurant-kipay',
       'art-v5-shop-kipay',
+      'art-v5-hotel-kipay',
+      'art-v5-ecommerce-kipay',
       'art-v5-api-diagonal',
     ];
     const manifestPath = 'src/data/imageManifest.json';
@@ -431,7 +498,7 @@ async function main() {
       };
     }
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2));
-    console.log('ALL 9 REAL-PRODUCT V5 ARTWORKS COMPOSITED & OPTIMIZED!');
+    console.log('ALL 11 CONTEXT-MATCHED REAL-PRODUCT ARTWORKS COMPOSITED & OPTIMIZED!');
   } finally {
     await browser.close();
   }

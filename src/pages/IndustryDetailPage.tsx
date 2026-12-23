@@ -40,7 +40,7 @@ export function IndustryDetailPage() {
 
       {/* 5 GENUINELY DIFFERENT HERO ARCHETYPES — NEVER ONE COOKIE-CUTTER HERO */}
       {spec.layout === 'fullbleed' && (
-        <section className="relative overflow-hidden bg-[#111318]">
+        <section className="relative overflow-hidden bg-[#0B1F3A]">
           <RealPhoto
             id={spec.primaryPhoto}
             alt={spec.primaryAlt}
@@ -83,8 +83,8 @@ export function IndustryDetailPage() {
           </Link>
           <div className="mt-6 grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="font-mono text-xs text-[#E8432E]">{spec.shortTag}</p>
-              <h1 className="mt-2.5 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl">
+              <p className="font-mono text-xs text-[#F26522]">{spec.shortTag}</p>
+              <h1 className="mt-2.5 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl">
                 {spec.headline}
               </h1>
             </div>
@@ -96,7 +96,7 @@ export function IndustryDetailPage() {
               alt={spec.primaryAlt}
               priority
               sizes="100vw"
-              className="aspect-[21/9] min-h-[260px] w-full object-cover"
+              className="aspect-[16/9] min-h-[260px] w-full object-cover"
             />
           </div>
         </section>
@@ -113,8 +113,8 @@ export function IndustryDetailPage() {
           </Link>
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-5">
-              <p className="font-mono text-xs text-[#E8432E]">{spec.name}</p>
-              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
+              <p className="font-mono text-xs text-[#F26522]">{spec.name}</p>
+              <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
                 {spec.headline}
               </h1>
               <p className="mt-5 text-base leading-relaxed text-[#4F5664]">{spec.subtitle}</p>
@@ -124,22 +124,14 @@ export function IndustryDetailPage() {
                 ))}
               </div>
             </div>
-            <div className="grid grid-cols-12 items-end gap-5 lg:col-span-7">
-              <div className="col-span-7 overflow-hidden rounded-[30px] shadow-xl">
+            <div className="min-w-0 lg:col-span-7">
+              <div className="overflow-hidden rounded-[30px] shadow-xl">
                 <RealPhoto
                   id={spec.primaryPhoto}
                   alt={spec.primaryAlt}
                   priority
-                  sizes="(max-width: 1024px) 60vw, 35vw"
-                  className="aspect-[3/4] w-full object-cover"
-                />
-              </div>
-              <div className="col-span-5 overflow-hidden rounded-[26px] shadow-lg">
-                <RealPhoto
-                  id={spec.secondaryPhoto}
-                  alt={spec.secondaryAlt}
-                  sizes="(max-width: 1024px) 40vw, 24vw"
-                  className="aspect-[4/5] w-full object-cover"
+                  sizes="(max-width: 1024px) 100vw, 56vw"
+                  className="aspect-[16/10] w-full object-cover"
                 />
               </div>
             </div>
@@ -148,7 +140,7 @@ export function IndustryDetailPage() {
       )}
 
       {spec.layout === 'asymmetric-pair' && (
-        <section className="bg-[#F6F4EF] pt-10 pb-20 lg:pt-16 lg:pb-24">
+        <section className="bg-[#F5EFE7] pt-10 pb-20 lg:pt-16 lg:pb-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <Link
               to="/giai-phap"
@@ -178,8 +170,8 @@ export function IndustryDetailPage() {
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-5">
-                <p className="font-mono text-xs text-[#E8432E]">{spec.shortTag}</p>
-                <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
+                <p className="font-mono text-xs text-[#F26522]">{spec.shortTag}</p>
+                <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
                   {spec.headline}
                 </h1>
                 <p className="mt-5 text-base leading-relaxed text-[#4F5664]">{spec.subtitle}</p>
@@ -190,7 +182,7 @@ export function IndustryDetailPage() {
       )}
 
       {spec.layout === 'split-dark' && (
-        <section className="bg-[#111318] pt-10 pb-20 text-white lg:pt-16 lg:pb-24">
+        <section className="bg-[#0B1F3A] pt-10 pb-20 text-white lg:pt-16 lg:pb-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <Link
               to="/giai-phap"
@@ -201,7 +193,7 @@ export function IndustryDetailPage() {
             </Link>
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
               <div className="min-w-0 lg:col-span-5">
-                <p className="font-mono text-xs text-[#E8432E]">{spec.shortTag}</p>
+                <p className="font-mono text-xs text-[#FF8A50]">{spec.shortTag}</p>
                 <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl lg:leading-[1.08]">
                   {spec.headline}
                 </h1>

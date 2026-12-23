@@ -27,7 +27,7 @@ export function ProductDetailPage() {
       />
 
       {/* Editorial Product Hero */}
-      <section className="bg-[#F6F4EF] pt-10 pb-16 lg:pt-16 lg:pb-24">
+      <section className="bg-[#F5EFE7] pt-10 pb-16 lg:pt-16 lg:pb-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Link
             to="/san-pham"
@@ -39,8 +39,8 @@ export function ProductDetailPage() {
 
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
-              <p className="font-mono text-xs text-[#E8432E]">{product.eyebrow}</p>
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
+              <p className="font-mono text-xs text-[#F26522]">{product.eyebrow}</p>
+              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
                 {product.headline}
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4F5664]">
@@ -49,7 +49,7 @@ export function ProductDetailPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to={product.ctaTo}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1456C6] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
                 >
                   {product.ctaLabel}
                   <ArrowRight className="h-4 w-4" />

@@ -80,7 +80,7 @@ export function HomePage() {
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="min-w-0 lg:col-span-8">
-              <h1 className="text-[36px] leading-[1.08] font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-5xl lg:text-[60px]">
+              <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-5xl lg:text-[60px]">
                 Thanh toán nhanh gọn
                 <span className="mt-1 block text-[#1456C6]">Tiền về thẳng ngân hàng</span>
               </h1>
@@ -360,10 +360,10 @@ export function HomePage() {
               className="group relative overflow-hidden rounded-[28px] lg:col-span-5"
             >
               <RealPhoto
-                id="photo-hotel"
-                alt="Khách sạn và khu nghỉ dưỡng"
+                id="art-v5-hotel-kipay"
+                alt="Khách sạn và khu nghỉ dưỡng cùng màn hình đặt cọc KiPay"
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:min-h-[380px]"
+                className="aspect-[4/3] h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03] lg:min-h-[380px]"
               />
               <div
                 aria-hidden="true"
@@ -383,10 +383,10 @@ export function HomePage() {
               className="group relative overflow-hidden rounded-[28px] lg:col-span-7"
             >
               <RealPhoto
-                id="photo-packaging"
-                alt="Kho đóng gói đơn hàng bán trực tuyến"
+                id="art-v5-ecommerce-kipay"
+                alt="Kho đóng gói đơn hàng bán trực tuyến cùng màn hình thanh toán KiPay"
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="aspect-[4/3] h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:min-h-[380px]"
+                className="aspect-[16/10] h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-[16/9] lg:min-h-[380px]"
               />
               <div
                 aria-hidden="true"
@@ -496,7 +496,7 @@ export function HomePage() {
                 Gắn vào trang bán hàng cực dễ
               </h2>
               <p className="mt-2.5 text-sm text-white/75 sm:text-base">
-                Có sẵn giao diện thử kết nối và tra cứu đơn hàng trực tiếp
+                Có sẵn giao diện thử kết nối và bảng theo dõi giao dịch tức thì
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3">
