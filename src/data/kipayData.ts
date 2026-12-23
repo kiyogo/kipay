@@ -100,7 +100,7 @@ export interface CodeTab {
 export const CODE_TABS: CodeTab[] = [
   {
     key: 'nodejs',
-    label: 'Node.js / TS',
+    label: 'Node.js',
     filename: 'create-payment.ts',
     code: `import { KiPay } from '@kipay/sdk';
 
@@ -122,7 +122,7 @@ console.log(payment.checkoutUrl); // Link trang thanh toán sẵn dùng`,
   },
   {
     key: 'php',
-    label: 'PHP / Laravel',
+    label: 'PHP',
     filename: 'KiPayWebhookController.php',
     code: `<?php
 // Xác thực chữ ký HMAC-SHA256 từ KiPay Webhook
@@ -145,7 +145,7 @@ echo json_encode(['received' => true]);`,
   },
   {
     key: 'python',
-    label: 'Python / FastAPI',
+    label: 'Python',
     filename: 'webhook.py',
     code: `import hmac, hashlib, os
 from fastapi import FastAPI, Request, HTTPException
@@ -170,7 +170,7 @@ async def handle_kipay_webhook(request: Request):
   },
   {
     key: 'curl',
-    label: 'cURL REST',
+    label: 'cURL',
     filename: 'terminal.sh',
     code: `curl -X POST https://api.kipay.vn/v1/qr/create \\
   -H "Authorization: Bearer kp_live_9f8a7c6d..." \\

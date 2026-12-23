@@ -48,8 +48,8 @@ export function BusinessModels({ onOpenModal }: BusinessModelsProps) {
         </div>
 
         {/* Active Showcase Card */}
-        <div className="mt-10 grid items-center gap-8 rounded-3xl border border-[#E6E2D8] bg-white p-6 shadow-xs sm:p-10 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+        <div className="mt-10 grid items-center gap-8 overflow-hidden rounded-3xl border border-[#E6E2D8] bg-white p-5 shadow-xs sm:p-10 lg:grid-cols-12">
+          <div className="min-w-0 lg:col-span-7">
             <div className="inline-flex items-center gap-2 rounded-full bg-[#0EA66C]/10 px-3 py-1 text-xs font-bold text-[#0EA66C]">
               <Sparkles className="h-3.5 w-3.5" />
               {current.metrics}
@@ -87,7 +87,7 @@ export function BusinessModels({ onOpenModal }: BusinessModelsProps) {
           </div>
 
           {/* Right Live Preview Feed */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="rounded-2xl border border-[#E6E2D8] bg-[#FAF9F6] p-5">
               <div className="flex items-center justify-between border-b border-[#E6E2D8] pb-3">
                 <span className="font-mono text-xs font-bold text-[#0C0F14]">{current.mockTitle}</span>

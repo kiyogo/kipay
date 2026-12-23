@@ -6,7 +6,7 @@ interface PricingAndSavingsProps {
   onOpenModal: (context?: string) => void;
 }
 
-const formatVnd = (n: number) => new Intl.NumberFormat('vi-VN').format(Math.round(n)) + ' ₫';
+const formatVnd = (n: number) => new Intl.NumberFormat('vi-VN').format(Math.round(n)) + '\u00A0₫';
 
 export function PricingAndSavings({ onOpenModal }: PricingAndSavingsProps) {
   const [yearly, setYearly] = useState(true);

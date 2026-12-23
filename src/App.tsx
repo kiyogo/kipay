@@ -19,7 +19,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF9F6] text-[#0C0F14]">
+    <div className="min-h-screen overflow-x-clip bg-[#FAF9F6] text-[#0C0F14]">
       <Navbar onOpenModal={handleOpenModal} />
 
       <main>

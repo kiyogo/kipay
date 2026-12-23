@@ -21,6 +21,18 @@
     background-color: var(--color-ivory);
     color: var(--color-obsidian);
   }
+
+  section[id] {
+    scroll-margin-top: 7.5rem;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Stripe / Mollie inspired subtle architectural hairline grid */

@@ -21,7 +21,7 @@ interface HeroSimulatorProps {
 type SimStage = 'waiting' | 'bank_received' | 'webhook_sent' | 'completed';
 
 const formatVnd = (amount: number) =>
-  new Intl.NumberFormat('vi-VN').format(amount) + ' ₫';
+  new Intl.NumberFormat('vi-VN').format(amount) + '\u00A0₫';
 
 /** Crisp stylized QR SVG with authentic finder patterns for showcase */
 function StylizedQrCode({ seed, paid }: { seed: string; paid: boolean }) {
@@ -152,7 +152,7 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
       <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 lg:px-8 lg:pt-18 lg:pb-24">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left Editorial Column (Stripe + Mollie + SePay clarity) */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E6E2D8] bg-white px-3.5 py-1.5 shadow-2xs">
               <span className="h-2 w-2 rounded-full bg-[#FF542E]" />
               <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#3F4756]">
@@ -201,16 +201,16 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
             </div>
 
             {/* Trust badges */}
-            <div className="mt-8 grid grid-cols-1 gap-3 border-t border-[#E6E2D8] pt-6 sm:grid-cols-3">
-              <div className="flex items-center gap-2.5 text-sm text-[#3F4756]">
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#E6E2D8] pt-6">
+              <div className="flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-[#3F4756]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[#0EA66C]" />
                 <span>Không giữ tiền trung gian</span>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-[#3F4756]">
+              <div className="flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-[#3F4756]">
                 <Zap className="h-4 w-4 shrink-0 text-[#FF542E]" />
-                <span>Tích hợp chỉ trong 5 phút</span>
+                <span>Tích hợp chỉ 5 phút</span>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-[#3F4756]">
+              <div className="flex items-center gap-2 whitespace-nowrap text-[13px] font-medium text-[#3F4756]">
                 <Sparkles className="h-4 w-4 shrink-0 text-[#0C0F14]" />
                 <span>Cá nhân &amp; Doanh nghiệp</span>
               </div>
@@ -218,7 +218,7 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
           </div>
 
           {/* Right Interactive Showcase Column */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <div className="relative rounded-3xl border border-[#DFDBD0] bg-white p-4 shadow-[0_24px_60px_-24px_rgba(12,15,20,0.18)] sm:p-6">
               {/* Top Bar of Simulator */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFECE4] pb-4">
@@ -267,9 +267,9 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
                   </div>
 
                   <div className="space-y-2 text-xs">
-                    <div className="flex items-baseline justify-between">
-                      <span className="text-[#667080]">Số tiền thanh toán</span>
-                      <span className="font-mono text-base font-bold tabular-nums text-[#0C0F14]">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="whitespace-nowrap text-[#667080]">Số tiền thanh toán</span>
+                      <span className="whitespace-nowrap font-mono text-base font-bold tabular-nums text-[#0C0F14]">
                         {formatVnd(selectedOrder.amount)}
                       </span>
                     </div>
@@ -298,12 +298,12 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
                 {/* Live Automation Trace Panel (Obsidian Polar-inspired card) */}
                 <div className="flex flex-col justify-between rounded-2xl bg-[#0C0F14] p-4 text-[#FAF9F6] sm:col-span-6">
                   <div>
-                    <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                      <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#9BA3B2]">
-                        LUỒNG XỬ LÝ REALTIME
+                    <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+                      <span className="whitespace-nowrap font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#9BA3B2]">
+                        LUỒNG REALTIME
                       </span>
                       <span
-                        className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                        className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
                           isCompleted
                             ? 'bg-[#0EA66C]/20 text-[#34D399]'
                             : isRunning
@@ -312,7 +312,7 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
                         }`}
                       >
                         <span
-                          className={`h-1.5 w-1.5 rounded-full ${
+                          className={`h-1.5 w-1.5 shrink-0 rounded-full ${
                             isCompleted
                               ? 'bg-[#34D399]'
                               : isRunning
@@ -366,7 +366,7 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
                         </span>
                         <div className="min-w-0">
                           <p className="font-semibold text-white">Bắn Webhook ký số HMAC</p>
-                          <p className="mt-0.5 truncate font-mono text-[11px] text-[#8E97A7]">
+                          <p className="mt-0.5 truncate font-mono text-[10.5px] text-[#8E97A7]">
                             {stage === 'webhook_sent' || stage === 'completed'
                               ? '200 OK · 142ms · verified'
                               : selectedOrder.webhookEndpoint.replace('POST https://', '')}
@@ -386,8 +386,8 @@ export function HeroSimulator({ onOpenModal }: HeroSimulatorProps) {
                         </span>
                         <div className="min-w-0">
                           <p className="font-semibold text-white">Thông báo đa kênh &amp; Duyệt đơn</p>
-                          <p className="mt-0.5 truncate font-mono text-[11px] text-[#8E97A7]">
-                            {isCompleted ? selectedOrder.channel : 'Telegram · Zalo · Loa Ting-Ting'}
+                          <p className="mt-0.5 truncate font-mono text-[10.5px] text-[#8E97A7]">
+                            {isCompleted ? selectedOrder.channel : 'Telegram · Zalo · Loa Quầy'}
                           </p>
                         </div>
                       </li>

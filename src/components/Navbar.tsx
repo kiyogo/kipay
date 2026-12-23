@@ -44,32 +44,32 @@ export function Navbar({ onOpenModal }: NavbarProps) {
           <KiPayLogo />
         </a>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Điều hướng chính">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Điều hướng chính">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-[#47505E] transition-colors hover:text-[#0C0F14]"
+              className="whitespace-nowrap text-sm font-medium text-[#47505E] transition-colors hover:text-[#0C0F14]"
             >
               {link.label}
             </a>
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
           <a
             href="#demo-truc-tiep"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#D8D3C7] bg-white px-4 py-2 text-sm font-semibold text-[#0C0F14] transition-all hover:border-[#0C0F14]"
+            className="inline-flex whitespace-nowrap items-center gap-1.5 rounded-full border border-[#D8D3C7] bg-white px-3.5 py-2 text-xs font-semibold text-[#0C0F14] transition-all hover:border-[#0C0F14] xl:px-4 xl:text-sm"
           >
             Thử mô phỏng QR
           </a>
           <button
             type="button"
             onClick={() => onOpenModal('Đăng ký trải nghiệm miễn phí')}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0C0F14] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#FF542E]"
+            className="inline-flex cursor-pointer whitespace-nowrap items-center gap-1.5 rounded-full bg-[#0C0F14] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:bg-[#FF542E] xl:px-5 xl:text-sm"
           >
             Bắt đầu miễn phí
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
 

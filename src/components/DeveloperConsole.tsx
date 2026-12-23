@@ -8,7 +8,7 @@ export function DeveloperConsole() {
   const [copiedCli, setCopiedCli] = useState(false);
 
   const currentTab = CODE_TABS.find((t) => t.key === activeTab) ?? CODE_TABS[0];
-  const cliCommand = 'npx @kipay/cli listen --forward http://localhost:3000/webhooks/kipay';
+  const cliCommand = 'npx @kipay/cli listen --port 3000';
 
   const copySnippet = () => {
     navigator.clipboard?.writeText(currentTab.code).catch(() => {});
@@ -40,7 +40,7 @@ export function DeveloperConsole() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12">
           {/* Left Developer Pitch + AI/MCP Card */}
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-widest text-[#FF542E]">
               <Code2 className="h-3.5 w-3.5" />
               DEVELOPER-FIRST INFRASTRUCTURE
@@ -89,15 +89,15 @@ export function DeveloperConsole() {
                 động, hoặc forward Webhook thật về máy local bằng 1 lệnh duy nhất:
               </p>
 
-              <div className="mt-3.5 flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07090C] px-3.5 py-2.5 font-mono text-[11px] text-[#E5E9F0]">
-                <div className="flex items-center gap-2 overflow-x-auto">
+              <div className="mt-3.5 flex min-w-0 items-center justify-between gap-2 rounded-xl border border-white/10 bg-[#07090C] px-3.5 py-2.5 font-mono text-[11.5px] text-[#E5E9F0]">
+                <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-2 overflow-x-auto">
                   <Terminal className="h-3.5 w-3.5 shrink-0 text-[#0EA66C]" />
                   <code className="whitespace-nowrap">{cliCommand}</code>
                 </div>
                 <button
                   type="button"
                   onClick={copyCli}
-                  className="shrink-0 cursor-pointer rounded-md bg-white/10 px-2 py-1 text-[10px] font-semibold text-white hover:bg-white/20"
+                  className="shrink-0 cursor-pointer rounded-md bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-white/20"
                 >
                   {copiedCli ? 'Đã chép' : 'Copy'}
                 </button>
@@ -106,11 +106,11 @@ export function DeveloperConsole() {
           </div>
 
           {/* Right Multi-Language Code Editor */}
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <div className="overflow-hidden rounded-3xl border border-white/12 bg-[#121720] shadow-2xl">
               {/* Editor Top Tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0A0D12] px-4 py-3">
-                <div className="flex flex-wrap items-center gap-1.5">
+              <div className="flex items-center justify-between gap-2 border-b border-white/10 bg-[#0A0D12] px-4 py-3">
+                <div className="no-scrollbar flex min-w-0 flex-1 items-center gap-1 overflow-x-auto">
                   {CODE_TABS.map((tab) => {
                     const active = tab.key === activeTab;
                     return (
@@ -118,7 +118,7 @@ export function DeveloperConsole() {
                         key={tab.key}
                         type="button"
                         onClick={() => setActiveTab(tab.key)}
-                        className={`cursor-pointer rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-all ${
+                        className={`shrink-0 cursor-pointer whitespace-nowrap rounded-lg px-2.5 py-1.5 font-mono text-xs font-semibold transition-all ${
                           active
                             ? 'bg-[#FF542E] text-white'
                             : 'text-[#8E97A7] hover:bg-white/5 hover:text-white'
@@ -133,7 +133,7 @@ export function DeveloperConsole() {
                 <button
                   type="button"
                   onClick={copySnippet}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-white/12 bg-white/5 px-3 py-1.5 font-mono text-xs font-medium text-[#D3D8E0] transition-colors hover:bg-white/10 hover:text-white"
+                  className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-white/12 bg-white/5 px-3 py-1.5 font-mono text-xs font-medium text-[#D3D8E0] transition-colors hover:bg-white/10 hover:text-white"
                 >
                   {copiedCode ? (
                     <>
