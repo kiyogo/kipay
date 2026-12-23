@@ -1,6 +1,8 @@
 import { Navbar } from './components/Navbar';
 import { HeroSimulator } from './components/HeroSimulator';
 import { MetricsAndBanks } from './components/MetricsAndBanks';
+import { FeaturesBento } from './components/FeaturesBento';
+import { DeveloperConsole } from './components/DeveloperConsole';
 
 export default function App() {
   const handleOpenModal = () => {
@@ -14,6 +16,8 @@ export default function App() {
       <main>
         <HeroSimulator onOpenModal={handleOpenModal} />
         <MetricsAndBanks onOpenModal={handleOpenModal} />
+        <FeaturesBento />
+        <DeveloperConsole />
       </main>
     </div>
   );
