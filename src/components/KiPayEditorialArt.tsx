@@ -29,97 +29,88 @@ export function KiPayArtisticHero() {
 
   return (
     <section className="relative overflow-hidden bg-[#EDE2D3]">
-      {/* Right-bleeding stepped architectural photographic mosaic — real Vietnamese life + KiPay 3 colors */}
+      {/* Right-bleeding rounded architectural photographic mosaic — real Vietnam life + KiPay 3 colors */}
       {isLg && (
         <div aria-hidden="true" className="pointer-events-none relative">
-        <div className="absolute top-0 right-0 h-[620px] w-[54%] xl:w-[56%]">
-          {/* Stepped organic grid bleeding flush to the right & top edge */}
-          <div className="grid h-full w-full grid-cols-12 grid-rows-8 gap-0">
-            {/* Row 1–2: stepped entry from sand into Saigon skyline & solid KiPay blue accent */}
-            <div className="col-span-3 row-span-2 bg-transparent" />
-            <div className="col-span-2 row-span-1 bg-[#1456C6]" />
-            <div className="relative col-span-7 row-span-3 overflow-hidden">
-              <RealPhoto
-                id="art-saigon-bluehour"
-                alt="Thành phố Hồ Chí Minh lúc lên đèn"
-                priority
-                sizes="40vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
+          <div className="absolute top-3 -right-4 h-[600px] w-[54%] xl:w-[56%]">
+            <div className="grid h-full w-full grid-cols-12 grid-rows-8 gap-2.5">
+              {/* Row 1–3: stepped organic entry into Saigon skyline & smooth KiPay blue tile */}
+              <div className="col-span-3 row-span-2" />
+              <div className="col-span-2 row-span-1 rounded-[18px] bg-[#1456C6]" />
+              <div className="relative col-span-7 row-span-3 overflow-hidden rounded-[22px]">
+                <RealPhoto
+                  id="art-saigon-bluehour"
+                  alt="Thành phố Hồ Chí Minh lúc lên đèn"
+                  priority
+                  sizes="40vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-            {/* Row 2 left step: small orange square + cafe detail */}
-            <div className="col-span-1 row-span-1 bg-transparent" />
-            <div className="col-span-1 row-span-1 bg-[#F26522]" />
+              {/* Row 2 accent orange block */}
+              <div className="col-span-1 row-span-1" />
+              <div className="col-span-1 row-span-1 rounded-[14px] bg-[#F26522]" />
 
-            {/* Row 3–5: Vietnamese coffee baristas hero tile */}
-            <div className="col-span-1 row-span-2 bg-transparent" />
-            <div className="relative col-span-4 row-span-3 overflow-hidden">
-              <RealPhoto
-                id="art-vn-cafe-counter"
-                alt="Quầy cà phê Việt Nam đón khách"
-                priority
-                sizes="26vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
+              {/* Row 3–5: Vietnamese coffee baristas + cashier + restaurant */}
+              <div className="col-span-1 row-span-2" />
+              <div className="relative col-span-4 row-span-3 overflow-hidden rounded-[22px]">
+                <RealPhoto
+                  id="art-vn-cafe-counter"
+                  alt="Quầy cà phê Việt Nam đón khách"
+                  priority
+                  sizes="26vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-            {/* Row 4–5 right: sunlit hand + restaurant warm lighting */}
-            <div className="relative col-span-4 row-span-3 overflow-hidden">
-              <RealPhoto
-                id="photo-checkout-smile"
-                alt="Chủ cửa hàng phục vụ khách thanh toán"
-                priority
-                sizes="24vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="relative col-span-3 row-span-2 overflow-hidden">
-              <RealPhoto
-                id="photo-restaurant"
-                alt="Không gian nhà hàng ấm cúng"
-                priority
-                sizes="20vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
+              <div className="relative col-span-4 row-span-3 overflow-hidden rounded-[22px]">
+                <RealPhoto
+                  id="photo-checkout-smile"
+                  alt="Chủ cửa hàng phục vụ khách thanh toán"
+                  priority
+                  sizes="24vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="relative col-span-3 row-span-2 overflow-hidden rounded-[20px]">
+                <RealPhoto
+                  id="photo-restaurant"
+                  alt="Không gian nhà hàng ấm cúng"
+                  priority
+                  sizes="20vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-            {/* Row 6: solid deep navy + KiPay slanted bar graphic tile */}
-            <div className="col-span-2 row-span-2 bg-transparent" />
-            <div className="relative col-span-3 row-span-2 overflow-hidden">
-              <RealPhoto
-                id="photo-fashion"
-                alt="Cửa hàng thời trang hiện đại"
-                priority
-                sizes="20vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="relative col-span-4 row-span-2 overflow-hidden">
-              <RealPhoto
-                id="photo-hotel"
-                alt="Khu nghỉ dưỡng ven biển Việt Nam"
-                priority
-                sizes="24vw"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="col-span-3 row-span-3 flex items-center justify-center bg-[#0B1F3A] p-6">
-              {/* Signature KiPay dual slanted bars motif */}
-              <svg viewBox="0 0 88 64" className="h-14 w-auto" fill="none">
-                <path d="M18 8H84L74 28H8L18 8Z" fill="#1456C6" />
-                <path d="M10 36H76L66 56H0L10 36Z" fill="#F26522" />
-              </svg>
+              {/* Row 6–8: boutique + coastal resort + signature KiPay navy brand tile */}
+              <div className="col-span-2 row-span-2" />
+              <div className="relative col-span-3 row-span-2 overflow-hidden rounded-[20px]">
+                <RealPhoto
+                  id="photo-fashion"
+                  alt="Cửa hàng thời trang hiện đại"
+                  priority
+                  sizes="20vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="relative col-span-4 row-span-2 overflow-hidden rounded-[20px]">
+                <RealPhoto
+                  id="photo-hotel"
+                  alt="Khu nghỉ dưỡng ven biển Việt Nam"
+                  priority
+                  sizes="24vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="col-span-3 row-span-3 flex items-center justify-center rounded-[22px] bg-[#0B1F3A] p-6">
+                <svg viewBox="0 0 88 64" className="h-12 w-auto" fill="none">
+                  <path d="M18 8H84L74 28H8L18 8Z" fill="#1456C6" />
+                  <path d="M10 36H76L66 56H0L10 36Z" fill="#F26522" />
+                </svg>
+              </div>
             </div>
           </div>
-
-          {/* Left stepped color blocks softening the boundary into warm sand #EDE2D3 */}
-          <div className="absolute top-[76px] left-[22%] h-14 w-14 bg-[#EDE2D3]" />
-          <div className="absolute top-[236px] left-[5%] h-16 w-16 bg-[#EDE2D3]" />
-          <div className="absolute bottom-[132px] left-[14%] h-12 w-12 bg-[#1456C6]" />
-          <div className="absolute top-[156px] left-[39%] h-10 w-10 bg-[#F26522]" />
         </div>
-      </div>
       )}
 
       {/* Main Hero Content Container */}
@@ -138,10 +129,10 @@ export function KiPayArtisticHero() {
           </p>
         </div>
 
-        {/* Mobile stepped mosaic banner (only <lg) */}
+        {/* Mobile rounded mosaic banner (only <lg) */}
         {!isLg && (
-          <div className="mt-8 grid grid-cols-12 gap-1.5 overflow-hidden rounded-[22px]">
-            <div className="col-span-7 overflow-hidden">
+          <div className="mt-8 grid grid-cols-12 gap-2">
+            <div className="col-span-7 overflow-hidden rounded-[20px]">
               <RealPhoto
                 id="art-vn-cafe-counter"
                 alt="Quầy cà phê Việt Nam"
@@ -150,39 +141,42 @@ export function KiPayArtisticHero() {
                 className="aspect-[4/3] h-full w-full object-cover"
               />
             </div>
-            <div className="col-span-5 grid grid-rows-2 gap-1.5">
-              <RealPhoto
-                id="art-saigon-bluehour"
-                alt="Sài Gòn buổi tối"
-                priority
-                sizes="40vw"
-                className="h-full w-full object-cover"
-              />
-              <div className="grid grid-cols-2 gap-1.5">
-                <div className="bg-[#1456C6]" />
-                <div className="bg-[#F26522]" />
+            <div className="col-span-5 grid grid-rows-2 gap-2">
+              <div className="overflow-hidden rounded-[16px]">
+                <RealPhoto
+                  id="art-saigon-bluehour"
+                  alt="Sài Gòn buổi tối"
+                  priority
+                  sizes="40vw"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="rounded-[14px] bg-[#1456C6]" />
+                <div className="rounded-[14px] bg-[#F26522]" />
               </div>
             </div>
           </div>
         )}
 
-        {/* Iconic 4-Cell Editorial Action Bar Anchored Across Hero Floor (Mầm-inspired, KiPay 3-Color Craft) */}
-        <div className="relative z-20 mt-10 grid grid-cols-1 border border-[#0B1F3A]/18 bg-[#FAF7F2] shadow-[0_24px_60px_-24px_rgba(11,31,58,0.22)] sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        {/* Smooth Rounded Floating KiPay Action Dock (100% matching KiPay UI language & official marks) */}
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white/95 p-2.5 shadow-[0_28px_72px_-20px_rgba(11,31,58,0.18)] backdrop-blur-md sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
-            className="group flex flex-col justify-between border-b border-[#0B1F3A]/15 p-6 transition-colors hover:bg-white sm:border-r lg:border-b-0"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
           >
-            <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none" aria-hidden="true">
-              <rect x="4" y="4" width="13" height="13" rx="2" stroke="#0B1F3A" strokeWidth="2.5" />
-              <rect x="8" y="8" width="5" height="5" fill="#1456C6" />
-              <rect x="23" y="4" width="13" height="13" rx="2" stroke="#0B1F3A" strokeWidth="2.5" />
-              <rect x="27" y="8" width="5" height="5" fill="#F26522" />
-              <rect x="4" y="23" width="13" height="13" rx="2" stroke="#0B1F3A" strokeWidth="2.5" />
-              <rect x="8" y="27" width="5" height="5" fill="#0B1F3A" />
-              <path d="M23 23H28V28H23V23ZM31 23H36V28H31V23ZM23 31H28V36H23V31ZM31 31H36V36H31V31Z" fill="#0B1F3A" />
-            </svg>
+            <div className="flex items-center justify-between gap-2">
+              <img
+                src="/logos/vietqr-official.svg"
+                alt="VietQR"
+                width={76}
+                height={24}
+                className="h-6 w-auto object-contain"
+              />
+              <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
+            </div>
             <div className="mt-7">
-              <p className="text-lg font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
+              <p className="text-[17px] font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
                 Thu tiền tại quầy
               </p>
               <p className="mt-1 text-xs text-[#5C493C]">Quán cà phê, nhà hàng, cửa hàng</p>
@@ -191,16 +185,24 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/san-pham/qr-truc-tuyen"
-            className="group flex flex-col justify-between border-b border-[#0B1F3A]/15 p-6 transition-colors hover:bg-white lg:border-r lg:border-b-0"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
           >
-            <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none" aria-hidden="true">
-              <rect x="4" y="7" width="32" height="22" rx="3" stroke="#0B1F3A" strokeWidth="2.5" />
-              <path d="M13 34H27" stroke="#0B1F3A" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M12 15H24L21 21H9L12 15Z" fill="#1456C6" />
-              <circle cx="29" cy="18" r="3" fill="#F26522" />
-            </svg>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5EFE7] p-1.5">
+                  <img src="/logos/integrations/woocommerce.svg" alt="WooCommerce" width={18} height={18} className="h-4 w-4 object-contain" />
+                </span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5EFE7] p-1.5">
+                  <img src="/logos/integrations/shopify.svg" alt="Shopify" width={18} height={18} className="h-4 w-4 object-contain" />
+                </span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#F5EFE7] p-1.5">
+                  <img src="/logos/integrations/wordpress.svg" alt="WordPress" width={18} height={18} className="h-4 w-4 object-contain" />
+                </span>
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
+            </div>
             <div className="mt-7">
-              <p className="text-lg font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
+              <p className="text-[17px] font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
                 Bán hàng trực tuyến
               </p>
               <p className="mt-1 text-xs text-[#5C493C]">Website bán hàng, đơn giao nhận</p>
@@ -209,15 +211,18 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/ngan-hang"
-            className="group flex flex-col justify-between border-b border-[#0B1F3A]/15 p-6 transition-colors hover:bg-white sm:border-r sm:border-b-0"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
           >
-            <svg viewBox="0 0 40 40" className="h-9 w-9" fill="none" aria-hidden="true">
-              <path d="M5 15L20 6L35 15H5Z" stroke="#0B1F3A" strokeWidth="2.5" strokeLinejoin="round" />
-              <path d="M10 19V29M17 19V29M23 19V29M30 19V29" stroke="#1456C6" strokeWidth="2.5" strokeLinecap="round" />
-              <path d="M5 33H35" stroke="#0B1F3A" strokeWidth="2.5" strokeLinecap="round" />
-            </svg>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2.5">
+                <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain" />
+                <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
+                <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
+              </div>
+              <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
+            </div>
             <div className="mt-7">
-              <p className="text-lg font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
+              <p className="text-[17px] font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
                 78 ngân hàng Việt Nam
               </p>
               <p className="mt-1 text-xs text-[#5C493C]">Tra cứu mã BIN và chuyển nhanh</p>
@@ -226,17 +231,19 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/vietqr"
-            className="group relative flex flex-col justify-between bg-[#1456C6] p-6 text-white transition-colors hover:bg-[#F26522]"
+            className="group flex flex-col justify-between rounded-[20px] bg-[#1456C6] p-5 text-white shadow-[0_14px_30px_-10px_rgba(20,86,198,0.45)] transition-all hover:bg-[#F26522] hover:shadow-[0_14px_30px_-10px_rgba(242,101,34,0.45)]"
           >
-            <div className="flex items-start justify-between">
-              <svg viewBox="0 0 40 30" className="h-8 w-auto" fill="none" aria-hidden="true">
+            <div className="flex items-center justify-between">
+              <svg viewBox="0 0 40 30" className="h-6 w-auto" fill="none" aria-hidden="true">
                 <path d="M8 3H38L33 13H3L8 3Z" fill="#FFFFFF" />
                 <path d="M4 17H34L29 27H0L4 17Z" fill="#FFBE98" />
               </svg>
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/18 text-white transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </div>
             <div className="mt-7">
-              <p className="text-lg font-bold text-white">Thử tạo mã QR ngay</p>
+              <p className="text-[17px] font-bold text-white">Thử tạo mã QR ngay</p>
               <p className="mt-1 text-xs text-white/85">Chọn ngân hàng và xem mẫu tức thì</p>
             </div>
           </Link>
