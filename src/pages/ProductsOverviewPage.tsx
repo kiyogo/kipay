@@ -52,7 +52,7 @@ export function ProductsOverviewPage() {
 
           <div className="relative min-w-0 lg:col-span-6">
             <div className="relative py-4">
-              <div className="-rotate-[3.5deg] overflow-hidden rounded-[22px] bg-white shadow-[0_32px_70px_-18px_rgba(11,31,58,0.22)]">
+              <div className="-rotate-[3.5deg] overflow-hidden rounded-[22px] bg-white">
                 <RealPhoto
                   id="ui-fashion"
                   alt="Trang chọn phương thức thanh toán thực tế của KiPay"
@@ -61,7 +61,7 @@ export function ProductsOverviewPage() {
                   className="block h-auto w-full"
                 />
               </div>
-              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] rotate-[5deg] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_72px_-16px_rgba(11,31,58,0.3)] sm:right-2">
+              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] rotate-[5deg] overflow-hidden rounded-[20px] bg-white sm:right-2">
                 <RealPhoto
                   id="ui-cafe-qr"
                   alt="Thẻ mã thanh toán VietQR thực tế của KiPay"
@@ -84,7 +84,7 @@ export function ProductsOverviewPage() {
                 <div
                   className={`min-w-0 lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}
                 >
-                  <div className="overflow-hidden rounded-[28px] shadow-lg">
+                  <div className="overflow-hidden rounded-[28px]">
                     <RealPhoto
                       id={item.photo}
                       alt={item.photoAlt}

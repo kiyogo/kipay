@@ -110,7 +110,7 @@ export function HomePage() {
           </div>
 
           <Reveal>
-            <div className="mt-10 overflow-hidden rounded-[28px] shadow-[0_32px_80px_-24px_rgba(58,39,29,0.22)] sm:rounded-[36px]">
+            <div className="mt-10 overflow-hidden rounded-[28px] sm:rounded-[36px]">
               <RealPhoto
                 id="art-v5-phone-sunlit"
                 alt="Tay người cầm iPhone hiển thị trang thanh toán KiPay ngoài ánh sáng tự nhiên"
@@ -339,7 +339,7 @@ export function HomePage() {
               </div>
 
               <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-                <div className="w-48 shrink-0 overflow-hidden rounded-2xl bg-white p-2.5 shadow-[0_24px_48px_-16px_rgba(11,31,58,0.16)] ring-1 ring-[#0B1F3A]/8">
+                <div className="w-48 shrink-0 overflow-hidden rounded-2xl bg-[#F5F7FA] p-3">
                   <img
                     src={liveQrUrl}
                     alt={`Mã thanh toán mẫu ${currentBank.shortName}`}

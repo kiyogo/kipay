@@ -90,7 +90,7 @@ export function IndustryDetailPage() {
             </div>
             <p className="text-sm leading-relaxed text-[#4F5664] lg:col-span-4">{spec.subtitle}</p>
           </div>
-          <div className="mt-10 overflow-hidden rounded-[36px] shadow-2xl">
+          <div className="mt-10 overflow-hidden rounded-[36px]">
             <RealPhoto
               id={spec.primaryPhoto}
               alt={spec.primaryAlt}
@@ -125,7 +125,7 @@ export function IndustryDetailPage() {
               </div>
             </div>
             <div className="min-w-0 lg:col-span-7">
-              <div className="overflow-hidden rounded-[30px] shadow-xl">
+              <div className="overflow-hidden rounded-[30px]">
                 <RealPhoto
                   id={spec.primaryPhoto}
                   alt={spec.primaryAlt}
@@ -151,7 +151,7 @@ export function IndustryDetailPage() {
             </Link>
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
               <div className="relative min-w-0 pb-10 lg:col-span-7">
-                <div className="overflow-hidden rounded-[34px] shadow-2xl">
+                <div className="overflow-hidden rounded-[34px]">
                   <RealPhoto
                     id={spec.primaryPhoto}
                     alt={spec.primaryAlt}
@@ -160,7 +160,7 @@ export function IndustryDetailPage() {
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
-                <div className="hidden w-52 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-4 sm:bottom-0 sm:block">
+                <div className="hidden w-52 overflow-hidden rounded-2xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-4 sm:bottom-0 sm:block">
                   <RealPhoto
                     id={spec.secondaryPhoto}
                     alt={spec.secondaryAlt}
@@ -217,7 +217,7 @@ export function IndustryDetailPage() {
                 )}
               </div>
               <div className="min-w-0 lg:col-span-7">
-                <div className="overflow-hidden rounded-[34px] shadow-2xl">
+                <div className="overflow-hidden rounded-[34px]">
                   <RealPhoto
                     id={spec.primaryPhoto}
                     alt={spec.primaryAlt}
@@ -274,7 +274,7 @@ export function IndustryDetailPage() {
               />
               <div aria-hidden="true" className="absolute inset-0 bg-[#111318]/45" />
 
-              <div className="relative z-10 w-64 rounded-3xl bg-white p-3 shadow-2xl sm:w-72">
+              <div className="relative z-10 w-64 rounded-3xl bg-white p-3 sm:w-72">
                 <img
                   src={sampleQrUrl}
                   alt={`Mã VietQR minh họa cho ${spec.name}`}

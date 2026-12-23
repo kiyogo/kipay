@@ -105,7 +105,7 @@ export function AboutPage() {
             </div>
           </div>
           <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-[32px] shadow-xl">
+            <div className="overflow-hidden rounded-[32px]">
               <RealPhoto
                 id="photo-team"
                 alt="Đội ngũ phát triển phần mềm"

@@ -64,7 +64,7 @@ export function ProductDetailPage() {
             </div>
 
             <div className="relative min-w-0 pb-8 lg:col-span-6">
-              <div className="overflow-hidden rounded-[34px] shadow-2xl">
+              <div className="overflow-hidden rounded-[34px]">
                 <RealPhoto
                   id={product.photo}
                   alt={product.photoAlt}
@@ -74,7 +74,7 @@ export function ProductDetailPage() {
                 />
               </div>
               {product.secondaryPhoto && (
-                <div className="hidden w-48 overflow-hidden rounded-2xl shadow-xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-6 sm:bottom-0 sm:block">
+                <div className="hidden w-48 overflow-hidden rounded-2xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-6 sm:bottom-0 sm:block">
                   <RealPhoto
                     id={product.secondaryPhoto}
                     alt={product.secondaryAlt ?? product.name}

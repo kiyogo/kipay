@@ -274,7 +274,7 @@ export function VietQrStudioPage() {
                 </>
               )}
 
-              <div className="relative z-10 w-68 rounded-3xl bg-white p-3.5 shadow-[0_34px_75px_-16px_rgba(0,0,0,0.45)] sm:w-80">
+              <div className="relative z-10 w-68 rounded-3xl bg-white p-3.5 sm:w-80">
                 <img
                   key={qrUrl}
                   src={qrUrl}
@@ -285,7 +285,7 @@ export function VietQrStudioPage() {
                 />
               </div>
 
-              <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 rounded-full bg-white/95 px-4 py-2 shadow-lg sm:flex">
+              <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 rounded-full bg-white/95 px-4 py-2 sm:flex">
                 <img src={bank.logoPath} alt={bank.shortName} width={54} height={20} className="h-5 w-auto object-contain" />
                 <span className="font-mono text-[11px] font-semibold text-[#111318]">
                   BIN {bank.bin}

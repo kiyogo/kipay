@@ -79,7 +79,7 @@ export function SearchPage() {
                 <Link
                   key={`${b.code}-${b.bin}`}
                   to={`/ngan-hang/${b.code.toLowerCase()}`}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-[0_2px_10px_rgba(17,19,24,0.05)] ring-1 ring-black/[0.05] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,19,24,0.08)]"
+                  className="flex items-center justify-between gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-colors hover:bg-[#EAF0FA]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <img src={b.logoPath} alt={b.shortName} width={60} height={22} className="h-5 w-auto shrink-0 object-contain" />

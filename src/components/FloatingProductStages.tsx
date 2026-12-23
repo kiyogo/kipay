@@ -154,7 +154,7 @@ export function CheckoutFloatingStage() {
               onClick={() => switchStore(s.id)}
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-[22px] px-5 py-4 text-left transition-all ${
                 active
-                  ? 'bg-white text-[#0B1F3A] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.5)]'
+                  ? 'bg-white text-[#0B1F3A]'
                   : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.12]'
               }`}
             >
@@ -188,10 +188,10 @@ export function CheckoutFloatingStage() {
           className="pointer-events-none absolute -bottom-4 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[16px] bg-[#1456C6]/75 sm:block"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.08] p-2.5 ring-1 ring-white/15 backdrop-blur-md shadow-[0_46px_100px_-20px_rgba(0,0,0,0.75)] sm:p-3.5">
-          <div className="overflow-hidden rounded-[18px] bg-[#F7F9FC] text-[#0B1F3A]">
+        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.08] p-2.5 sm:p-3.5">
+          <div className="overflow-hidden rounded-[18px] bg-[#F4F6FA] text-[#0B1F3A]">
           {/* Authentic KiPay Checkout Header */}
-          <div className="flex items-center justify-between border-b border-[#E8EEF5] bg-white px-5 py-3.5 sm:px-7">
+          <div className="flex items-center justify-between bg-white px-5 py-3.5 sm:px-7">
             <img src="/logos/kipay-logo.svg" alt="KiPay" width={88} height={26} className="h-6 w-auto" />
             <div className="flex items-center gap-2.5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-3 py-1.5 text-xs font-bold text-[#0B1F3A]">
@@ -200,7 +200,7 @@ export function CheckoutFloatingStage() {
               </span>
               <span
                 aria-label="Tiếng Việt"
-                className="inline-flex h-7 w-9 items-center justify-center rounded-lg border border-[#E6EDF5] bg-white"
+                className="inline-flex h-7 w-9 items-center justify-center rounded-lg bg-[#F1F5FB]"
               >
                 <svg viewBox="0 0 24 16" className="h-3.5 w-5 rounded-[2px]" aria-hidden="true">
                   <rect width="24" height="16" fill="#DA251D" />
@@ -216,7 +216,7 @@ export function CheckoutFloatingStage() {
           {/* Live 2-Column Checkout Body */}
           <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-12">
             {/* Order Summary Column */}
-            <div className="overflow-hidden rounded-[22px] bg-white shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)] md:col-span-5">
+            <div className="overflow-hidden rounded-[22px] bg-white md:col-span-5">
               <div className="relative h-28 overflow-hidden">
                 <RealPhoto
                   id={store.bannerPhoto}
@@ -229,7 +229,7 @@ export function CheckoutFloatingStage() {
                   <div className="flex items-center gap-2.5">
                     <span
                       style={{ backgroundColor: store.badgeBg }}
-                      className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-extrabold text-white shadow"
+                      className="flex h-9 w-9 items-center justify-center rounded-xl text-xs font-extrabold text-white"
                     >
                       {store.initial}
                     </span>
@@ -282,7 +282,7 @@ export function CheckoutFloatingStage() {
                   <button
                     type="button"
                     onClick={() => setStep('vietqr')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left shadow-[0_6px_20px_-10px_rgba(11,31,58,0.12)] ring-1 ring-[#E6EDF5] transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-[#1456C6]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <img src="/logos/vietqr-official.svg" alt="VietQR" width={54} height={22} className="h-6 w-12 object-contain" />
@@ -294,7 +294,7 @@ export function CheckoutFloatingStage() {
                   <button
                     type="button"
                     onClick={() => setStep('card')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left shadow-[0_6px_20px_-10px_rgba(11,31,58,0.12)] ring-1 ring-[#E6EDF5] transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-[#1456C6]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#EDF4FF] text-[#1456C6]">
@@ -308,7 +308,7 @@ export function CheckoutFloatingStage() {
                   <button
                     type="button"
                     onClick={() => setStep('wallet')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left shadow-[0_6px_20px_-10px_rgba(11,31,58,0.12)] ring-1 ring-[#E6EDF5] transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-[#1456C6]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#1456C6] text-white">
@@ -327,7 +327,7 @@ export function CheckoutFloatingStage() {
                   <button
                     type="button"
                     onClick={() => setStep('scratch')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left shadow-[0_6px_20px_-10px_rgba(11,31,58,0.12)] ring-1 ring-[#E6EDF5] transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-[#1456C6]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#FFF3EC] text-[#F26522]">
@@ -341,7 +341,7 @@ export function CheckoutFloatingStage() {
                   <button
                     type="button"
                     onClick={() => setStep('napas')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left shadow-[0_6px_20px_-10px_rgba(11,31,58,0.12)] ring-1 ring-[#E6EDF5] transition-all hover:-translate-y-0.5 hover:ring-2 hover:ring-[#1456C6]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <img src="/logos/napas247-official.svg" alt="NAPAS" width={54} height={16} className="h-4 w-12 object-contain" />
@@ -353,7 +353,7 @@ export function CheckoutFloatingStage() {
               )}
 
               {step === 'vietqr' && (
-                <div className="rounded-[22px] bg-white p-5 text-center shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)]">
+                <div className="rounded-[22px] bg-white p-5 text-center">
                   <div className="flex items-center justify-between">
                     <button
                       type="button"
@@ -390,7 +390,7 @@ export function CheckoutFloatingStage() {
               )}
 
               {step === 'card' && (
-                <div className="rounded-[22px] bg-white p-6 shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)]">
+                <div className="rounded-[22px] bg-white p-6">
                   <button
                     type="button"
                     onClick={() => setStep('select')}
@@ -420,7 +420,7 @@ export function CheckoutFloatingStage() {
               )}
 
               {step === 'wallet' && (
-                <div className="rounded-[22px] bg-white p-6 shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)]">
+                <div className="rounded-[22px] bg-white p-6">
                   <button
                     type="button"
                     onClick={() => setStep('select')}
@@ -452,7 +452,7 @@ export function CheckoutFloatingStage() {
               )}
 
               {step === 'scratch' && (
-                <div className="rounded-[22px] bg-white p-6 shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)]">
+                <div className="rounded-[22px] bg-white p-6">
                   <button
                     type="button"
                     onClick={() => setStep('select')}
@@ -489,7 +489,7 @@ export function CheckoutFloatingStage() {
               )}
 
               {step === 'napas' && (
-                <div className="rounded-[22px] bg-white p-6 shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)]">
+                <div className="rounded-[22px] bg-white p-6">
                   <button
                     type="button"
                     onClick={() => setStep('select')}
@@ -526,7 +526,7 @@ export function CheckoutFloatingStage() {
               )}
 
               {step === 'paid' && (
-                <div className="rounded-[22px] bg-white p-6 text-center shadow-[0_10px_30px_-14px_rgba(11,31,58,0.12)]">
+                <div className="rounded-[22px] bg-white p-6 text-center">
                   <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAFAF3] text-[#0A6847]">
                     <Check className="h-8 w-8" />
                   </div>
@@ -611,7 +611,7 @@ export function ApiFloatingStage() {
               onClick={() => setActiveId(tab.id)}
               className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
                 active
-                  ? 'bg-[#1456C6] text-white shadow-[0_10px_28px_-6px_rgba(20,86,198,0.6)]'
+                  ? 'bg-[#1456C6] text-white'
                   : 'bg-white/10 text-white/80 hover:bg-white/18 hover:text-white'
               }`}
             >
@@ -631,7 +631,7 @@ export function ApiFloatingStage() {
           className="pointer-events-none absolute -bottom-4 left-8 hidden h-16 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522]/80 sm:block"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.07] p-2.5 ring-1 ring-white/15 backdrop-blur-md shadow-[0_48px_100px_-20px_rgba(0,0,0,0.68)] sm:p-4">
+        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.07] p-2.5 sm:p-4">
           <div className="overflow-hidden rounded-[18px] bg-white">
             <RealPhoto
               id={current.photo}
@@ -682,7 +682,7 @@ export function StoreFloatingVisual({
       {variant === 'cafe' && (
         <>
           {isDesktop && (
-            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_70px_-14px_rgba(0,0,0,0.58)] transition-transform duration-500 group-hover:-translate-y-2">
+            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[20px] bg-white transition-transform duration-500 group-hover:-translate-y-2">
               <RealPhoto
                 id="ui-paid-card"
                 alt="Xác nhận thanh toán thành công Kiyo Coffee 115.000 đ"
@@ -691,7 +691,7 @@ export function StoreFloatingVisual({
               />
             </div>
           )}
-          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[26px] bg-[#0B1F3A] p-[6px] shadow-[0_38px_84px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
+          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[26px] bg-[#0B1F3A] p-[6px] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
             <div className="overflow-hidden rounded-[20px] bg-white sm:rounded-[26px]">
               <RealPhoto
                 id="ui-cafe-mobile"
@@ -705,7 +705,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'restaurant' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[54%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white transition-transform duration-500 group-hover:-translate-y-2 sm:w-[54%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-restaurant"
             alt="Trang thanh toán Bếp Phố 680.000 đ qua MB Bank VietQR"
@@ -716,7 +716,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'fashion' && (
-        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.66)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[54%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white transition-transform duration-500 group-hover:-translate-y-2 sm:w-[54%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-fashion"
             alt="Trang chọn phương thức thanh toán Mộc Linen 490.000 đ"
@@ -727,7 +727,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'hotel' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[16px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.66)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[60%] sm:rounded-[18px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[16px] bg-white transition-transform duration-500 group-hover:-translate-y-2 sm:w-[60%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-hotel"
             alt="Trang đặt cọc Làng Biển Resort 1.500.000 đ qua BIDV VietQR"
@@ -738,7 +738,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'ecommerce' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[18px] bg-white shadow-[0_34px_76px_-14px_rgba(0,0,0,0.68)] transition-transform duration-500 group-hover:-translate-y-2 sm:w-[52%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[18px] bg-white transition-transform duration-500 group-hover:-translate-y-2 sm:w-[52%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-ecommerce"
             alt="Trang thanh toán đơn giao nhanh Kiyo Mart 320.000 đ qua Techcombank"

@@ -74,7 +74,7 @@ export function HowItWorksPage() {
         {FLOW_STAGES.map((stage, i) => (
           <div key={stage.step} className="grid items-center gap-10 lg:grid-cols-12">
             <div className={`min-w-0 lg:col-span-6 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-              <div className="overflow-hidden rounded-[32px] shadow-xl">
+              <div className="overflow-hidden rounded-[32px]">
                 <RealPhoto
                   id={stage.photo}
                   alt={stage.alt}

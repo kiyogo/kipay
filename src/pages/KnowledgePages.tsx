@@ -33,7 +33,7 @@ export function KnowledgeHubPage() {
           to={`/kien-thuc/${lead.slug}`}
           className="group mt-12 grid items-center gap-10 lg:grid-cols-12"
         >
-          <div className="overflow-hidden rounded-[34px] shadow-xl lg:col-span-7">
+          <div className="overflow-hidden rounded-[34px] lg:col-span-7">
             <RealPhoto
               id={lead.photo}
               alt={lead.photoAlt}
@@ -125,7 +125,7 @@ export function KnowledgeArticlePage() {
           {article.summary}
         </p>
 
-        <div className="mt-10 overflow-hidden rounded-[32px] shadow-xl">
+        <div className="mt-10 overflow-hidden rounded-[32px]">
           <RealPhoto
             id={article.photo}
             alt={article.photoAlt}

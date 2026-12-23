@@ -156,11 +156,11 @@ export function KiPayArtisticHero() {
           </div>
         )}
 
-        {/* Smooth Rounded Floating KiPay Action Dock — anchored right at bottom edge of Hero viewport */}
-        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white p-2.5 shadow-[0_24px_64px_-16px_rgba(11,31,58,0.14)] ring-1 ring-[#0B1F3A]/8 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
+        {/* Clean Flat Rounded KiPay Action Dock — zero faint borders or blurry shadows */}
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-[#F5F7FA] p-2.5 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-white"
           >
             <div className="flex items-center justify-between gap-2">
               <img
@@ -179,7 +179,7 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/san-pham/qr-truc-tuyen"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-white"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -196,7 +196,7 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/ngan-hang"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-white"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -213,7 +213,7 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/vietqr"
-            className="group flex flex-col justify-between rounded-[20px] bg-[#1456C6] p-5 text-white shadow-[0_14px_30px_-10px_rgba(20,86,198,0.45)] transition-all hover:bg-[#F26522] hover:shadow-[0_14px_30px_-10px_rgba(242,101,34,0.45)]"
+            className="group flex flex-col justify-between rounded-[20px] bg-[#1456C6] p-5 text-white transition-colors hover:bg-[#F26522]"
           >
             <div className="flex items-center justify-between">
               <svg viewBox="0 0 40 30" className="h-6 w-auto" fill="none" aria-hidden="true">
@@ -277,7 +277,7 @@ export function KiPayQrGatewayFeature() {
 
             <div className="relative z-10 flex items-center justify-center gap-6 sm:gap-8">
               {isSm && (
-                <div className="mt-24 w-[240px] shrink-0 overflow-hidden rounded-[24px] bg-white shadow-[0_32px_72px_-16px_rgba(11,31,58,0.28)] transition-transform duration-500 hover:-translate-y-2">
+                <div className="mt-24 w-[240px] shrink-0 overflow-hidden rounded-[24px] bg-white transition-transform duration-500 hover:-translate-y-2">
                   <RealPhoto
                     id="ui-paid-card"
                     alt="Xác nhận thanh toán thành công 115.000 đ"
@@ -287,7 +287,7 @@ export function KiPayQrGatewayFeature() {
                 </div>
               )}
 
-              <div className="w-[262px] shrink-0 rounded-[40px] bg-[#0B1F3A] p-[9px] shadow-[0_42px_90px_-18px_rgba(11,31,58,0.44)] transition-transform duration-500 hover:-translate-y-2 sm:w-[278px]">
+              <div className="w-[262px] shrink-0 rounded-[40px] bg-[#0B1F3A] p-[9px] transition-transform duration-500 hover:-translate-y-2 sm:w-[278px]">
                 <div className="overflow-hidden rounded-[31px] bg-white">
                   <RealPhoto
                     id="ui-cafe-mobile"
@@ -323,7 +323,7 @@ export function KiPayDashboardFeature() {
               className="pointer-events-none absolute -right-4 -bottom-5 hidden h-20 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522] sm:block"
             />
 
-            <div className="relative z-10 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-2 shadow-[0_40px_90px_-22px_rgba(11,31,58,0.28)] sm:p-2.5">
+            <div className="relative z-10 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-2 sm:p-2.5">
               <div className="overflow-hidden rounded-[17px] bg-white">
                 <RealPhoto
                   id="ui-dashboard"

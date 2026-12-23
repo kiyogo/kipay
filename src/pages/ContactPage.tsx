@@ -30,7 +30,7 @@ export function ContactPage() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="relative min-w-0 pb-10 lg:col-span-6">
-            <div className="overflow-hidden rounded-[36px] shadow-[0_32px_70px_-24px_rgba(17,19,24,0.22)]">
+            <div className="overflow-hidden rounded-[36px]">
               <RealPhoto
                 id="photo-studio-desk"
                 alt="Không gian làm việc KiPay"
@@ -39,7 +39,7 @@ export function ContactPage() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="hidden w-56 overflow-hidden rounded-2xl shadow-2xl ring-4 ring-white sm:absolute sm:right-4 sm:bottom-0 sm:block">
+            <div className="hidden w-56 overflow-hidden rounded-2xl ring-4 ring-white sm:absolute sm:right-4 sm:bottom-0 sm:block">
               <RealPhoto
                 id="photo-saigon-skyline"
                 alt="Sài Gòn, Việt Nam"

@@ -110,7 +110,7 @@ export function BankDetailPage() {
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div aria-hidden="true" className="absolute inset-0 bg-[#111318]/45" />
-              <div className="relative z-10 w-64 rounded-3xl bg-white p-3 shadow-2xl sm:w-72">
+              <div className="relative z-10 w-64 rounded-3xl bg-white p-3 sm:w-72">
                 <img
                   src={qrUrl}
                   alt={`Mã VietQR mẫu của ${bank.shortName}`}
@@ -133,7 +133,7 @@ export function BankDetailPage() {
               <Link
                 key={b.code}
                 to={`/ngan-hang/${b.code.toLowerCase()}`}
-                className="inline-flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-[0_2px_10px_rgba(17,19,24,0.06)] ring-1 ring-black/[0.04] transition-all hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(17,19,24,0.08)]"
+                className="inline-flex items-center gap-3 rounded-2xl bg-[#F5F7FA] px-4 py-3 transition-colors hover:bg-[#EAF0FA]"
               >
                 <img src={b.logoPath} alt={b.shortName} width={64} height={24} className="h-6 w-auto object-contain" />
                 <span className="font-mono text-xs text-[#4F5664]">{b.bin}</span>

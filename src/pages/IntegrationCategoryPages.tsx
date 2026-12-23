@@ -114,7 +114,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
           </div>
 
           <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-[34px] shadow-xl">
+            <div className="overflow-hidden rounded-[34px]">
               <RealPhoto
                 id={config.photo}
                 alt={config.photoAlt}

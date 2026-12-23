@@ -74,7 +74,7 @@ export function BanksPage() {
           </div>
 
           <div className="hidden lg:col-span-5 lg:block">
-            <div className="overflow-hidden rounded-[28px] shadow-xl">
+            <div className="overflow-hidden rounded-[28px]">
               <RealPhoto
                 id="photo-arch-glass"
                 alt="Hệ thống ngân hàng thương mại"

@@ -73,7 +73,7 @@ export function BrandIdentityPage() {
                 key={c.hex}
                 type="button"
                 onClick={() => copyHex(c.hex)}
-                className="group flex cursor-pointer flex-col justify-between rounded-3xl p-6 text-left shadow-xs ring-1 ring-black/6 transition-transform hover:-translate-y-0.5"
+                className="group flex cursor-pointer flex-col justify-between rounded-3xl p-6 text-left transition-transform hover:-translate-y-0.5"
                 style={{ backgroundColor: c.hex, color: c.darkText ? '#111318' : '#FFFFFF' }}
               >
                 <div className="flex items-center justify-between">
@@ -120,7 +120,7 @@ export function BrandIdentityPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[32px] shadow-xl">
+            <div className="overflow-hidden rounded-[32px]">
               <RealPhoto
                 id="photo-saigon-skyline"
                 alt="Phong cách nhiếp ảnh thực tế Việt Nam của KiPay"
