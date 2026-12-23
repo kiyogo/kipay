@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-23T10:38:20.943Z",
+  "fetchedAt": "2026-12-23T10:48:58.358Z",
   "source": "https://api.vietqr.io/v2/banks",
   "totalInRegistry": 78,
   "banks": [
@@ -136,6 +136,17 @@
       "sourceUrl": "https://cdn.vietqr.io/img/HDB.png"
     },
     {
+      "code": "VCCB",
+      "shortName": "VietCapitalBank",
+      "name": "Ngân hàng TMCP Bản Việt",
+      "bin": "970454",
+      "swiftCode": "VCBCVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vccb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VCCB.png"
+    },
+    {
       "code": "SCB",
       "shortName": "SCB",
       "name": "Ngân hàng TMCP Sài Gòn",
@@ -202,6 +213,28 @@
       "sourceUrl": "https://cdn.vietqr.io/img/CAKE.png"
     },
     {
+      "code": "Ubank",
+      "shortName": "Ubank",
+      "name": "TMCP Việt Nam Thịnh Vượng - Ngân hàng số Ubank by VPBank",
+      "bin": "546035",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/ubank.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/Ubank.png"
+    },
+    {
+      "code": "VTLMONEY",
+      "shortName": "ViettelMoney",
+      "name": "Tổng Công ty Dịch vụ số Viettel - Chi nhánh tập đoàn công nghiệp viễn thông Quân Đội",
+      "bin": "971005",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vtlmoney.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VTLMONEY.png"
+    },
+    {
       "code": "TIMO",
       "shortName": "Timo",
       "name": "Ngân hàng số Timo by Ban Viet Bank (Timo by Ban Viet Bank)",
@@ -211,6 +244,28 @@
       "lookupSupported": false,
       "logoPath": "/logos/banks/timo.png",
       "sourceUrl": "https://cdn.vietqr.io/img/TIMO.png"
+    },
+    {
+      "code": "VNPTMONEY",
+      "shortName": "VNPTMoney",
+      "name": "Trung tâm dịch vụ tài chính số VNPT- Chi nhánh Tổng công ty truyền thông (VNPT Fintech)",
+      "bin": "971011",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vnptmoney.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VNPTMONEY.png"
+    },
+    {
+      "code": "SGICB",
+      "shortName": "SaigonBank",
+      "name": "Ngân hàng TMCP Sài Gòn Công Thương",
+      "bin": "970400",
+      "swiftCode": "SBITVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/sgicb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/SGICB.png"
     },
     {
       "code": "BAB",
@@ -235,6 +290,50 @@
       "sourceUrl": "https://cdn.vietqr.io/img/PVCB.png"
     },
     {
+      "code": "PVDB",
+      "shortName": "PVcomBank Pay",
+      "name": "Ngân hàng số PVcomBank",
+      "bin": "971133",
+      "swiftCode": "WBVNVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/pvdb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/PVCB%20Pay.png"
+    },
+    {
+      "code": "momo",
+      "shortName": "MoMo",
+      "name": "CTCP Dịch Vụ Di Động Trực Tuyến",
+      "bin": "971025",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/momo.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/momo.png"
+    },
+    {
+      "code": "MBV",
+      "shortName": "MBV",
+      "name": "Ngân hàng TNHH MTV Việt Nam Hiện Đại",
+      "bin": "970414",
+      "swiftCode": "OCBKUS3M",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/mbv.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/MBV.png"
+    },
+    {
+      "code": "NCB",
+      "shortName": "NCB",
+      "name": "Ngân hàng TMCP Quốc Dân",
+      "bin": "970419",
+      "swiftCode": "NVBAVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/ncb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/NCB.png"
+    },
+    {
       "code": "SHBVN",
       "shortName": "ShinhanBank",
       "name": "Ngân hàng TNHH MTV Shinhan Việt Nam",
@@ -257,6 +356,17 @@
       "sourceUrl": "https://cdn.vietqr.io/img/ABB.png"
     },
     {
+      "code": "VAB",
+      "shortName": "VietABank",
+      "name": "Ngân hàng TMCP Việt Á",
+      "bin": "970427",
+      "swiftCode": "VNACVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vab.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VAB.png"
+    },
+    {
       "code": "NAB",
       "shortName": "NamABank",
       "name": "Ngân hàng TMCP Nam Á",
@@ -268,6 +378,39 @@
       "sourceUrl": "https://cdn.vietqr.io/img/NAB.png"
     },
     {
+      "code": "PGB",
+      "shortName": "PGBank",
+      "name": "Ngân hàng TMCP Thịnh vượng và Phát triển",
+      "bin": "970430",
+      "swiftCode": "PGBLVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/pgb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/PGB.png"
+    },
+    {
+      "code": "VIETBANK",
+      "shortName": "VietBank",
+      "name": "Ngân hàng TMCP Việt Nam Thương Tín",
+      "bin": "970433",
+      "swiftCode": "VNTTVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vietbank.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VIETBANK.png"
+    },
+    {
+      "code": "BVB",
+      "shortName": "BaoVietBank",
+      "name": "Ngân hàng TMCP Bảo Việt",
+      "bin": "970438",
+      "swiftCode": "BVBVVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/bvb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BVB.png"
+    },
+    {
       "code": "SEAB",
       "shortName": "SeABank",
       "name": "Ngân hàng TMCP Đông Nam Á",
@@ -277,6 +420,17 @@
       "lookupSupported": true,
       "logoPath": "/logos/banks/seab.png",
       "sourceUrl": "https://cdn.vietqr.io/img/SEAB.png"
+    },
+    {
+      "code": "COOPBANK",
+      "shortName": "COOPBANK",
+      "name": "Ngân hàng Hợp tác xã Việt Nam",
+      "bin": "970446",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/coopbank.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/COOPBANK.png"
     },
     {
       "code": "LPB",
@@ -299,6 +453,413 @@
       "lookupSupported": true,
       "logoPath": "/logos/banks/klb.png",
       "sourceUrl": "https://cdn.vietqr.io/img/KLB.png"
+    },
+    {
+      "code": "KBank",
+      "shortName": "KBank",
+      "name": "Ngân hàng Đại chúng TNHH Kasikornbank",
+      "bin": "668888",
+      "swiftCode": "KASIVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/kbank.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/KBank.png"
+    },
+    {
+      "code": "KEBHANAHN",
+      "shortName": "KEBHANAHN",
+      "name": "Ngân hàng KEB Hana – Chi nhánh Hà Nội",
+      "bin": "970467",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/kebhanahn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/KEBHANAHN.png"
+    },
+    {
+      "code": "CUBHCM",
+      "shortName": "CUBHCM",
+      "name": "Ngân hàng Cathay United Bank – Chi nhánh Hồ Chí Minh",
+      "bin": "168999",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/cubhcm.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/CUB.png"
+    },
+    {
+      "code": "MAFC",
+      "shortName": "MAFC",
+      "name": "Công ty Tài chính TNHH MTV Mirae Asset (Việt Nam) ",
+      "bin": "977777",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/mafc.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/MAFC.png"
+    },
+    {
+      "code": "TNEX",
+      "shortName": "TNEX",
+      "name": "TNEX by MSB",
+      "bin": "963326",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/tnex.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/TNEX.png"
+    },
+    {
+      "code": "ZALOPAY",
+      "shortName": "ZaloPay",
+      "name": "Ví điện tử ZaloPay",
+      "bin": "971101",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/zalopay.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/ZALOPAY.png"
+    },
+    {
+      "code": "BAOKIM",
+      "shortName": "BaoKim",
+      "name": "Công ty Cổ phần Thương mại Điện tử Bảo Kim",
+      "bin": "971022",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/baokim.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BAOKIM.png"
+    },
+    {
+      "code": "KEBHANAHCM",
+      "shortName": "KEBHanaHCM",
+      "name": "Ngân hàng KEB Hana – Chi nhánh Thành phố Hồ Chí Minh",
+      "bin": "970466",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/kebhanahcm.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/KEBHANAHCM.png"
+    },
+    {
+      "code": "VBSP",
+      "shortName": "VBSP",
+      "name": "Ngân hàng Chính sách Xã hội",
+      "bin": "999888",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/vbsp.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VBSP.png"
+    },
+    {
+      "code": "MVAS",
+      "shortName": "MVAS",
+      "name": "Trung tâm Dịch vụ số Mobifone – Chi nhánh Tổng Công ty viễn thông Mobifone",
+      "bin": "971032",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/mvas.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/MVAS.png"
+    },
+    {
+      "code": "ICBC",
+      "shortName": "ICBC",
+      "name": "Ngân hàng Công thương Trung Quốc – Chi nhánh thành phố Hà Nội",
+      "bin": "963669",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/icbc.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/ICBC.png"
+    },
+    {
+      "code": "ESUN",
+      "shortName": "ESUN",
+      "name": "Ngân hàng Thương mại TNHH E.SUN – Chi nhánh Đồng Nai (ESUNBANK)",
+      "bin": "963686",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/esun.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/ESUN.png"
+    },
+    {
+      "code": "BSP",
+      "shortName": "BSP",
+      "name": "Ngân hàng SinoPac - Chi nhánh Thành phố Hồ Chí Minh",
+      "bin": "970465",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/bsp.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BSP.png"
+    },
+    {
+      "code": "BOCHK",
+      "shortName": "BOCHK",
+      "name": "Ngân hàng Bank of China (Hong Kong) Limited – Chi nhánh Hồ Chí Minh",
+      "bin": "963688",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/bochk.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BOCHK.png"
+    },
+    {
+      "code": "BNP HN",
+      "shortName": "BNP HN",
+      "name": "Ngân hàng BNP Paribas – Chi nhánh Hà Nội",
+      "bin": "963668",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/bnphn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BNP.png"
+    },
+    {
+      "code": "BIDC",
+      "shortName": "BIDC",
+      "name": "Ngân hàng Đầu Tư Và Phát Triển Campuchia - Chi nhánh Hà Nội",
+      "bin": "555666",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/bidc.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BIDC.png"
+    },
+    {
+      "code": "BNP HCM",
+      "shortName": "BNP HCM",
+      "name": "Ngân hàng BNP Paribas – Chi nhánh Thành phố Hồ Chí Minh",
+      "bin": "963666",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/bnphcm.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/BNP.png"
+    },
+    {
+      "code": "VICASSO",
+      "shortName": "ViCasso",
+      "name": "Ví Casso by Bảo Kim",
+      "bin": "971022",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/vicasso.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VICASSO.png"
+    },
+    {
+      "code": "IVB",
+      "shortName": "IndovinaBank",
+      "name": "Ngân hàng TNHH Indovina",
+      "bin": "970434",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/ivb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/IVB.png"
+    },
+    {
+      "code": "CBB",
+      "shortName": "CBBank",
+      "name": "Ngân hàng Thương mại trách nhiệm hữu hạn một thành viên Ngoại thương Công nghệ số (Vietcombank Neo Limited)",
+      "bin": "970444",
+      "swiftCode": "GTBAVNVX",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/cbb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VCBNeo.png"
+    },
+    {
+      "code": "CIMB",
+      "shortName": "CIMB",
+      "name": "Ngân hàng TNHH MTV CIMB Việt Nam",
+      "bin": "422589",
+      "swiftCode": "CIBBVNVN",
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/cimb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/CIMB.png"
+    },
+    {
+      "code": "DBS",
+      "shortName": "DBSBank",
+      "name": "DBS Bank Ltd - Chi nhánh Thành phố Hồ Chí Minh",
+      "bin": "796500",
+      "swiftCode": "DBSSVNVX",
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/dbs.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/DBS.png"
+    },
+    {
+      "code": "Vikki",
+      "shortName": "Vikki",
+      "name": "Ngân hàng TNHH Một thành viên số Vikki",
+      "bin": "970406",
+      "swiftCode": "EACBVNVX",
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vikki.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/DOB.png"
+    },
+    {
+      "code": "GPB",
+      "shortName": "GPBank",
+      "name": "Ngân hàng Thương mại TNHH MTV Dầu Khí Toàn Cầu",
+      "bin": "970408",
+      "swiftCode": "GBNKVNVX",
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/gpb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/GPB.png"
+    },
+    {
+      "code": "HLBVN",
+      "shortName": "HongLeong",
+      "name": "Ngân hàng TNHH MTV Hong Leong Việt Nam",
+      "bin": "970442",
+      "swiftCode": "HLBBVNVX",
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/hlbvn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/HLBVN.png"
+    },
+    {
+      "code": "HSBC",
+      "shortName": "HSBC",
+      "name": "Ngân hàng TNHH MTV HSBC (Việt Nam)",
+      "bin": "458761",
+      "swiftCode": "HSBCVNVX",
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/hsbc.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/HSBC.png"
+    },
+    {
+      "code": "IBK - HN",
+      "shortName": "IBKHN",
+      "name": "Ngân hàng Công nghiệp Hàn Quốc - Chi nhánh Hà Nội",
+      "bin": "970455",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/ibkhn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/IBK.png"
+    },
+    {
+      "code": "IBK - HCM",
+      "shortName": "IBKHCM",
+      "name": "Ngân hàng Công nghiệp Hàn Quốc - Chi nhánh TP. Hồ Chí Minh",
+      "bin": "970456",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/ibkhcm.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/IBK.png"
+    },
+    {
+      "code": "CITIBANK",
+      "shortName": "Citibank",
+      "name": "Ngân hàng Citibank, N.A. - Chi nhánh Hà Nội",
+      "bin": "533948",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/citibank.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/CITIBANK.png"
+    },
+    {
+      "code": "NHB HN",
+      "shortName": "Nonghyup",
+      "name": "Ngân hàng Nonghyup - Chi nhánh Hà Nội",
+      "bin": "801011",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/nhbhn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/NHB%20HN.png"
+    },
+    {
+      "code": "PBVN",
+      "shortName": "PublicBank",
+      "name": "Ngân hàng TNHH MTV Public Việt Nam",
+      "bin": "970439",
+      "swiftCode": "VIDPVNVX",
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/pbvn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/PBVN.png"
+    },
+    {
+      "code": "SCVN",
+      "shortName": "StandardChartered",
+      "name": "Ngân hàng TNHH MTV Standard Chartered Bank Việt Nam",
+      "bin": "970410",
+      "swiftCode": "SCBLVNVX",
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/scvn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/SCVN.png"
+    },
+    {
+      "code": "UOB",
+      "shortName": "UnitedOverseas",
+      "name": "Ngân hàng United Overseas - Chi nhánh TP. Hồ Chí Minh",
+      "bin": "970458",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/uob.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/UOB.png"
+    },
+    {
+      "code": "VRB",
+      "shortName": "VRB",
+      "name": "Ngân hàng Liên doanh Việt - Nga",
+      "bin": "970421",
+      "swiftCode": null,
+      "transferSupported": false,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/vrb.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/VRB.png"
+    },
+    {
+      "code": "WVN",
+      "shortName": "Woori",
+      "name": "Ngân hàng TNHH MTV Woori Việt Nam",
+      "bin": "970457",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": true,
+      "logoPath": "/logos/banks/wvn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/WVN.png"
+    },
+    {
+      "code": "KBHN",
+      "shortName": "KookminHN",
+      "name": "Ngân hàng Kookmin - Chi nhánh Hà Nội",
+      "bin": "970462",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/kbhn.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/KB.png"
+    },
+    {
+      "code": "KBHCM",
+      "shortName": "KookminHCM",
+      "name": "Ngân hàng Kookmin - Chi nhánh Thành phố Hồ Chí Minh",
+      "bin": "970463",
+      "swiftCode": null,
+      "transferSupported": true,
+      "lookupSupported": false,
+      "logoPath": "/logos/banks/kbhcm.png",
+      "sourceUrl": "https://cdn.vietqr.io/img/KB.png"
     }
   ]
 }
