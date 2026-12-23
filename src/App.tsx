@@ -1,42 +1,21 @@
-import { useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { HeroSimulator } from './components/HeroSimulator';
-import { MetricsAndBanks } from './components/MetricsAndBanks';
-import { FeaturesBento } from './components/FeaturesBento';
-import { DeveloperConsole } from './components/DeveloperConsole';
-import { BusinessModels } from './components/BusinessModels';
-import { PricingAndSavings } from './components/PricingAndSavings';
-import { SecurityFaqFooter } from './components/SecurityFaqFooter';
-import { ConsultationModal } from './components/ConsultationModal';
+import { HeroEditorial } from './components/HeroEditorial';
+import { RealBankShowcase } from './components/RealBankShowcase';
+import { VisualStoryGallery } from './components/VisualStoryGallery';
+import { RealVietQrPlayground } from './components/RealVietQrPlayground';
+import { EcosystemAndSource } from './components/EcosystemAndSource';
 
 export default function App() {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalContext, setModalContext] = useState('Đăng ký trải nghiệm miễn phí');
-
-  const handleOpenModal = (context?: string) => {
-    setModalContext(context ?? 'Đăng ký trải nghiệm miễn phí');
-    setModalOpen(true);
-  };
-
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#FAF9F6] text-[#0C0F14]">
-      <Navbar onOpenModal={handleOpenModal} />
-
+    <div className="min-h-screen overflow-x-clip bg-white text-[#111318]">
+      <Navbar />
       <main>
-        <HeroSimulator onOpenModal={handleOpenModal} />
-        <MetricsAndBanks onOpenModal={handleOpenModal} />
-        <FeaturesBento />
-        <DeveloperConsole />
-        <BusinessModels onOpenModal={handleOpenModal} />
-        <PricingAndSavings onOpenModal={handleOpenModal} />
-        <SecurityFaqFooter onOpenModal={handleOpenModal} />
+        <HeroEditorial />
+        <RealBankShowcase />
+        <VisualStoryGallery />
+        <RealVietQrPlayground />
+        <EcosystemAndSource />
       </main>
-
-      <ConsultationModal
-        open={modalOpen}
-        context={modalContext}
-        onClose={() => setModalOpen(false)}
-      />
     </div>
   );
 }
