@@ -26,7 +26,7 @@ export function KiPayArtisticHero() {
   const isLg = useMinWidth(1024);
 
   return (
-    <section className="relative overflow-hidden bg-[#F5EFE7]">
+    <section className="relative overflow-hidden bg-white">
       {/* Right-bleeding rounded architectural mosaic — exact 6-row grid, ZERO empty interior holes */}
       {isLg && (
         <div aria-hidden="true" className="pointer-events-none relative">
@@ -157,10 +157,10 @@ export function KiPayArtisticHero() {
         )}
 
         {/* Smooth Rounded Floating KiPay Action Dock — anchored low near Hero floor */}
-        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white/95 p-2.5 shadow-[0_28px_72px_-20px_rgba(11,31,58,0.16)] backdrop-blur-md sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white p-2.5 shadow-[0_24px_64px_-16px_rgba(11,31,58,0.14)] ring-1 ring-[#0B1F3A]/8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
           >
             <div className="flex items-center justify-between gap-2">
               <img
@@ -168,7 +168,7 @@ export function KiPayArtisticHero() {
                 alt="VietQR"
                 width={76}
                 height={24}
-                className="h-6 w-auto object-contain mix-blend-multiply"
+                className="h-6 w-auto object-contain"
               />
               <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
             </div>
@@ -179,7 +179,7 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/san-pham/qr-truc-tuyen"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
@@ -196,13 +196,13 @@ export function KiPayArtisticHero() {
 
           <Link
             to="/ngan-hang"
-            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F5EFE7]"
+            className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
-                <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain mix-blend-multiply" />
-                <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain mix-blend-multiply" />
-                <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain mix-blend-multiply" />
+                <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={54} height={20} className="h-5 w-auto object-contain" />
+                <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
+                <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
               </div>
               <ArrowRight className="h-4 w-4 text-[#94A3B8] transition-all group-hover:translate-x-0.5 group-hover:text-[#F26522]" />
             </div>
@@ -239,7 +239,7 @@ export function KiPayQrGatewayFeature() {
   const isSm = useMinWidth(640);
 
   return (
-    <section className="overflow-x-clip bg-[#F5EFE7] py-20 lg:py-26">
+    <section className="overflow-x-clip bg-white py-20 lg:py-26">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
@@ -256,7 +256,7 @@ export function KiPayQrGatewayFeature() {
               </Link>
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0B1F3A] shadow-sm transition-colors hover:bg-[#E8DDD0]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-5 py-3 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E4ECF7]"
               >
                 Thử tạo mã QR
               </Link>
@@ -270,7 +270,7 @@ export function KiPayQrGatewayFeature() {
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
-              <path d="M96 86H696L636 238H36L96 86Z" fill="#E8DDD0" />
+              <path d="M96 86H696L636 238H36L96 86Z" fill="#F1F5FB" />
               <path d="M138 156H676L634 260H96L138 156Z" fill="#1456C6" />
               <path d="M92 288H630L588 392H50L92 288Z" fill="#F26522" />
             </svg>
@@ -310,7 +310,7 @@ export function KiPayQrGatewayFeature() {
  */
 export function KiPayDashboardFeature() {
   return (
-    <section className="overflow-x-clip bg-[#F5EFE7] py-20 lg:py-26">
+    <section className="overflow-x-clip bg-white py-20 lg:py-26">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="relative order-2 lg:order-1 lg:col-span-7">
@@ -341,10 +341,10 @@ export function KiPayDashboardFeature() {
             </h2>
 
             <div className="mt-7 flex flex-wrap items-center gap-5">
-              <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={22} className="h-5 w-auto object-contain mix-blend-multiply" />
-              <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={48} height={22} className="h-5 w-auto object-contain mix-blend-multiply" />
-              <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={54} height={22} className="h-5 w-auto object-contain mix-blend-multiply" />
-              <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={72} height={22} className="h-4 w-auto object-contain mix-blend-multiply" />
+              <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={48} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={54} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={72} height={22} className="h-4 w-auto object-contain" />
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -357,7 +357,7 @@ export function KiPayDashboardFeature() {
               </Link>
               <Link
                 to="/san-pham/quan-ly-dong-tien"
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0B1F3A] shadow-sm transition-colors hover:bg-[#E8DDD0]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-5 py-3 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#E4ECF7]"
               >
                 Tổ chức mã giao dịch
               </Link>
@@ -409,7 +409,7 @@ function BankMarqueeRow({
 
 export function BankMarqueeWall78() {
   return (
-    <section className="bg-[#F5EFE7] py-16 lg:py-22">
+    <section className="bg-white py-16 lg:py-22">
       <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-3 px-5 sm:flex-row sm:items-end sm:px-8">
         <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0B1F3A] sm:text-3xl lg:text-[38px]">
           Hỗ trợ {REAL_BANKS.length} ngân hàng Việt Nam
@@ -426,11 +426,11 @@ export function BankMarqueeWall78() {
       <div className="relative mt-10 space-y-6 overflow-hidden py-3">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-[#F5EFE7] to-transparent sm:w-32"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-14 bg-gradient-to-r from-white to-transparent sm:w-32"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-[#F5EFE7] to-transparent sm:w-32"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-14 bg-gradient-to-l from-white to-transparent sm:w-32"
         />
 
         <BankMarqueeRow banks={ROW_1_BANKS} />

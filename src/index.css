@@ -21,7 +21,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #f5efe7;
+    background-color: #ffffff;
     color: var(--color-kipay-navy);
     text-rendering: optimizeLegibility;
   }

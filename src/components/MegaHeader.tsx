@@ -205,8 +205,10 @@ export function MegaHeader() {
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className={`sticky top-0 z-50 border-b bg-[#F5EFE7]/95 backdrop-blur-md transition-colors duration-200 ${
-        scrolled || activeMenu || mobileOpen ? 'border-black/80' : 'border-transparent'
+      className={`sticky top-0 z-50 border-b bg-white/95 backdrop-blur-md transition-all duration-200 ${
+        scrolled || activeMenu || mobileOpen
+          ? 'border-black/15 shadow-[0_1px_10px_rgba(0,0,0,0.05)]'
+          : 'border-transparent'
       }`}
     >
       {/* WCAG 2.2 AA skip link */}
@@ -303,7 +305,7 @@ export function MegaHeader() {
           onMouseEnter={() => {
             if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
           }}
-          className="absolute inset-x-0 top-full z-50 hidden border-b border-black/25 bg-[#F5EFE7] shadow-[0_28px_60px_-24px_rgba(11,31,58,0.22)] lg:block"
+          className="absolute inset-x-0 top-full z-50 hidden border-b border-black/15 bg-white shadow-[0_28px_60px_-24px_rgba(11,31,58,0.18)] lg:block"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
             <div className="col-span-8 grid grid-cols-2 gap-10">
@@ -339,7 +341,7 @@ export function MegaHeader() {
             <div className="col-span-4">
               <Link
                 to={currentMega.spotlight.to}
-                className="group block overflow-hidden rounded-3xl bg-white/85"
+                className="group block overflow-hidden rounded-3xl bg-[#F7F9FC]"
               >
                 <div className="overflow-hidden">
                   <RealPhoto
@@ -366,7 +368,7 @@ export function MegaHeader() {
 
       {/* Mobile Hierarchical Drawer — ABSOLUTE overlay so opening NEVER pushes page down! */}
       {mobileOpen && (
-        <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-black/15 bg-[#F5EFE7] px-5 pt-2 pb-8 shadow-xl lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto border-b border-black/15 bg-white px-5 pt-2 pb-8 shadow-xl lg:hidden">
           <div className="space-y-2">
             {MEGA_MENUS.map((group) => {
               const expanded = mobileGroup === group.key;

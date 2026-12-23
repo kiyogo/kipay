@@ -143,7 +143,7 @@ export function CheckoutFloatingStage() {
 
   return (
     <div className="mt-10 grid items-start gap-8 lg:mt-12 lg:grid-cols-12">
-      {/* Left 3 cols: Clean Store Switcher Tabs on Unified #F5EFE7 */}
+      {/* Left 3 cols: Original Dark Espresso Tabs */}
       <div className="grid grid-cols-2 gap-2.5 lg:col-span-3 lg:grid-cols-1">
         {DEMO_STORES.map((s) => {
           const active = s.id === store.id;
@@ -152,22 +152,24 @@ export function CheckoutFloatingStage() {
               key={s.id}
               type="button"
               onClick={() => switchStore(s.id)}
-              className={`flex cursor-pointer items-center justify-between gap-3 rounded-[20px] px-5 py-4 text-left transition-all ${
+              className={`flex cursor-pointer items-center justify-between gap-3 rounded-[22px] px-5 py-4 text-left transition-all ${
                 active
-                  ? 'bg-[#0B1F3A] text-white shadow-[0_18px_40px_-14px_rgba(11,31,58,0.4)]'
-                  : 'bg-white/80 text-[#0B1F3A] hover:bg-white'
+                  ? 'bg-white text-[#0B1F3A] shadow-[0_20px_50px_-14px_rgba(0,0,0,0.5)]'
+                  : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.12]'
               }`}
             >
               <div>
-                <p className="text-sm font-bold sm:text-base">{s.label}</p>
-                <p className={`mt-0.5 font-mono text-xs ${active ? 'text-[#FF9E6D]' : 'text-[#5C493C]'}`}>
+                <p className={`text-sm font-bold sm:text-base ${active ? 'text-[#0B1F3A]' : 'text-white'}`}>
+                  {s.label}
+                </p>
+                <p className={`mt-0.5 font-mono text-xs ${active ? 'text-[#1456C6]' : 'text-white/60'}`}>
                   {s.amountText}
                 </p>
               </div>
               <span
                 aria-hidden="true"
                 className={`h-2.5 w-2.5 shrink-0 rounded-full ${
-                  active ? 'bg-[#F26522]' : 'bg-[#0B1F3A]/15'
+                  active ? 'bg-[#F26522]' : 'bg-white/25'
                 }`}
               />
             </button>
@@ -175,18 +177,19 @@ export function CheckoutFloatingStage() {
         })}
       </div>
 
-      {/* Right 9 cols: LIVE 100% CLICKABLE KIPAY CHECKOUT APPLICATION */}
+      {/* Right 9 cols: LIVE 100% CLICKABLE KIPAY CHECKOUT IN ORIGINAL DARK GLASS BEZEL */}
       <div className="relative lg:col-span-9">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-4 -right-3 hidden h-20 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522] sm:block"
+          className="pointer-events-none absolute -top-4 -right-4 hidden h-24 w-48 -skew-x-[18deg] rounded-[16px] bg-[#F26522]/85 sm:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-4 -left-3 hidden h-16 w-40 -skew-x-[18deg] rounded-[14px] bg-[#1456C6] sm:block"
+          className="pointer-events-none absolute -bottom-4 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[16px] bg-[#1456C6]/75 sm:block"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[28px] bg-[#F7F9FC] shadow-[0_36px_86px_-22px_rgba(11,31,58,0.22)] ring-1 ring-[#0B1F3A]/10">
+        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.08] p-2.5 ring-1 ring-white/15 backdrop-blur-md shadow-[0_46px_100px_-20px_rgba(0,0,0,0.75)] sm:p-3.5">
+          <div className="overflow-hidden rounded-[18px] bg-[#F7F9FC] text-[#0B1F3A]">
           {/* Authentic KiPay Checkout Header */}
           <div className="flex items-center justify-between border-b border-[#E8EEF5] bg-white px-5 py-3.5 sm:px-7">
             <img src="/logos/kipay-logo.svg" alt="KiPay" width={88} height={26} className="h-6 w-auto" />
@@ -555,13 +558,14 @@ export function CheckoutFloatingStage() {
             </div>
           </div>
         </div>
+        </div>
       </div>
     </div>
   );
 }
 
 /**
- * 2. INTERACTIVE API & MERCHANT CONSOLE ON UNIFIED #F5EFE7 CANVAS — 100% STRAIGHT, ZERO OVERLAP.
+ * 2. INTERACTIVE DEEP-NAVY API & MERCHANT CONSOLE — 100% STRAIGHT, ZERO OVERLAP.
  */
 interface DevView {
   id: string;
@@ -607,8 +611,8 @@ export function ApiFloatingStage() {
               onClick={() => setActiveId(tab.id)}
               className={`cursor-pointer rounded-full px-5 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
                 active
-                  ? 'bg-[#0B1F3A] text-white shadow-md'
-                  : 'bg-white text-[#0B1F3A] hover:bg-[#E8DDD0]'
+                  ? 'bg-[#1456C6] text-white shadow-[0_10px_28px_-6px_rgba(20,86,198,0.6)]'
+                  : 'bg-white/10 text-white/80 hover:bg-white/18 hover:text-white'
               }`}
             >
               {tab.label}
@@ -620,14 +624,14 @@ export function ApiFloatingStage() {
       <div className="relative mt-7">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-4 right-8 hidden h-20 w-52 -skew-x-[18deg] rounded-[16px] bg-[#1456C6] sm:block"
+          className="pointer-events-none absolute -top-4 right-8 hidden h-20 w-52 -skew-x-[18deg] rounded-[16px] bg-[#1456C6]/75 sm:block"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-4 left-8 hidden h-16 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522] sm:block"
+          className="pointer-events-none absolute -bottom-4 left-8 hidden h-16 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522]/80 sm:block"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[26px] bg-[#0B1F3A] p-2.5 shadow-[0_42px_92px_-22px_rgba(11,31,58,0.3)] sm:p-3.5">
+        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.07] p-2.5 ring-1 ring-white/15 backdrop-blur-md shadow-[0_48px_100px_-20px_rgba(0,0,0,0.68)] sm:p-4">
           <div className="overflow-hidden rounded-[18px] bg-white">
             <RealPhoto
               id={current.photo}
