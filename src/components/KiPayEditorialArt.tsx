@@ -26,11 +26,11 @@ export function KiPayArtisticHero() {
   const isLg = useMinWidth(1024);
 
   return (
-    <section className="relative overflow-hidden bg-white">
+    <section className="relative overflow-hidden bg-white lg:min-h-[min(calc(100vh-56px),960px)]">
       {/* Right-bleeding rounded architectural mosaic — exact 6-row grid, ZERO empty interior holes */}
       {isLg && (
-        <div aria-hidden="true" className="pointer-events-none relative">
-          <div className="absolute top-4 -right-4 h-[650px] w-[50%] xl:w-[51.5%]">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="absolute top-4 -right-4 bottom-20 w-[50%] xl:w-[51.5%]">
             <div className="grid h-full w-full grid-cols-12 grid-rows-6 gap-2.5">
               {/* LEFT STEPPED ZONE (cols 1–5) */}
               <div className="col-start-3 col-span-2 row-start-1 row-span-1 rounded-[18px] bg-[#1456C6]" />
@@ -117,9 +117,9 @@ export function KiPayArtisticHero() {
         </div>
       )}
 
-      {/* Main Hero Content Container — ultra-clean headline ONLY, zero subtitle clutter */}
-      <div className="relative z-10 mx-auto max-w-[1380px] px-5 pt-14 pb-12 sm:px-8 sm:pt-24 lg:pt-36 lg:pb-12">
-        <div className="max-w-[580px] lg:min-h-[388px]">
+      {/* Main Hero Content Container — ultra-clean headline ONLY, dock anchored low at Hero floor */}
+      <div className="relative z-10 mx-auto flex max-w-[1380px] flex-col justify-between px-5 pt-14 pb-10 sm:px-8 sm:pt-20 lg:min-h-[min(calc(100vh-56px),960px)] lg:pt-16 lg:pb-8">
+        <div className="max-w-[580px] lg:my-auto lg:pb-16">
           <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-[-0.03em] text-[#0B1F3A] sm:text-[42px] lg:text-[42px] xl:text-[48px]">
             Thanh toán nhanh gọn
             <span className="mt-2 block text-[#1456C6]">Tiền về thẳng ngân hàng</span>
@@ -156,8 +156,8 @@ export function KiPayArtisticHero() {
           </div>
         )}
 
-        {/* Smooth Rounded Floating KiPay Action Dock — anchored low near Hero floor */}
-        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white p-2.5 shadow-[0_24px_64px_-16px_rgba(11,31,58,0.14)] ring-1 ring-[#0B1F3A]/8 sm:grid-cols-2 lg:mt-24 lg:grid-cols-4">
+        {/* Smooth Rounded Floating KiPay Action Dock — anchored right at bottom edge of Hero viewport */}
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-2 rounded-[28px] bg-white p-2.5 shadow-[0_24px_64px_-16px_rgba(11,31,58,0.14)] ring-1 ring-[#0B1F3A]/8 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
             className="group flex flex-col justify-between rounded-[20px] p-5 transition-colors hover:bg-[#F7F9FC]"
