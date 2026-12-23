@@ -288,5 +288,15 @@
       "edits": "Context-matched real KiPay merchant screens (Kiyo Coffee VietQR, Thanh toán thành công, Bếp Phố MB Bank, Mộc Linen payment methods, Làng Biển Resort BIDV deposit, Kiyo Mart Techcombank, KiPay Merchant Dashboard & API v1) composited via PCA perspective homography, natural multiply blending, and diagonal multi-screen SePay-inspired layouts; AVIF + WebP optimized via Sharp",
       "pagesUsed": ["/", "/san-pham/*", "/giai-phap/*"]
     }
+    {
+      "path": "public/images/screens/ui-*-{w}w.{avif,webp} (12 standalone live KiPay product UI screens)",
+      "optimized": "public/images/screens/ui-*.{avif,webp}",
+      "source": "Live KiPay Product UI (/showcase/{cafe,paid,restaurant,fashion,hotel,ecommerce,dashboard}, /developer, /lookup)",
+      "originUrl": "http://localhost:5173/showcase/cafe",
+      "license": "KiPay First-Party Product UI",
+      "downloadedAt": "2026-12-24",
+      "edits": "Trimmed browser scrollbars and exported 12 standalone native 2x Retina AVIF + WebP product screens rendered as independent frameless floating DOM layers (zero enclosing box background) across Hero, Checkout Methods, API & Dashboard, and 5 Store scenes",
+      "pagesUsed": ["/", "/san-pham", "/san-pham/*", "/giai-phap/*"]
+    }
   ]
 }

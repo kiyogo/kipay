@@ -2,6 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
+import {
+  ApiFloatingStage,
+  CheckoutFloatingStage,
+  HeroFloatingStage,
+  StoreFloatingVisual,
+} from '../components/FloatingProductStages';
 import { Reveal } from '../components/Reveal';
 import { SeoHead } from '../components/SeoHead';
 import { FEATURED_BANKS, REAL_BANKS_META, REAL_PLATFORMS } from '../data/realEcosystem';
@@ -10,6 +16,7 @@ const LIVE_BANKS = FEATURED_BANKS.slice(0, 6);
 const INTEGRATIONS_PREVIEW = REAL_PLATFORMS.slice(0, 10);
 
 const STORE_SCENES: {
+  variant: 'cafe' | 'restaurant' | 'fashion';
   photo: PhotoId;
   alt: string;
   title: string;
@@ -17,21 +24,24 @@ const STORE_SCENES: {
   to: string;
 }[] = [
   {
-    photo: 'art-v5-cafe-human-kipay',
+    variant: 'cafe',
+    photo: 'art-vn-cafe-counter',
     alt: 'Quầy cà phê Việt Nam cùng màn hình thanh toán KiPay',
     title: 'Quán cà phê và đồ uống',
     sub: 'Khách quét ngay tại quầy, nhận đơn nhanh giờ cao điểm',
     to: '/giai-phap/quan-ca-phe',
   },
   {
-    photo: 'art-v5-restaurant-kipay',
+    variant: 'restaurant',
+    photo: 'photo-restaurant',
     alt: 'Không gian nhà hàng cùng màn hình mã QR KiPay',
     title: 'Nhà hàng và quán ăn',
     sub: 'Quét thanh toán ngay tại bàn, rõ từng hóa đơn',
     to: '/giai-phap/nha-hang',
   },
   {
-    photo: 'art-v5-shop-kipay',
+    variant: 'fashion',
+    photo: 'photo-fashion',
     alt: 'Cửa hàng thời trang cùng trang chọn cách thanh toán KiPay',
     title: 'Cửa hàng thời trang và bán lẻ',
     sub: 'Quầy thu ngân gọn đẹp, nhiều lựa chọn thanh toán',
@@ -75,9 +85,13 @@ export function HomePage() {
         path="/"
       />
 
-      {/* 1. HERO: 3-COLOR BRAND PALETTE (BLUE #1456C6 + WARM BROWN #F5EFE7 + ORANGE #F26522) + SEPAY-STYLE DIAGONAL REAL PRODUCT FAN */}
-      <section className="bg-gradient-to-b from-white via-[#FAF7F2] to-[#F5EFE7] pt-8 pb-20 sm:pt-12 lg:pt-14 lg:pb-28">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+      {/* 1. HERO: 3-COLOR BRAND PALETTE — FRAMELESS MULTI-SCREEN FLOATING STAGE (ZERO BOX BACKGROUND) */}
+      <section className="relative overflow-x-clip bg-gradient-to-b from-white via-[#FAF7F2] to-[#F5EFE7] pt-8 pb-20 sm:pt-12 lg:pt-14 lg:pb-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-32 bottom-0 bg-[radial-gradient(680px_480px_at_82%_42%,rgba(20,86,198,0.10),transparent_65%),radial-gradient(560px_440px_at_18%_78%,rgba(242,101,34,0.09),transparent_65%)]"
+        />
+        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-end gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="min-w-0 lg:col-span-8">
               <h1 className="text-[30px] leading-[1.1] font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-5xl lg:text-[60px]">
@@ -108,16 +122,8 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Monumental Diagonal Multi-Screen Real KiPay Showcase (SePay Energy, 100% Real Product) */}
-          <div className="mt-10 overflow-hidden rounded-[28px] shadow-[0_32px_80px_-24px_rgba(11,31,58,0.18)] sm:rounded-[36px] lg:mt-12">
-            <RealPhoto
-              id="art-v5-hero-sepay-fan"
-              alt="Giao diện thanh toán KiPay thực tế trên máy tính và điện thoại xếp nghiêng chéo"
-              priority
-              sizes="(max-width: 1380px) 100vw, 1380px"
-              className="aspect-[16/10] w-full object-cover lg:min-h-[680px]"
-            />
-          </div>
+          {/* 4 Separate Frameless Floating KiPay Screens — Zero Box, Zero Clipping */}
+          <HeroFloatingStage />
         </div>
       </section>
 
@@ -202,9 +208,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 4. ESPRESSO BROWN + BLUE + ORANGE DIAGONAL PAYMENT METHODS SHOWCASE */}
-      <section className="bg-[#1F1611] py-24 text-white lg:py-32">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+      {/* 4. ESPRESSO BROWN FRAMELESS FLOATING PAYMENT METHODS STAGE (ZERO INNER BOX) */}
+      <section className="relative overflow-x-clip bg-[#1F1611] py-24 text-white lg:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(640px_520px_at_82%_26%,rgba(20,86,198,0.22),transparent_64%),radial-gradient(540px_440px_at_16%_80%,rgba(242,101,34,0.18),transparent_64%)]"
+        />
+        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[44px]">
@@ -224,14 +234,7 @@ export function HomePage() {
           </div>
 
           <Reveal>
-            <div className="mt-10 overflow-hidden rounded-[28px] sm:rounded-[36px]">
-              <RealPhoto
-                id="art-v5-diagonal-checkout"
-                alt="Hai màn hình chọn phương thức và quét mã QR KiPay đặt nghiêng chéo"
-                sizes="(max-width: 1380px) 100vw, 1380px"
-                className="aspect-[16/10] w-full object-cover lg:min-h-[620px]"
-              />
-            </div>
+            <CheckoutFloatingStage />
           </Reveal>
         </div>
       </section>
@@ -298,23 +301,20 @@ export function HomePage() {
             </Link>
           </div>
 
-          {/* Large Heroic Cafe + Real KiPay Phone Composite */}
+          {/* Large Heroic Cafe + Independent Floating KiPay Phone & Paid Confirmation */}
           <Reveal>
             <Link
               to={STORE_SCENES[0].to}
               className="group relative mt-10 block overflow-hidden rounded-[28px] sm:rounded-[34px]"
             >
-              <RealPhoto
-                id={STORE_SCENES[0].photo}
-                alt={STORE_SCENES[0].alt}
+              <StoreFloatingVisual
+                variant="cafe"
+                bgPhoto={STORE_SCENES[0].photo}
+                bgAlt={STORE_SCENES[0].alt}
                 sizes="(max-width: 1380px) 100vw, 1380px"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.02] lg:aspect-[16/8.5] lg:min-h-[540px]"
+                bgClassName="aspect-[16/10] w-full object-cover lg:aspect-[16/8.5] lg:min-h-[540px]"
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent"
-              />
-              <div className="absolute right-7 bottom-7 left-7 flex items-end justify-between gap-4 text-white sm:right-10 sm:bottom-9 sm:left-10">
+              <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between gap-4 text-white sm:right-10 sm:bottom-9 sm:left-10">
                 <div>
                   <p className="text-2xl font-bold sm:text-3xl">{STORE_SCENES[0].title}</p>
                   <p className="mt-1 text-sm text-white/85">{STORE_SCENES[0].sub}</p>
@@ -324,7 +324,7 @@ export function HomePage() {
             </Link>
           </Reveal>
 
-          {/* 2 Tall Side-by-Side Real Restaurant & Fashion Store Composites with Real KiPay UI */}
+          {/* 2 Side-by-Side Real Restaurant & Fashion Store Scenes with Separate Floating KiPay UI */}
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {STORE_SCENES.slice(1).map((scene) => (
               <Link
@@ -332,17 +332,14 @@ export function HomePage() {
                 to={scene.to}
                 className="group relative overflow-hidden rounded-[28px]"
               >
-                <RealPhoto
-                  id={scene.photo}
-                  alt={scene.alt}
+                <StoreFloatingVisual
+                  variant={scene.variant}
+                  bgPhoto={scene.photo}
+                  bgAlt={scene.alt}
                   sizes="(max-width: 1024px) 100vw, 49vw"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] lg:min-h-[430px]"
+                  bgClassName="aspect-[16/10] w-full object-cover lg:min-h-[430px]"
                 />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/85 via-transparent to-transparent"
-                />
-                <div className="absolute right-7 bottom-7 left-7 flex items-end justify-between gap-4 text-white">
+                <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between gap-4 text-white">
                   <div>
                     <p className="text-xl font-bold sm:text-2xl">{scene.title}</p>
                     <p className="mt-1 text-xs text-white/85 sm:text-sm">{scene.sub}</p>
@@ -353,23 +350,20 @@ export function HomePage() {
             ))}
           </div>
 
-          {/* Additional Visual Pair: Hotel & Warehouse */}
+          {/* Additional Visual Pair: Hotel & E-Commerce Warehouse with Separate Floating KiPay UI */}
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <Link
               to="/giai-phap/khach-san-homestay"
               className="group relative overflow-hidden rounded-[28px] lg:col-span-5"
             >
-              <RealPhoto
-                id="art-v5-hotel-kipay"
-                alt="Khách sạn và khu nghỉ dưỡng cùng màn hình đặt cọc KiPay"
+              <StoreFloatingVisual
+                variant="hotel"
+                bgPhoto="photo-hotel"
+                bgAlt="Khách sạn và khu nghỉ dưỡng ven biển"
                 sizes="(max-width: 1024px) 100vw, 40vw"
-                className="aspect-[4/3] h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03] lg:min-h-[380px]"
+                bgClassName="aspect-[4/3] h-full w-full object-cover lg:min-h-[380px]"
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-transparent to-transparent"
-              />
-              <div className="absolute right-7 bottom-7 left-7 flex items-end justify-between text-white">
+              <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between text-white">
                 <div>
                   <p className="text-xl font-bold">Khách sạn và lưu trú</p>
                   <p className="mt-1 text-xs text-white/85">Thu cọc đặt phòng rõ từng mã đặt chỗ</p>
@@ -382,17 +376,14 @@ export function HomePage() {
               to="/giai-phap/thuong-mai-dien-tu"
               className="group relative overflow-hidden rounded-[28px] lg:col-span-7"
             >
-              <RealPhoto
-                id="art-v5-ecommerce-kipay"
-                alt="Kho đóng gói đơn hàng bán trực tuyến cùng màn hình thanh toán KiPay"
+              <StoreFloatingVisual
+                variant="ecommerce"
+                bgPhoto="photo-packaging"
+                bgAlt="Kho đóng gói đơn hàng bán trực tuyến"
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="aspect-[16/10] h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-[1.03] lg:aspect-[16/9] lg:min-h-[380px]"
+                bgClassName="aspect-[16/10] h-full w-full object-cover lg:aspect-[16/9] lg:min-h-[380px]"
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/80 via-transparent to-transparent"
-              />
-              <div className="absolute right-7 bottom-7 left-7 flex items-end justify-between text-white">
+              <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between text-white">
                 <div>
                   <p className="text-xl font-bold">Bán hàng trực tuyến và giao nhận</p>
                   <p className="mt-1 text-xs text-white/85">Khách quét trả trước ngay lúc đặt đơn</p>
@@ -404,15 +395,15 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 7. WARM BROWN STUDIO + INTERACTIVE BANK QR PREVIEW (ZERO "ẢNH GỐC" LINK, ZERO JARGON) */}
+      {/* 7. WARM BROWN SEAMLESS STUDIO + INTERACTIVE BANK QR PREVIEW (EDGE-BLENDED, ZERO BOX) */}
       <section className="bg-gradient-to-b from-[#E5D7CC] via-[#EFE7E0] to-[#F7F3F0] py-24 lg:py-32">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-6">
-              <div className="overflow-hidden rounded-[32px]">
+              <div className="[mask-image:radial-gradient(ellipse_88%_88%_at_50%_50%,black_70%,transparent_100%)]">
                 <RealPhoto
                   id="art-v5-phone-brown"
-                  alt="Tay cầm điện thoại hiển thị trang thanh toán KiPay trên nền nâu ấm"
+                  alt="Tay cầm điện thoại hiển thị trang thanh toán KiPay hòa liền nền nâu ấm"
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="aspect-[4/3] w-full object-cover"
                 />
@@ -487,9 +478,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 8. DEEP LOGO NAVY (#0B1F3A) REAL KIPAY API & TRANSACTION LOOKUP DIAGONAL SHOWCASE */}
-      <section className="bg-[#0B1F3A] py-24 text-white lg:py-32">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+      {/* 8. DEEP LOGO NAVY (#0B1F3A) FRAMELESS FLOATING API + DASHBOARD STAGE (ZERO BOX) */}
+      <section className="relative overflow-x-clip bg-[#0B1F3A] py-24 text-white lg:py-32">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(660px_520px_at_22%_30%,rgba(20,86,198,0.34),transparent_64%),radial-gradient(560px_460px_at_84%_76%,rgba(242,101,34,0.18),transparent_64%)]"
+        />
+        <div className="relative mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[44px]">
@@ -516,16 +511,9 @@ export function HomePage() {
             </div>
           </div>
 
-          {/* Diagonal Real KiPay API + Lookup Showcase */}
+          {/* 3 Separate Frameless Floating KiPay Screens (API v1 + Dashboard + Lookup) */}
           <Reveal>
-            <div className="mt-10 overflow-hidden rounded-[28px] sm:rounded-[36px]">
-              <RealPhoto
-                id="art-v5-api-diagonal"
-                alt="Màn hình kết nối API và tra cứu giao dịch thực tế của KiPay đặt nghiêng chéo"
-                sizes="(max-width: 1380px) 100vw, 1380px"
-                className="aspect-[16/10] w-full object-cover lg:min-h-[600px]"
-              />
-            </div>
+            <ApiFloatingStage />
           </Reveal>
 
           {/* Clean Official Tool Marks */}

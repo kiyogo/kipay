@@ -243,5 +243,89 @@
     "fallback": "/images/opt/art-v5-ecommerce-kipay-1280w.webp",
     "avifSrcSet": "/images/opt/art-v5-ecommerce-kipay-640w.avif 640w, /images/opt/art-v5-ecommerce-kipay-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/art-v5-ecommerce-kipay-640w.webp 640w, /images/opt/art-v5-ecommerce-kipay-1280w.webp 1280w"
+  },
+  "ui-dashboard": {
+    "width": 2526,
+    "height": 1640,
+    "fallback": "/images/screens/ui-dashboard-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-dashboard-640w.avif 640w, /images/screens/ui-dashboard-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-dashboard-640w.webp 640w, /images/screens/ui-dashboard-1280w.webp 1280w"
+  },
+  "ui-cafe": {
+    "width": 2526,
+    "height": 1640,
+    "fallback": "/images/screens/ui-cafe-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-cafe-640w.avif 640w, /images/screens/ui-cafe-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-cafe-640w.webp 640w, /images/screens/ui-cafe-1280w.webp 1280w"
+  },
+  "ui-restaurant": {
+    "width": 2526,
+    "height": 1640,
+    "fallback": "/images/screens/ui-restaurant-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-restaurant-640w.avif 640w, /images/screens/ui-restaurant-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-restaurant-640w.webp 640w, /images/screens/ui-restaurant-1280w.webp 1280w"
+  },
+  "ui-fashion": {
+    "width": 2526,
+    "height": 1640,
+    "fallback": "/images/screens/ui-fashion-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-fashion-640w.avif 640w, /images/screens/ui-fashion-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-fashion-640w.webp 640w, /images/screens/ui-fashion-1280w.webp 1280w"
+  },
+  "ui-hotel": {
+    "width": 2526,
+    "height": 1640,
+    "fallback": "/images/screens/ui-hotel-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-hotel-640w.avif 640w, /images/screens/ui-hotel-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-hotel-640w.webp 640w, /images/screens/ui-hotel-1280w.webp 1280w"
+  },
+  "ui-ecommerce": {
+    "width": 2526,
+    "height": 1640,
+    "fallback": "/images/screens/ui-ecommerce-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-ecommerce-640w.avif 640w, /images/screens/ui-ecommerce-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-ecommerce-640w.webp 640w, /images/screens/ui-ecommerce-1280w.webp 1280w"
+  },
+  "ui-cafe-qr": {
+    "width": 1254,
+    "height": 1369,
+    "fallback": "/images/screens/ui-cafe-qr-960w.webp",
+    "avifSrcSet": "/images/screens/ui-cafe-qr-480w.avif 480w, /images/screens/ui-cafe-qr-960w.avif 960w",
+    "webpSrcSet": "/images/screens/ui-cafe-qr-480w.webp 480w, /images/screens/ui-cafe-qr-960w.webp 960w"
+  },
+  "ui-paid-card": {
+    "width": 1254,
+    "height": 1115,
+    "fallback": "/images/screens/ui-paid-card-960w.webp",
+    "avifSrcSet": "/images/screens/ui-paid-card-480w.avif 480w, /images/screens/ui-paid-card-960w.avif 960w",
+    "webpSrcSet": "/images/screens/ui-paid-card-480w.webp 480w, /images/screens/ui-paid-card-960w.webp 960w"
+  },
+  "ui-cafe-mobile": {
+    "width": 750,
+    "height": 1688,
+    "fallback": "/images/screens/ui-cafe-mobile-750w.webp",
+    "avifSrcSet": "/images/screens/ui-cafe-mobile-400w.avif 400w, /images/screens/ui-cafe-mobile-750w.avif 750w",
+    "webpSrcSet": "/images/screens/ui-cafe-mobile-400w.webp 400w, /images/screens/ui-cafe-mobile-750w.webp 750w"
+  },
+  "ui-restaurant-mobile": {
+    "width": 750,
+    "height": 1688,
+    "fallback": "/images/screens/ui-restaurant-mobile-750w.webp",
+    "avifSrcSet": "/images/screens/ui-restaurant-mobile-400w.avif 400w, /images/screens/ui-restaurant-mobile-750w.avif 750w",
+    "webpSrcSet": "/images/screens/ui-restaurant-mobile-400w.webp 400w, /images/screens/ui-restaurant-mobile-750w.webp 750w"
+  },
+  "ui-api": {
+    "width": 1012,
+    "height": 652,
+    "fallback": "/images/screens/ui-api-1280w.webp",
+    "avifSrcSet": "/images/screens/ui-api-640w.avif 640w, /images/screens/ui-api-1280w.avif 1280w",
+    "webpSrcSet": "/images/screens/ui-api-640w.webp 640w, /images/screens/ui-api-1280w.webp 1280w"
+  },
+  "ui-lookup": {
+    "width": 819,
+    "height": 217,
+    "fallback": "/images/screens/ui-lookup-1024w.webp",
+    "avifSrcSet": "/images/screens/ui-lookup-640w.avif 640w, /images/screens/ui-lookup-1024w.avif 1024w",
+    "webpSrcSet": "/images/screens/ui-lookup-640w.webp 640w, /images/screens/ui-lookup-1024w.webp 1024w"
   }
 }

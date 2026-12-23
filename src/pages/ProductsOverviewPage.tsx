@@ -50,15 +50,26 @@ export function ProductsOverviewPage() {
             </div>
           </div>
 
-          <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-[32px]">
-              <RealPhoto
-                id="art-v5-diagonal-checkout"
-                alt="Giao diện thanh toán KiPay thực tế xếp nghiêng chéo"
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="aspect-[16/10] w-full object-cover"
-              />
+          <div className="relative min-w-0 lg:col-span-6">
+            <div className="relative py-4">
+              <div className="-rotate-[3.5deg] overflow-hidden rounded-[22px] bg-white shadow-[0_32px_70px_-18px_rgba(11,31,58,0.22)]">
+                <RealPhoto
+                  id="ui-fashion"
+                  alt="Trang chọn phương thức thanh toán thực tế của KiPay"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 46vw"
+                  className="block h-auto w-full"
+                />
+              </div>
+              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] rotate-[5deg] overflow-hidden rounded-[20px] bg-white shadow-[0_32px_72px_-16px_rgba(11,31,58,0.3)] sm:right-2">
+                <RealPhoto
+                  id="ui-cafe-qr"
+                  alt="Thẻ mã thanh toán VietQR thực tế của KiPay"
+                  priority
+                  sizes="22vw"
+                  className="block h-auto w-full"
+                />
+              </div>
             </div>
           </div>
         </div>
