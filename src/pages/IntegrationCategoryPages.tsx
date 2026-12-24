@@ -23,8 +23,8 @@ const CONFIGS: Record<string, CategoryConfig> = {
     headline: 'Hiển thị mã VietQR động trên gian hàng trực tuyến.',
     lead: 'Tham chiếu cách nhúng chuẩn ảnh VietQR vào các nền tảng bán hàng phổ biến như WooCommerce, Shopify và WordPress.',
     group: 'commerce',
-    photo: 'photo-packaging',
-    photoAlt: 'Kho vận thương mại điện tử',
+    photo: 'photo-u-warehouse-worker',
+    photoAlt: 'Kho vận thương mại điện tử với kệ hàng gọn gàng',
     snippetTitle: 'HTML nhúng ảnh VietQR trên trang cảm ơn đơn hàng',
     snippet: `<img
   src="https://img.vietqr.io/image/970436-0000000000-compact2.png?amount=890000&addInfo=ORD2026881&accountName=KIPAY%20DEMO"
@@ -39,8 +39,8 @@ const CONFIGS: Record<string, CategoryConfig> = {
     headline: 'Đẩy sự kiện giao dịch tới đúng kênh đội ngũ đang dùng.',
     lead: 'Kết hợp Webhook tiêu chuẩn với Telegram Bot, Discord Webhook, Google Sheets hoặc công cụ tự động hóa mã nguồn mở n8n.',
     group: 'notify',
-    photo: 'photo-team',
-    photoAlt: 'Đội ngũ vận hành cộng tác trực tuyến',
+    photo: 'art-v5-hero-sepay-fan',
+    photoAlt: 'Màn hình thông báo và xác nhận thanh toán tự động KiPay',
     snippetTitle: 'Mẫu payload JSON chuẩn chuyển tiếp sang Telegram / n8n',
     snippet: `{
   "event": "bank.transfer.received",
@@ -54,10 +54,10 @@ const CONFIGS: Record<string, CategoryConfig> = {
     path: '/tich-hop/cong-nghe-backend',
     title: 'Tích hợp Backend',
     headline: 'Tương thích chuẩn mở cho mọi ngăn xếp máy chủ hiện đại.',
-    lead: 'Từ Node.js, PHP, Laravel, Python, FastAPI đến Go và Next.js — sử dụng trực tiếp API danh bạ 78 ngân hàng và thư viện mật mã học có sẵn.',
+    lead: 'Từ Node.js, PHP, Laravel, Python, FastAPI đến Go và Next.js, sử dụng trực tiếp API danh bạ 78 ngân hàng và thư viện mật mã học có sẵn.',
     group: 'dev',
-    photo: 'photo-code-laptop',
-    photoAlt: 'Môi trường lập trình backend',
+    photo: 'photo-u-dev-laptop',
+    photoAlt: 'Máy tính xách tay hiển thị mã nguồn API backend',
     snippetTitle: 'Tải danh bạ 78 ngân hàng Việt Nam chuẩn JSON',
     snippet: `const res = await fetch('https://api.vietqr.io/v2/banks');
 const { data: banks } = await res.json();

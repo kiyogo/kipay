@@ -104,7 +104,7 @@ export function BrandIdentityPage() {
                   Tiền về thẳng ngân hàng.
                 </p>
                 <p className="mt-1 text-xs text-[#4F5664]">
-                  Dùng cho toàn bộ tiêu đề và nội dung tiếng Việt — sắc nét dấu thanh ở mọi cỡ chữ.
+                  Dùng cho toàn bộ tiêu đề và nội dung tiếng Việt, sắc nét dấu thanh ở mọi cỡ chữ.
                 </p>
               </div>
               <div>
@@ -122,8 +122,8 @@ export function BrandIdentityPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
-                id="photo-saigon-skyline"
-                alt="Phong cách nhiếp ảnh thực tế Việt Nam của KiPay"
+                id="art-v5-diagonal-checkout"
+                alt="Hệ thống giao diện thanh toán KiPay kết hợp mã VietQR"
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[16/10] w-full object-cover"
               />

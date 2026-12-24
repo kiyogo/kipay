@@ -36,22 +36,22 @@ const STORE_SCENES: {
 }[] = [
   {
     variant: 'cafe',
-    photo: 'photo-vn-cafe-soundbox',
-    alt: 'Nhân viên và khách hàng quán cà phê Việt Nam quét mã QR trên loa KiPay',
+    photo: 'photo-cafe-warm',
+    alt: 'Không gian quán cà phê ấm cúng sẵn sàng quét mã QR KiPay',
     title: 'Quán cà phê và đồ uống',
     to: '/giai-phap/quan-ca-phe',
   },
   {
     variant: 'restaurant',
-    photo: 'photo-real-pos-handover',
-    alt: 'Thu ngân giao cà phê và thanh toán trực tiếp qua quầy POS cảm ứng',
+    photo: 'photo-restaurant',
+    alt: 'Không gian nhà hàng và quầy thu ngân thanh toán trực tiếp',
     title: 'Nhà hàng và quán ăn',
     to: '/giai-phap/nha-hang',
   },
   {
     variant: 'fashion',
-    photo: 'photo-real-checkout-coffee',
-    alt: 'Thu ngân mỉm cười phục vụ khách tại quầy thanh toán hiện đại',
+    photo: 'photo-fashion',
+    alt: 'Cửa hàng thời trang hiện đại với trang thanh toán tinh gọn',
     title: 'Cửa hàng thời trang và bán lẻ',
     to: '/giai-phap/thoi-trang',
   },

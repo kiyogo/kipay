@@ -260,10 +260,10 @@ export function MayPosView({ product }: { product: ProductSpec }) {
           </div>
           <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { photo: 'photo-vn-cafe-soundbox' as const, title: 'Quét mã tại quầy Việt Nam' },
-              { photo: 'photo-real-pos-handover' as const, title: 'Thu ngân chốt đơn trực tiếp' },
-              { photo: 'photo-real-checkout-coffee' as const, title: 'Màn hình hiển thị rõ tổng tiền' },
-              { photo: 'photo-saigon-cafe' as const, title: 'Vận hành buổi tối tại Sài Gòn' },
+              { photo: 'photo-pos-tablet-barista' as const, title: 'Nhân viên thao tác tại quầy' },
+              { photo: 'photo-pos-billing' as const, title: 'Cắm và chạm thẻ gọn nhẹ' },
+              { photo: 'photo-pos-counter-receipt' as const, title: 'Màn hình hiển thị rõ tổng tiền' },
+              { photo: 'photo-pos-tap-orange' as const, title: 'Chạm thẻ không tiếp xúc nhanh' },
             ].map((item) => (
               <div key={item.title}>
                 <RealPhoto
@@ -429,8 +429,8 @@ export function QrTaiQuayView({ product }: { product: ProductSpec }) {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <RealPhoto
-              id="photo-vn-cafe-soundbox"
-              alt="Quầy cà phê Việt Nam sử dụng loa thông báo mã QR KiPay"
+              id="photo-pos-market"
+              alt="Thanh toán không tiếp xúc tại quầy bán lẻ"
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="pointer-events-none aspect-[4/3] w-full select-none rounded-[6px] object-cover"
             />

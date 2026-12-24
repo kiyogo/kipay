@@ -13,8 +13,8 @@ const AMOUNT_PRESETS = [50000, 150000, 500000, 1000000];
 
 const BACKDROPS: { key: StageBackdrop; label: string; photo?: PhotoId }[] = [
   { key: 'cafe', label: 'Quầy cà phê', photo: 'photo-cafe-warm' },
-  { key: 'office', label: 'Văn phòng', photo: 'photo-office' },
-  { key: 'saigon', label: 'Phố Sài Gòn', photo: 'photo-saigon-cafe' },
+  { key: 'office', label: 'Bàn làm việc', photo: 'photo-u-dev-desk' },
+  { key: 'saigon', label: 'Quầy cam', photo: 'photo-pos-tap-orange' },
   { key: 'clean', label: 'Nền trắng' },
 ];
 
@@ -105,7 +105,7 @@ export function VietQrStudioPage() {
   return (
     <div className="bg-white py-14 lg:py-20">
       <SeoHead
-        title="VietQR Studio — Tạo ảnh mã VietQR chuẩn công khai"
+        title="VietQR Studio tạo ảnh mã VietQR chuẩn công khai"
         description="Chọn từ 78 ngân hàng Việt Nam, tùy chỉnh 4 mẫu hiển thị VietQR và xem trực tiếp ảnh mã QR chuẩn img.vietqr.io."
         path="/vietqr"
         breadcrumbs={[

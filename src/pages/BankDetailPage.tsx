@@ -20,7 +20,7 @@ export function BankDetailPage() {
   return (
     <div className="bg-white py-12 lg:py-20">
       <SeoHead
-        title={`${bank.shortName} (BIN ${bank.bin}) — Tra cứu chuẩn VietQR`}
+        title={`${bank.shortName} (BIN ${bank.bin}) tra cứu chuẩn VietQR`}
         description={`Thông tin chính thức của ${bank.name} (${bank.shortName}): mã BIN ${bank.bin}${bank.swiftCode ? `, SWIFT ${bank.swiftCode}` : ''} từ danh bạ VietQR.`}
         path={`/ngan-hang/${bank.code.toLowerCase()}`}
         breadcrumbs={[
@@ -97,8 +97,8 @@ export function BankDetailPage() {
           <div className="min-w-0 lg:col-span-6">
             <div className="relative flex min-h-[430px] items-center justify-center overflow-hidden rounded-[6px] p-6 sm:p-10">
               <RealPhoto
-                id="photo-office"
-                alt="Không gian kiến trúc ngân hàng"
+                id="photo-u-grocery-staff"
+                alt="Không gian quầy giao dịch thương mại hiện đại"
                 sizes="(max-width: 1024px) 100vw, 48vw"
                 className="absolute inset-0 h-full w-full object-cover"
               />

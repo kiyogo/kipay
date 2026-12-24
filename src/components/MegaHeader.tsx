@@ -61,8 +61,8 @@ const MEGA_MENUS: MegaGroup[] = [
       to: '/san-pham',
       title: 'Tổng quan 14 sản phẩm',
       sub: 'Thiết bị quầy, cổng thanh toán và phần mềm vận hành',
-      photo: 'ui-dashboard',
-      alt: 'Bảng tổng quan cửa hàng KiPay',
+      photo: 'ui-cafe-qr',
+      alt: 'Giao diện tạo mã VietQR KiPay',
     },
   },
   {
@@ -110,8 +110,8 @@ const MEGA_MENUS: MegaGroup[] = [
       to: '/giai-phap',
       title: 'Xem toàn bộ giải pháp',
       sub: '16 bối cảnh kinh doanh thực tế tại Việt Nam',
-      photo: 'photo-saigon-cafe',
-      alt: 'Quán cà phê tại Sài Gòn',
+      photo: 'photo-u-classroom',
+      alt: 'Các mô hình ứng dụng thanh toán tại Việt Nam',
     },
   },
   {
@@ -138,8 +138,8 @@ const MEGA_MENUS: MegaGroup[] = [
       to: '/ngan-hang',
       title: 'Danh bạ 78 ngân hàng',
       sub: 'Tra cứu mã BIN và mở nhanh mã VietQR từng ngân hàng.',
-      photo: 'photo-arch-glass',
-      alt: 'Kiến trúc ngân hàng hiện đại',
+      photo: 'photo-u-code-screen',
+      alt: 'Kết nối kỹ thuật danh bạ 78 ngân hàng',
     },
   },
   {
@@ -168,8 +168,8 @@ const MEGA_MENUS: MegaGroup[] = [
       to: '/ve-kipay',
       title: 'Minh bạch dữ liệu',
       sub: 'Mọi logo, hình ảnh và số liệu đều có nguồn kiểm chứng.',
-      photo: 'photo-saigon-skyline',
-      alt: 'Hoàng hôn thành phố Hồ Chí Minh',
+      photo: 'art-hero-iphone-vietqr',
+      alt: 'Tay cầm điện thoại hiển thị mã VietQR KiPay',
     },
   },
 ];

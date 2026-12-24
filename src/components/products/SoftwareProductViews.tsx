@@ -118,17 +118,17 @@ export function PhanMemPosView({ product }: { product: ProductSpec }) {
         <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              photo: 'photo-real-pos-handover' as const,
+              photo: 'photo-pos-tablet-menu' as const,
               title: 'Gọi món và trao đồ liền mạch',
               desc: 'Nhân viên bấm món nhanh trên màn hình cảm ứng, khách nhận ly và quét mã ngay tại quầy.',
             },
             {
-              photo: 'photo-real-checkout-coffee' as const,
+              photo: 'photo-pos-counter-menu' as const,
               title: 'Màn hình phụ quay về phía khách',
               desc: 'Hiển thị rõ từng món, tổng hóa đơn và mã VietQR động để khách kiểm tra trước khi chuyển.',
             },
             {
-              photo: 'photo-real-vn-barista' as const,
+              photo: 'photo-pos-cafe-card' as const,
               title: 'Gọn đẹp cho quán trà và cà phê',
               desc: 'Bố trí vừa vặn trên quầy gỗ hẹp, giữ không gian pha chế thoáng và dễ thao tác.',
             },

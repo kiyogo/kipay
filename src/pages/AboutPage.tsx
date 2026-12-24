@@ -10,7 +10,7 @@ const EVIDENCE_LEDGER = [
     title: 'Danh bạ, Logo 78 ngân hàng Việt Nam',
     source: 'https://api.vietqr.io/v2/banks',
     label: 'api.vietqr.io/v2/banks',
-    detail: `Tải đồng bộ ngày ${REAL_BANKS_META.fetchedAt.slice(0, 10)} — gồm đầy đủ tên pháp lý, mã BIN, mã SWIFT và 78 tệp logo PNG lưu cục bộ tại public/logos/banks/.`,
+    detail: `Tải đồng bộ ngày ${REAL_BANKS_META.fetchedAt.slice(0, 10)}, gồm đầy đủ tên pháp lý, mã BIN, mã SWIFT và 78 tệp logo PNG lưu cục bộ tại public/logos/banks/.`,
   },
   {
     id: 'EV-002',
@@ -28,10 +28,10 @@ const EVIDENCE_LEDGER = [
   },
   {
     id: 'EV-004',
-    title: '19 ảnh chụp thương mại thực tế (AVIF, WebP)',
+    title: 'Ảnh chụp thương mại thực tế (AVIF, WebP)',
     source: 'https://unsplash.com',
     label: 'unsplash.com',
-    detail: 'Toàn bộ ảnh chụp được kiểm tra trực tiếp bằng mắt, tối ưu bằng Sharp thành bộ ảnh responsive AVIF/WebP — không dùng ảnh nhiếp ảnh do AI tạo.',
+    detail: 'Toàn bộ ảnh chụp thực tế được kiểm tra trực tiếp bằng mắt, tối ưu bằng Sharp thành bộ ảnh responsive AVIF và WebP.',
   },
   {
     id: 'EV-005',

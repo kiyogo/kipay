@@ -412,20 +412,6 @@
     "avifSrcSet": "/images/opt/photo-accounting-desk-640w.avif 640w, /images/opt/photo-accounting-desk-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/photo-accounting-desk-640w.webp 640w, /images/opt/photo-accounting-desk-1280w.webp 1280w"
   },
-  "photo-speaker-desk-mini": {
-    "width": 1400,
-    "height": 933,
-    "fallback": "/images/opt/photo-speaker-desk-mini-1280w.webp",
-    "avifSrcSet": "/images/opt/photo-speaker-desk-mini-640w.avif 640w, /images/opt/photo-speaker-desk-mini-1280w.avif 1280w",
-    "webpSrcSet": "/images/opt/photo-speaker-desk-mini-640w.webp 640w, /images/opt/photo-speaker-desk-mini-1280w.webp 1280w"
-  },
-  "photo-speaker-iphone": {
-    "width": 1400,
-    "height": 788,
-    "fallback": "/images/opt/photo-speaker-iphone-1280w.webp",
-    "avifSrcSet": "/images/opt/photo-speaker-iphone-640w.avif 640w, /images/opt/photo-speaker-iphone-1280w.avif 1280w",
-    "webpSrcSet": "/images/opt/photo-speaker-iphone-640w.webp 640w, /images/opt/photo-speaker-iphone-1280w.webp 1280w"
-  },
   "photo-speaker-flatlay": {
     "width": 1400,
     "height": 1400,
@@ -544,5 +530,82 @@
     "fallback": "/images/opt/photo-real-vn-barista-1280w.webp",
     "avifSrcSet": "/images/opt/photo-real-vn-barista-640w.avif 640w, /images/opt/photo-real-vn-barista-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/photo-real-vn-barista-640w.webp 640w, /images/opt/photo-real-vn-barista-1280w.webp 1280w"
+  },
+  "photo-u-grocery-scan": {
+    "width": 1400,
+    "height": 1750,
+    "fallback": "/images/opt/photo-u-grocery-scan-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-grocery-scan-640w.avif 640w, /images/opt/photo-u-grocery-scan-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-grocery-scan-640w.webp 640w, /images/opt/photo-u-grocery-scan-1280w.webp 1280w"
+  },
+  "photo-u-grocery-staff": {
+    "width": 1400,
+    "height": 934,
+    "fallback": "/images/opt/photo-u-grocery-staff-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-grocery-staff-640w.avif 640w, /images/opt/photo-u-grocery-staff-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-grocery-staff-640w.webp 640w, /images/opt/photo-u-grocery-staff-1280w.webp 1280w"
+  },
+  "photo-u-bakery-pos": {
+    "width": 1400,
+    "height": 934,
+    "fallback": "/images/opt/photo-u-bakery-pos-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-bakery-pos-640w.avif 640w, /images/opt/photo-u-bakery-pos-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-bakery-pos-640w.webp 640w, /images/opt/photo-u-bakery-pos-1280w.webp 1280w"
+  },
+  "photo-u-hotel-lobby": {
+    "width": 1400,
+    "height": 1750,
+    "fallback": "/images/opt/photo-u-hotel-lobby-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-hotel-lobby-640w.avif 640w, /images/opt/photo-u-hotel-lobby-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-hotel-lobby-640w.webp 640w, /images/opt/photo-u-hotel-lobby-1280w.webp 1280w"
+  },
+  "photo-u-classroom": {
+    "width": 1400,
+    "height": 788,
+    "fallback": "/images/opt/photo-u-classroom-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-classroom-640w.avif 640w, /images/opt/photo-u-classroom-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-classroom-640w.webp 640w, /images/opt/photo-u-classroom-1280w.webp 1280w"
+  },
+  "photo-u-warehouse-worker": {
+    "width": 1400,
+    "height": 930,
+    "fallback": "/images/opt/photo-u-warehouse-worker-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-warehouse-worker-640w.avif 640w, /images/opt/photo-u-warehouse-worker-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-warehouse-worker-640w.webp 640w, /images/opt/photo-u-warehouse-worker-1280w.webp 1280w"
+  },
+  "photo-u-dev-desk": {
+    "width": 1400,
+    "height": 932,
+    "fallback": "/images/opt/photo-u-dev-desk-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-dev-desk-640w.avif 640w, /images/opt/photo-u-dev-desk-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-dev-desk-640w.webp 640w, /images/opt/photo-u-dev-desk-1280w.webp 1280w"
+  },
+  "photo-u-code-screen": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-u-code-screen-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-code-screen-640w.avif 640w, /images/opt/photo-u-code-screen-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-code-screen-640w.webp 640w, /images/opt/photo-u-code-screen-1280w.webp 1280w"
+  },
+  "photo-u-dev-collab": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-u-dev-collab-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-dev-collab-640w.avif 640w, /images/opt/photo-u-dev-collab-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-dev-collab-640w.webp 640w, /images/opt/photo-u-dev-collab-1280w.webp 1280w"
+  },
+  "photo-u-dev-laptop": {
+    "width": 1400,
+    "height": 933,
+    "fallback": "/images/opt/photo-u-dev-laptop-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-dev-laptop-640w.avif 640w, /images/opt/photo-u-dev-laptop-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-dev-laptop-640w.webp 640w, /images/opt/photo-u-dev-laptop-1280w.webp 1280w"
+  },
+  "photo-u-team-meeting": {
+    "width": 1400,
+    "height": 934,
+    "fallback": "/images/opt/photo-u-team-meeting-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-u-team-meeting-640w.avif 640w, /images/opt/photo-u-team-meeting-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-u-team-meeting-640w.webp 640w, /images/opt/photo-u-team-meeting-1280w.webp 1280w"
   }
 }

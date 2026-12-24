@@ -32,8 +32,8 @@ export function ContactPage() {
           <div className="relative min-w-0 pb-10 lg:col-span-6">
             <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
-                id="photo-studio-desk"
-                alt="Không gian làm việc KiPay"
+                id="photo-u-team-meeting"
+                alt="Đội ngũ phát triển dự án KiPay thảo luận cùng nhau"
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="aspect-[4/3] w-full object-cover"
@@ -41,8 +41,8 @@ export function ContactPage() {
             </div>
             <div className="hidden w-56 overflow-hidden rounded-[6px] ring-4 ring-white sm:absolute sm:right-4 sm:bottom-0 sm:block">
               <RealPhoto
-                id="photo-saigon-skyline"
-                alt="Sài Gòn, Việt Nam"
+                id="photo-u-dev-collab"
+                alt="Sơ đồ luồng trải nghiệm sản phẩm KiPay"
                 sizes="240px"
                 className="aspect-[16/10] w-full object-cover"
               />

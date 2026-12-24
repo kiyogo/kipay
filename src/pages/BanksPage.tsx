@@ -69,15 +69,15 @@ export function BanksPage() {
                 api.vietqr.io/v2/banks
                 <ExternalLink className="h-3 w-3" />
               </a>
-              . Bấm từng ngân hàng để xem trang chi tiết &amp; tạo mã VietQR riêng.
+              . Bấm từng ngân hàng để xem trang chi tiết và tạo mã VietQR riêng.
             </p>
           </div>
 
           <div className="hidden lg:col-span-5 lg:block">
             <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
-                id="photo-arch-glass"
-                alt="Hệ thống ngân hàng thương mại"
+                id="art-dark-phone-vietqr"
+                alt="Điện thoại hiển thị mã VietQR ngân hàng trên nền tối"
                 priority
                 sizes="480px"
                 className="aspect-[21/9] w-full object-cover"
