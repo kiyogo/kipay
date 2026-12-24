@@ -35,20 +35,20 @@ export function KiPayArtisticHero() {
               {/* LEFT STEPPED ZONE (cols 1–5) */}
               <div className="col-start-3 col-span-2 row-start-1 row-span-1 rounded-[18px] bg-[#1456C6]" />
               <div className="col-start-5 col-span-1 row-start-1 row-span-1 rounded-[18px] bg-[#F26522]" />
-              <div className="relative col-start-4 col-span-2 row-start-2 row-span-1 overflow-hidden rounded-[18px]">
+              <div className="relative col-start-4 col-span-2 row-start-2 row-span-1 flex items-center justify-center overflow-hidden rounded-[18px] bg-[#F7F9FC] p-2">
                 <RealPhoto
-                  id="photo-barista-pour"
-                  alt="Pha chế cà phê tại quầy"
+                  id="studio-qr-soundbox"
+                  alt="Loa thông báo mã QR KiPay"
                   priority
                   sizes="14vw"
-                  className="h-full w-full object-cover"
+                  className="pointer-events-none h-full w-full select-none object-contain mix-blend-multiply"
                 />
               </div>
 
               <div className="relative col-start-1 col-span-5 row-start-3 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
-                  id="art-vn-cafe-counter"
-                  alt="Quầy cà phê Việt Nam đón khách"
+                  id="photo-vn-cafe-soundbox"
+                  alt="Nhân viên và khách hàng quán cà phê Việt Nam quét mã QR trên loa KiPay"
                   priority
                   sizes="26vw"
                   className="h-full w-full object-cover"
@@ -57,8 +57,8 @@ export function KiPayArtisticHero() {
 
               <div className="relative col-start-2 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
-                  id="photo-fashion"
-                  alt="Cửa hàng thời trang hiện đại"
+                  id="photo-real-pos-handover"
+                  alt="Thu ngân giao cà phê qua quầy POS cảm ứng"
                   priority
                   sizes="22vw"
                   className="h-full w-full object-cover"
@@ -68,8 +68,8 @@ export function KiPayArtisticHero() {
               {/* RIGHT SEALED ZONE (cols 6–12) */}
               <div className="relative col-start-6 col-span-7 row-start-1 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
-                  id="art-saigon-bluehour"
-                  alt="Thành phố Hồ Chí Minh bên sông Sài Gòn"
+                  id="photo-real-vn-barista"
+                  alt="Quầy trà và cà phê Việt Nam hiện đại"
                   priority
                   sizes="38vw"
                   className="h-full w-full object-cover"
@@ -88,21 +88,21 @@ export function KiPayArtisticHero() {
 
               <div className="relative col-start-10 col-span-3 row-start-3 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
-                  id="photo-restaurant"
-                  alt="Không gian nhà hàng ấm cúng"
+                  id="photo-real-checkout-coffee"
+                  alt="Thu ngân mỉm cười bên màn hình POS tại quầy"
                   priority
                   sizes="18vw"
                   className="h-full w-full object-cover"
                 />
               </div>
 
-              <div className="relative col-start-6 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
+              <div className="relative col-start-6 col-span-4 row-start-5 row-span-2 flex items-center justify-center overflow-hidden rounded-[20px] bg-[#F7F9FC] p-4">
                 <RealPhoto
-                  id="photo-hotel"
-                  alt="Khu nghỉ dưỡng ven biển Việt Nam"
+                  id="studio-pos-terminal"
+                  alt="Máy POS cầm tay KiPay"
                   priority
                   sizes="22vw"
-                  className="h-full w-full object-cover"
+                  className="pointer-events-none h-full w-full select-none object-contain mix-blend-multiply"
                 />
               </div>
 
@@ -153,8 +153,8 @@ export function KiPayArtisticHero() {
           <div className="mt-8 grid grid-cols-12 gap-2">
             <div className="col-span-7 overflow-hidden rounded-[18px]">
               <RealPhoto
-                id="art-vn-cafe-counter"
-                alt="Quầy cà phê Việt Nam"
+                id="photo-vn-cafe-soundbox"
+                alt="Quầy cà phê Việt Nam sử dụng loa thông báo mã QR"
                 priority
                 sizes="60vw"
                 className="aspect-[4/3] h-full w-full object-cover"
@@ -163,8 +163,8 @@ export function KiPayArtisticHero() {
             <div className="col-span-5 grid grid-rows-2 gap-2">
               <div className="overflow-hidden rounded-[16px]">
                 <RealPhoto
-                  id="art-saigon-bluehour"
-                  alt="Sài Gòn buổi tối"
+                  id="photo-real-vn-barista"
+                  alt="Quầy pha chế Việt Nam"
                   priority
                   sizes="40vw"
                   className="h-full w-full object-cover"

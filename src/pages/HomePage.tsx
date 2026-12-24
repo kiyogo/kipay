@@ -36,22 +36,22 @@ const STORE_SCENES: {
 }[] = [
   {
     variant: 'cafe',
-    photo: 'art-vn-cafe-counter',
-    alt: 'Quầy cà phê Việt Nam cùng màn hình thanh toán KiPay',
+    photo: 'photo-vn-cafe-soundbox',
+    alt: 'Nhân viên và khách hàng quán cà phê Việt Nam quét mã QR trên loa KiPay',
     title: 'Quán cà phê và đồ uống',
     to: '/giai-phap/quan-ca-phe',
   },
   {
     variant: 'restaurant',
-    photo: 'photo-restaurant',
-    alt: 'Không gian nhà hàng cùng màn hình mã QR KiPay',
+    photo: 'photo-real-pos-handover',
+    alt: 'Thu ngân giao cà phê và thanh toán trực tiếp qua quầy POS cảm ứng',
     title: 'Nhà hàng và quán ăn',
     to: '/giai-phap/nha-hang',
   },
   {
     variant: 'fashion',
-    photo: 'photo-fashion',
-    alt: 'Cửa hàng thời trang cùng trang chọn cách thanh toán KiPay',
+    photo: 'photo-real-checkout-coffee',
+    alt: 'Thu ngân mỉm cười phục vụ khách tại quầy thanh toán hiện đại',
     title: 'Cửa hàng thời trang và bán lẻ',
     to: '/giai-phap/thoi-trang',
   },
@@ -105,6 +105,49 @@ export function HomePage() {
 
       {/* 2. SIGNATURE KIPAY DUAL-SLANT QR GATEWAY SHOWCASE */}
       <KiPayQrGatewayFeature />
+
+      {/* 2.5. FRAMELESS HARDWARE & PRODUCT LINEUP ON PURE WHITE */}
+      <section className="bg-white py-18 lg:py-24">
+        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl">
+                Thiết bị và sản phẩm tại quầy
+              </h2>
+              <p className="mt-2.5 max-w-xl text-[15px] text-[#4A5568]">
+                Từ loa thông báo tích hợp mã QR, máy POS cầm tay đến máy POS để bàn, máy in hóa đơn và công cụ đối soát kế toán.
+              </p>
+            </div>
+            <Link
+              to="/san-pham"
+              className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6]"
+            >
+              Xem 14 sản phẩm
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-12 grid items-end gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { to: '/san-pham/loa-thong-bao', photo: 'studio-qr-soundbox' as const, name: 'Loa thông báo mã QR' },
+              { to: '/san-pham/may-pos', photo: 'studio-pos-terminal' as const, name: 'Máy POS cầm tay' },
+              { to: '/san-pham/phan-mem-pos', photo: 'studio-tablet-pos' as const, name: 'Máy POS để bàn' },
+              { to: '/san-pham/standee-qr', photo: 'studio-qr-standee' as const, name: 'Màn hình và bảng mã QR' },
+              { to: '/san-pham/hoa-don-dien-tu', photo: 'studio-receipt-printer' as const, name: 'Hóa đơn điện tử' },
+              { to: '/san-pham/phan-mem-ke-toan', photo: 'studio-accounting-laptop' as const, name: 'Phần mềm kế toán' },
+            ].map((item) => (
+              <Link key={item.to} to={item.to} className="group block text-center">
+                <RealPhoto
+                  id={item.photo}
+                  alt={item.name}
+                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 28vw"
+                  className="pointer-events-none mx-auto block aspect-[4/3] w-full max-w-[300px] select-none object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
+                <p className="mt-3 text-base font-bold text-[#0B1F3A]">{item.name}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 3. FRAMELESS 3-ROW WALL OF ALL 78 OFFICIAL VIETNAMESE BANKS */}
       <BankMarqueeWall78 />
