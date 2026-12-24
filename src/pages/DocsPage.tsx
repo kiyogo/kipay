@@ -255,16 +255,7 @@ export function DocsPage() {
             </section>
 
             <section id="spec-videos">
-              <p className="font-mono text-xs font-semibold text-[#1456C6]">INTERACTIVE DEMO VIDEOS</p>
-              <h2 className="mt-2 text-2xl font-extrabold text-[#111318]">
-                Video demo API, Webhook và cổng thanh toán
-              </h2>
-              <div className="mt-6 grid gap-8 md:grid-cols-2">
-                <DemoVideoCard video={DEMO_VIDEOS.apiBanks} />
-                <DemoVideoCard video={DEMO_VIDEOS.webhookHmac} />
-                <DemoVideoCard video={DEMO_VIDEOS.webhookRetry} />
-                <DemoVideoCard video={DEMO_VIDEOS.qrOnline} />
-              </div>
+              <DemoVideoCard video={DEMO_VIDEOS.apiBanks} />
             </section>
           </div>
         </div>
