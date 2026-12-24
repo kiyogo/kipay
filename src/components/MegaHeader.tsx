@@ -70,22 +70,38 @@ const MEGA_MENUS: MegaGroup[] = [
     label: 'Giải pháp',
     columns: [
       {
-        heading: 'Cửa hàng và dịch vụ',
+        heading: 'fnb',
         links: [
           { to: '/giai-phap/quan-ca-phe', label: 'Quán cà phê' },
           { to: '/giai-phap/nha-hang', label: 'Nhà hàng và quán ăn' },
-          { to: '/giai-phap/cua-hang-ban-le', label: 'Cửa hàng bán lẻ' },
-          { to: '/giai-phap/thoi-trang', label: 'Cửa hàng thời trang' },
-          { to: '/giai-phap/spa-lam-dep', label: 'Spa và làm đẹp' },
+          { to: '/giai-phap/tiem-banh-do-uong', label: 'Tiệm bánh và trà sữa' },
+          { to: '/giai-phap/khach-san-homestay', label: 'Khách sạn và lưu trú' },
         ],
       },
       {
-        heading: 'Trực tuyến và doanh nghiệp',
+        heading: 'retail',
         links: [
-          { to: '/giai-phap/thuong-mai-dien-tu', label: 'Bán hàng trực tuyến' },
-          { to: '/giai-phap/khach-san-homestay', label: 'Khách sạn và lưu trú' },
+          { to: '/giai-phap/cua-hang-ban-le', label: 'Cửa hàng bán lẻ' },
+          { to: '/giai-phap/sieu-thi-mini', label: 'Siêu thị mini' },
+          { to: '/giai-phap/thoi-trang', label: 'Cửa hàng thời trang' },
+          { to: '/giai-phap/ho-kinh-doanh', label: 'Hộ kinh doanh' },
+        ],
+      },
+      {
+        heading: 'services',
+        links: [
+          { to: '/giai-phap/spa-lam-dep', label: 'Spa và làm đẹp' },
+          { to: '/giai-phap/phong-kham-nha-thuoc', label: 'Phòng khám và nhà thuốc' },
           { to: '/giai-phap/giao-duc-dao-tao', label: 'Giáo dục và đào tạo' },
           { to: '/giai-phap/logistics-van-tai', label: 'Giao nhận và vận tải' },
+        ],
+      },
+      {
+        heading: 'digital',
+        links: [
+          { to: '/giai-phap/thuong-mai-dien-tu', label: 'Bán hàng trực tuyến' },
+          { to: '/giai-phap/dich-vu-truc-tuyen', label: 'Dịch vụ trực tuyến' },
+          { to: '/giai-phap/chuoi-cua-hang', label: 'Chuỗi cửa hàng' },
           { to: '/giai-phap/phan-mem-saas', label: 'Phần mềm và dịch vụ số' },
         ],
       },
@@ -93,7 +109,7 @@ const MEGA_MENUS: MegaGroup[] = [
     spotlight: {
       to: '/giai-phap',
       title: 'Xem toàn bộ giải pháp',
-      sub: '10 bối cảnh kinh doanh thực tế tại Việt Nam.',
+      sub: '16 bối cảnh kinh doanh thực tế tại Việt Nam',
       photo: 'photo-saigon-cafe',
       alt: 'Quán cà phê tại Sài Gòn',
     },
@@ -277,8 +293,8 @@ export function MegaHeader() {
                 aria-expanded={isOpen}
                 onMouseEnter={() => openMenu(item.key)}
                 onClick={() => toggleMenu(item.key)}
-                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors duration-300 ease-out ${
-                  isOpen ? 'text-[#1456C6]' : 'text-[#3A271D] hover:text-[#1456C6]'
+                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] font-medium ${
+                  isOpen ? 'text-[#1456C6]' : 'text-[#3A271D]'
                 }`}
               >
                 {item.label}
@@ -294,8 +310,8 @@ export function MegaHeader() {
             to="/ve-kipay"
             onMouseEnter={() => setActiveMenu(null)}
             className={({ isActive }) =>
-              `whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors duration-300 ease-out ${
-                isActive ? 'font-semibold text-[#1456C6]' : 'text-[#3A271D] hover:text-[#1456C6]'
+              `whitespace-nowrap py-1.5 text-[13.5px] font-medium ${
+                isActive ? 'font-semibold text-[#1456C6]' : 'text-[#3A271D]'
               }`
             }
           >
@@ -308,7 +324,7 @@ export function MegaHeader() {
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm trên KiPay"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-[#3A271D] transition-colors hover:bg-black/[0.06] hover:text-[#1456C6]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-[#3A271D] transition-colors hover:bg-black/[0.06]"
           >
             <Search className="h-4 w-4" />
           </Link>
@@ -388,17 +404,16 @@ export function MegaHeader() {
                   <div className="mx-auto grid max-w-[1380px] grid-cols-12 gap-8 px-8 py-10">
                     <div
                       className={
-                        mega.columns.length === 3
-                          ? 'col-span-9 grid grid-cols-3 gap-7'
-                          : 'col-span-8 grid grid-cols-2 gap-10'
+                        mega.columns.length === 4
+                          ? 'col-span-9 grid grid-cols-4 gap-6'
+                          : mega.columns.length === 3
+                            ? 'col-span-9 grid grid-cols-3 gap-7'
+                            : 'col-span-8 grid grid-cols-2 gap-10'
                       }
                     >
                       {mega.columns.map((col) => (
                         <div key={col.heading}>
-                          <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#6E7583]">
-                            {col.heading}
-                          </p>
-                          <ul className="mt-4 space-y-3">
+                          <ul className="space-y-3.5">
                             {col.links.map((link) => (
                               <li key={link.to}>
                                 <Link
@@ -423,7 +438,7 @@ export function MegaHeader() {
                     </div>
 
                     {/* Single Editorial Real-Photo Spotlight */}
-                    <div className={mega.columns.length === 3 ? 'col-span-3' : 'col-span-4'}>
+                    <div className={mega.columns.length >= 3 ? 'col-span-3' : 'col-span-4'}>
                       <Link
                         to={mega.spotlight.to}
                         tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
@@ -480,15 +495,12 @@ export function MegaHeader() {
                       <div className="space-y-4 px-4 pb-4">
                         {group.columns.map((col) => (
                           <div key={col.heading}>
-                            <p className="font-mono text-[10px] uppercase tracking-wider text-[#6E7583]">
-                              {col.heading}
-                            </p>
-                            <div className="mt-2 flex flex-col gap-2">
+                            <div className="flex flex-col gap-2">
                               {col.links.map((link) => (
                                 <Link
                                   key={link.to}
                                   to={link.to}
-                                  className="py-1 text-sm font-medium text-[#2A303C] transition-colors duration-300 hover:text-[#1456C6]"
+                                  className="py-1 text-sm font-medium text-[#2A303C]"
                                 >
                                   {link.label}
                                 </Link>

@@ -91,13 +91,13 @@ export function AboutPage() {
             <div className="mt-6 flex flex-wrap gap-5">
               <Link
                 to="/nhan-dien-thuong-hieu"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318]"
               >
                 Xem nhận diện thương hiệu <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/so-do-trang"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F5664] hover:text-[#111318]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F5664]"
               >
                 Sơ đồ toàn trang <ArrowRight className="h-4 w-4" />
               </Link>
@@ -141,7 +141,7 @@ export function AboutPage() {
                 href={item.source}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#111318] transition-colors hover:bg-[#111318] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#111318] transition-colors border border-[#E2E8F0] hover:border-[#1456C6]"
               >
                 {item.label}
                 <ArrowUpRight className="h-3.5 w-3.5" />

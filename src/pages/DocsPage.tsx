@@ -117,9 +117,9 @@ export function DocsPage() {
             </p>
 
             <nav className="mt-8 space-y-2.5 text-sm font-medium text-[#4F5664]" aria-label="Mục lục tài liệu">
-              <a href="#spec-url" className="block hover:text-[#111318]">Cấu trúc URL img.vietqr.io</a>
-              <a href="#spec-banks" className="block hover:text-[#111318]">API danh bạ 78 ngân hàng</a>
-              <a href="#spec-hmac" className="block hover:text-[#111318]">Xác thực HMAC-SHA256</a>
+              <a href="#spec-url" className="block">Cấu trúc URL img.vietqr.io</a>
+              <a href="#spec-banks" className="block">API danh bạ 78 ngân hàng</a>
+              <a href="#spec-hmac" className="block">Xác thực HMAC-SHA256</a>
               <Link to="/tai-lieu/ma-bin-ngan-hang" className="block text-[#C93320] hover:underline">
                 Bảng tra cứu BIN &amp; SWIFT →
               </Link>
@@ -131,7 +131,7 @@ export function DocsPage() {
             <div className="mt-8">
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318]"
               >
                 Mở VietQR Studio thử ngay <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -224,7 +224,7 @@ export function DocsPage() {
                         className={`inline-flex cursor-pointer items-center gap-2 rounded-[6px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                           lang === key
                             ? 'bg-white text-[#111318]'
-                            : 'text-[#A2A8B4] hover:bg-white/10 hover:text-white'
+                            : 'text-[#A2A8B4] hover:bg-white/10'
                         }`}
                       >
                         <img

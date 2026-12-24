@@ -130,7 +130,7 @@ export function HomePage() {
             </div>
             <Link
               to="/cach-hoat-dong"
-              className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#FF8A50] hover:text-white"
+              className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#FF8A50]"
             >
               Xem cách hoạt động
               <ArrowRight className="h-4 w-4" />
@@ -201,9 +201,9 @@ export function HomePage() {
             </div>
             <Link
               to="/giai-phap"
-              className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6] hover:text-[#F26522]"
+              className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6]"
             >
-              Xem 10 ngành nghề
+              Xem 16 ngành nghề
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -446,7 +446,7 @@ export function HomePage() {
               <Link
                 key={p.name}
                 to="/tich-hop"
-                className="inline-flex items-center gap-2 rounded-[6px] bg-white/10 py-2 pr-4 pl-2.5 text-xs font-medium text-white/90 transition-colors hover:bg-white/22 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-white/10 py-2 pr-4 pl-2.5 text-xs font-medium text-white/90 transition-colors hover:bg-white/22"
               >
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-white p-1">
                   <img src={p.logo} alt={p.name} width={16} height={16} loading="lazy" className="h-4 w-4 object-contain" />
@@ -471,7 +471,7 @@ export function HomePage() {
               </p>
               <Link
                 to="/hoi-dap"
-                className="kipay-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456C6] hover:text-[#F26522]"
+                className="kipay-link mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1456C6]"
               >
                 Xem thêm câu hỏi
                 <ArrowRight className="h-4 w-4" />
@@ -541,7 +541,7 @@ export function HomePage() {
               </Link>
               <Link
                 to="/ngan-hang"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF]"
               >
                 Xem 78 ngân hàng
               </Link>

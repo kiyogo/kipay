@@ -84,7 +84,7 @@ export function SecurityPage() {
             </p>
             <Link
               to="/tai-lieu/kiem-tra-chu-ky-webhook"
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#111318]"
             >
               Xem hướng dẫn xác thực <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -100,7 +100,7 @@ export function SecurityPage() {
               href="https://github.com/kiyogo/kipay"
               target="_blank"
               rel="noreferrer"
-              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
+              className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#111318]"
             >
               github.com/kiyogo/kipay <ArrowUpRight className="h-3.5 w-3.5" />
             </a>

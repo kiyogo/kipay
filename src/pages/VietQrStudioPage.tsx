@@ -173,7 +173,7 @@ export function VietQrStudioPage() {
                           bankSearchInputRef.current?.focus();
                         }}
                         aria-label="Xóa tìm kiếm"
-                        className="cursor-pointer rounded-[6px] p-0.5 text-[#4A5568] hover:text-[#0B1F3A]"
+                        className="cursor-pointer rounded-[6px] p-0.5 text-[#4A5568]"
                       >
                         <X className="h-4 w-4" />
                       </button>
@@ -182,7 +182,7 @@ export function VietQrStudioPage() {
                         type="button"
                         onClick={() => setBankPickerOpen(false)}
                         aria-label="Đóng danh sách ngân hàng"
-                        className="cursor-pointer rounded-[6px] p-0.5 text-[#4A5568] hover:text-[#0B1F3A]"
+                        className="cursor-pointer rounded-[6px] p-0.5 text-[#4A5568]"
                       >
                         <ChevronDown className="h-4 w-4 rotate-180 text-[#1456C6]" />
                       </button>

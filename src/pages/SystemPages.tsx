@@ -187,7 +187,7 @@ export function SitemapHtmlPage() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 {ALL_STATIC_ROUTES.filter((r) => r.group === grp).map((r) => (
                   <li key={r.path}>
-                    <Link to={r.path} className="font-medium text-[#111318] hover:text-[#E8432E]">
+                    <Link to={r.path} className="font-medium text-[#111318]">
                       {r.title}
                     </Link>
                   </li>
@@ -206,7 +206,7 @@ export function SitemapHtmlPage() {
               <Link
                 key={`${b.code}-${b.bin}`}
                 to={`/ngan-hang/${b.code.toLowerCase()}`}
-                className="rounded-[6px] border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111318] hover:bg-[#111318] hover:text-white"
+                className="rounded-[6px] border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#111318] hover:border-[#1456C6]"
               >
                 {b.shortName} ({b.bin})
               </Link>

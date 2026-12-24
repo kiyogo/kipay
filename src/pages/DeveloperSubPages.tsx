@@ -73,7 +73,7 @@ export function BinReferencePage() {
                   <td className="py-3.5 pr-4">
                     <Link
                       to={`/ngan-hang/${b.code.toLowerCase()}`}
-                      className="inline-flex items-center gap-3 font-semibold text-[#111318] hover:text-[#E8432E]"
+                      className="inline-flex items-center gap-3 font-semibold text-[#111318]"
                     >
                       <img src={b.logoPath} alt={b.shortName} width={60} height={22} className="h-5 w-auto object-contain" />
                       <span>{b.shortName}</span>

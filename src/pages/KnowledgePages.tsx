@@ -235,7 +235,7 @@ export function FaqPage() {
           </Link>
           <Link
             to="/ve-kipay"
-            className="text-sm font-semibold text-[#4F5664] hover:text-[#111318]"
+            className="text-sm font-semibold text-[#4F5664]"
           >
             Xem bảng nguồn kiểm chứng →
           </Link>

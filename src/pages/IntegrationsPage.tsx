@@ -45,19 +45,19 @@ export function IntegrationsPage() {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/tich-hop/thuong-mai-dien-tu"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318]"
               >
                 TMĐT <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/tich-hop/thong-bao-tu-dong"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318]"
               >
                 Bot &amp; Tự động <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
                 to="/tich-hop/cong-nghe-backend"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#111318]"
               >
                 Backend &amp; API <ArrowRight className="h-3.5 w-3.5" />
               </Link>

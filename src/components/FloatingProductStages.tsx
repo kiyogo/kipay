@@ -209,7 +209,7 @@ export function ApiFloatingStage() {
                 className={`cursor-pointer rounded-[6px] px-5 py-2.5 text-xs font-semibold transition-colors sm:text-sm ${
                   active
                     ? 'bg-[#1456C6] text-white'
-                    : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
+                    : 'bg-white/10 text-white/80 hover:bg-white/20'
                 }`}
               >
                 {tab.label}

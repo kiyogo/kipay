@@ -469,7 +469,7 @@ export function BankMarqueeWall78() {
         </h2>
         <Link
           to="/ngan-hang"
-          className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6] hover:text-[#F26522]"
+          className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6]"
         >
           Xem danh sách đầy đủ
           <ArrowRight className="h-4 w-4" />

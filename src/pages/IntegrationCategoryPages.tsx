@@ -98,7 +98,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
               </Link>
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318]"
               >
                 Mở VietQR Studio <ArrowRight className="h-4 w-4" />
               </Link>

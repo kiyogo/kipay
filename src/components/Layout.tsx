@@ -110,13 +110,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   Sản phẩm
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/san-pham" className="transition-colors hover:text-white">Tổng quan 14 sản phẩm</Link></li>
-                  <li><Link to="/san-pham/loa-thong-bao" className="transition-colors hover:text-white">Loa thông báo</Link></li>
-                  <li><Link to="/san-pham/cong-thanh-toan" className="transition-colors hover:text-white">Cổng thanh toán</Link></li>
-                  <li><Link to="/san-pham/may-pos" className="transition-colors hover:text-white">Máy POS</Link></li>
-                  <li><Link to="/san-pham/phan-mem-pos" className="transition-colors hover:text-white">Phần mềm POS</Link></li>
-                  <li><Link to="/san-pham/phan-mem-ke-toan" className="transition-colors hover:text-white">Phần mềm kế toán</Link></li>
-                  <li><Link to="/vietqr" className="transition-colors hover:text-white">VietQR Studio</Link></li>
+                  <li><Link to="/san-pham" className="transition-colors">Tổng quan 14 sản phẩm</Link></li>
+                  <li><Link to="/san-pham/loa-thong-bao" className="transition-colors">Loa thông báo</Link></li>
+                  <li><Link to="/san-pham/cong-thanh-toan" className="transition-colors">Cổng thanh toán</Link></li>
+                  <li><Link to="/san-pham/may-pos" className="transition-colors">Máy POS</Link></li>
+                  <li><Link to="/san-pham/phan-mem-pos" className="transition-colors">Phần mềm POS</Link></li>
+                  <li><Link to="/san-pham/phan-mem-ke-toan" className="transition-colors">Phần mềm kế toán</Link></li>
+                  <li><Link to="/vietqr" className="transition-colors">VietQR Studio</Link></li>
                 </ul>
               </div>
 
@@ -125,11 +125,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   Giải pháp
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/giai-phap" className="transition-colors hover:text-white">Tất cả ngành</Link></li>
-                  <li><Link to="/giai-phap/quan-ca-phe" className="transition-colors hover:text-white">Quán cà phê</Link></li>
-                  <li><Link to="/giai-phap/nha-hang" className="transition-colors hover:text-white">Nhà hàng</Link></li>
-                  <li><Link to="/giai-phap/thuong-mai-dien-tu" className="transition-colors hover:text-white">TMĐT</Link></li>
-                  <li><Link to="/giai-phap/phan-mem-saas" className="transition-colors hover:text-white">Phần mềm SaaS</Link></li>
+                  <li><Link to="/giai-phap" className="transition-colors">Tất cả ngành</Link></li>
+                  <li><Link to="/giai-phap/quan-ca-phe" className="transition-colors">Quán cà phê</Link></li>
+                  <li><Link to="/giai-phap/nha-hang" className="transition-colors">Nhà hàng</Link></li>
+                  <li><Link to="/giai-phap/thuong-mai-dien-tu" className="transition-colors">TMĐT</Link></li>
+                  <li><Link to="/giai-phap/phan-mem-saas" className="transition-colors">Phần mềm SaaS</Link></li>
                 </ul>
               </div>
 
@@ -138,11 +138,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   Tài nguyên
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/ngan-hang" className="transition-colors hover:text-white">78 Ngân hàng</Link></li>
-                  <li><Link to="/tich-hop" className="transition-colors hover:text-white">19 Tích hợp</Link></li>
-                  <li><Link to="/tai-lieu" className="transition-colors hover:text-white">Tài liệu kỹ thuật</Link></li>
-                  <li><Link to="/kien-thuc" className="transition-colors hover:text-white">Kiến thức</Link></li>
-                  <li><Link to="/hoi-dap" className="transition-colors hover:text-white">Hỏi đáp</Link></li>
+                  <li><Link to="/ngan-hang" className="transition-colors">78 Ngân hàng</Link></li>
+                  <li><Link to="/tich-hop" className="transition-colors">19 Tích hợp</Link></li>
+                  <li><Link to="/tai-lieu" className="transition-colors">Tài liệu kỹ thuật</Link></li>
+                  <li><Link to="/kien-thuc" className="transition-colors">Kiến thức</Link></li>
+                  <li><Link to="/hoi-dap" className="transition-colors">Hỏi đáp</Link></li>
                 </ul>
               </div>
 
@@ -151,11 +151,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   KiPay
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/ve-kipay" className="transition-colors hover:text-white">Về KiPay</Link></li>
-                  <li><Link to="/bao-mat" className="transition-colors hover:text-white">Kiến trúc an toàn</Link></li>
-                  <li><Link to="/nhan-dien-thuong-hieu" className="transition-colors hover:text-white">Thương hiệu</Link></li>
-                  <li><Link to="/lien-he" className="transition-colors hover:text-white">Liên hệ</Link></li>
-                  <li><Link to="/so-do-trang" className="transition-colors hover:text-white">Sơ đồ trang</Link></li>
+                  <li><Link to="/ve-kipay" className="transition-colors">Về KiPay</Link></li>
+                  <li><Link to="/bao-mat" className="transition-colors">Kiến trúc an toàn</Link></li>
+                  <li><Link to="/nhan-dien-thuong-hieu" className="transition-colors">Thương hiệu</Link></li>
+                  <li><Link to="/lien-he" className="transition-colors">Liên hệ</Link></li>
+                  <li><Link to="/so-do-trang" className="transition-colors">Sơ đồ trang</Link></li>
                 </ul>
               </div>
             </div>
@@ -167,7 +167,7 @@ export function Layout({ children }: { children: ReactNode }) {
               href="https://github.com/kiyogo/kipay"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 font-mono hover:text-white"
+              className="inline-flex items-center gap-1 font-mono"
             >
               github.com/kiyogo/kipay
               <ArrowUpRight className="h-3.5 w-3.5" />

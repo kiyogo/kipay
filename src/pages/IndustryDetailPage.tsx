@@ -250,7 +250,7 @@ export function IndustryDetailPage() {
               <div className="flex items-center gap-4">
                 <Link
                   to={`/vietqr?bank=${primaryBank.code}`}
-                  className="inline-flex items-center gap-1 font-semibold text-[#1456C6] hover:text-[#F26522]"
+                  className="inline-flex items-center gap-1 font-semibold text-[#1456C6]"
                 >
                   Tùy chỉnh mã thanh toán <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
