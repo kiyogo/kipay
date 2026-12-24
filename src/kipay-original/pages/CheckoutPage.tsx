@@ -27,7 +27,7 @@ import { LanguageSwitcher } from '../components/LanguageSwitcher';
 import { PrintableReceipt } from '../components/PrintableReceipt';
 import { QrCodeSvg } from '../components/QrCodeSvg';
 import { StatusBadge } from '../components/StatusBadge';
-import { apiRequest, formatDateTime } from '../lib/api';
+import { apiRequest, formatDateTime, resetDemoSession } from '../lib/api';
 import { useI18n } from '../lib/i18n';
 import { VIETNAM_ALL_BANKS } from '../lib/vietnam-banks';
 
@@ -885,9 +885,23 @@ export function CheckoutPage({ demoToken }: { demoToken?: string } = {}) {
                     </div>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'center', gap: 12, flexWrap: 'wrap' }}>
-                    {session.returnUrl && (
+                    {demoToken ? (
+                      <button
+                        type="button"
+                        className="kp-btn kp-btn-accent"
+                        onClick={() => {
+                          resetDemoSession(demoToken);
+                          setStep('select');
+                          setError('');
+                          setCopiedField('');
+                          fetchSession();
+                        }}
+                      >
+                        {t('Quay lại', 'Back')}
+                      </button>
+                    ) : session.returnUrl ? (
                       <a href={session.returnUrl} className="kp-btn kp-btn-accent">{t('Quay về cửa hàng', 'Return to Store')}</a>
-                    )}
+                    ) : null}
                     <button type="button" className="kp-btn kp-btn-outline" onClick={() => window.print()}>
                       {t('In biên nhận', 'Print')}
                     </button>

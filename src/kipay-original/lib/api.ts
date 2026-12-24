@@ -164,6 +164,10 @@ function getOrCreateSession(token: string) {
   return structuredClone(s);
 }
 
+export function resetDemoSession(token: string) {
+  sessions.delete(token);
+}
+
 export async function apiRequest<T = any>(
   url: string,
   options?: { method?: string; body?: unknown; skipAuth?: boolean },
