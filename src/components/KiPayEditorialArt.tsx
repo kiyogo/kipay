@@ -464,14 +464,9 @@ export function BankMarqueeWall78() {
   return (
     <section className="bg-white py-16 lg:py-22">
       <div className="mx-auto flex max-w-[1380px] flex-col justify-between gap-3 px-5 sm:flex-row sm:items-end sm:px-8">
-        <div>
-          <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0B1F3A] sm:text-3xl lg:text-[38px]">
-            Hỗ trợ {REAL_BANKS.length} ngân hàng Việt Nam
-          </h2>
-          <p className="mt-2 max-w-xl text-sm text-[#4A5568]">
-            Hoạt động theo chuẩn VietQR và chuyển nhanh NAPAS 247 trên danh sách ngân hàng tại Việt Nam.
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold tracking-[-0.025em] text-[#0B1F3A] sm:text-3xl lg:text-[38px]">
+          Hỗ trợ {REAL_BANKS.length} ngân hàng Việt Nam
+        </h2>
         <Link
           to="/ngan-hang"
           className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6] hover:text-[#F26522]"
