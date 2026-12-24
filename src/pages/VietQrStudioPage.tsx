@@ -23,6 +23,11 @@ const formatVnd = (n: number) => new Intl.NumberFormat('vi-VN').format(n) + '\u0
 export function VietQrStudioPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCode = searchParams.get('bank')?.toUpperCase();
+  const initialAmountParam = Number(searchParams.get('amount'));
+  const initialAmount =
+    Number.isFinite(initialAmountParam) && initialAmountParam >= 1000 && initialAmountParam <= 500000000
+      ? initialAmountParam
+      : 200000;
 
   const [bank, setBank] = useState<RealBank>(
     () =>
@@ -32,7 +37,7 @@ export function VietQrStudioPage() {
   );
   const [accountNo, setAccountNo] = useState('0000000000');
   const [accountName, setAccountName] = useState('KIPAY DEMO');
-  const [amount, setAmount] = useState(200000);
+  const [amount, setAmount] = useState(initialAmount);
   const [addInfo, setAddInfo] = useState('KIPAY DEMO');
   const [template, setTemplate] = useState<QrTemplate>('compact2');
   const [backdrop, setBackdrop] = useState<StageBackdrop>('cafe');

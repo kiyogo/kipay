@@ -120,6 +120,19 @@ export function CheckoutFloatingStage() {
   const [copied, setCopied] = useState(false);
   const [telco, setTelco] = useState<'Viettel' | 'VinaPhone' | 'MobiFone'>('Viettel');
   const [napasBank, setNapasBank] = useState<string>('Vietcombank');
+  const [walletBalance, setWalletBalance] = useState<number>(500000);
+  const [secondsLeft, setSecondsLeft] = useState<number>(14 * 60 + 55);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => (prev > 1 ? prev - 1 : 14 * 60 + 55));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+  const ss = String(secondsLeft % 60).padStart(2, '0');
+  const formattedWallet = `${walletBalance.toLocaleString('vi-VN')} đ`;
 
   const store = DEMO_STORES.find((s) => s.id === storeId) ?? DEMO_STORES[0];
   const qrSrc = `https://img.vietqr.io/image/${store.bankBin}-0000000000-compact2.png?amount=${store.amount}&addInfo=${encodeURIComponent(store.transferNote)}&accountName=${encodeURIComponent(store.accountName)}`;
@@ -128,6 +141,7 @@ export function CheckoutFloatingStage() {
     setStoreId(id);
     setStep('select');
     setCopied(false);
+    setSecondsLeft(14 * 60 + 55);
   };
 
   const copyNote = () => {
@@ -136,8 +150,11 @@ export function CheckoutFloatingStage() {
     window.setTimeout(() => setCopied(false), 1600);
   };
 
-  const completeDemo = (via: string) => {
+  const completeDemo = (via: string, deductWallet = false) => {
     setPaidVia(via);
+    if (deductWallet) {
+      setWalletBalance((prev) => (prev >= store.amount ? prev - store.amount : 500000));
+    }
     setStep('paid');
   };
 
@@ -188,15 +205,15 @@ export function CheckoutFloatingStage() {
           className="pointer-events-none absolute -bottom-4 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[16px] bg-[#1456C6]/75 sm:block"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.08] p-2.5 sm:p-3.5">
+        <div className="kipay-glass-rim relative z-10 overflow-hidden rounded-[28px] p-2.5 sm:p-3.5">
           <div className="overflow-hidden rounded-[18px] bg-[#F4F6FA] text-[#0B1F3A]">
           {/* Authentic KiPay Checkout Header */}
           <div className="flex items-center justify-between bg-white px-5 py-3.5 sm:px-7">
             <img src="/logos/kipay-logo.svg" alt="KiPay" width={88} height={26} className="h-6 w-auto" />
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-3 py-1.5 text-xs font-bold text-[#0B1F3A]">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F5FB] px-3 py-1.5 font-mono text-xs font-bold text-[#0B1F3A] transition-all duration-400">
                 <Wallet className="h-3.5 w-3.5 text-[#1456C6]" />
-                500.000 đ
+                {formattedWallet}
               </span>
               <span
                 aria-label="Tiếng Việt"
@@ -235,8 +252,8 @@ export function CheckoutFloatingStage() {
                     </span>
                     <span className="text-sm font-extrabold text-white">{store.label}</span>
                   </div>
-                  <span className="rounded-lg bg-[#0B1F3A]/60 px-2 py-1 font-mono text-xs font-bold text-white">
-                    14:55
+                  <span className="rounded-lg bg-[#0B1F3A]/60 px-2 py-1 font-mono text-xs font-bold text-white tabular-nums">
+                    {mm}:{ss}
                   </span>
                 </div>
               </div>
@@ -316,8 +333,8 @@ export function CheckoutFloatingStage() {
                       </span>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-[15px] font-bold text-[#0B1F3A]">Ví KIPAY</span>
-                        <span className="rounded-full bg-[#EAFAF3] px-2.5 py-0.5 text-xs font-bold text-[#0A6847]">
-                          500.000 đ
+                        <span className="rounded-full bg-[#EAFAF3] px-2.5 py-0.5 font-mono text-xs font-bold text-[#0A6847]">
+                          {formattedWallet}
                         </span>
                       </div>
                     </div>
@@ -436,14 +453,14 @@ export function CheckoutFloatingStage() {
                       </span>
                       <div>
                         <p className="text-sm font-bold text-[#0B1F3A]">Ví KIPAY</p>
-                        <p className="text-xs text-[#0A6847]">Số dư mẫu 500.000 đ</p>
+                        <p className="text-xs text-[#0A6847]">Số dư mẫu {formattedWallet}</p>
                       </div>
                     </div>
                     <strong className="text-base font-extrabold text-[#0B1F3A]">{store.amountText}</strong>
                   </div>
                   <button
                     type="button"
-                    onClick={() => completeDemo('Ví KIPAY')}
+                    onClick={() => completeDemo('Ví KIPAY', true)}
                     className="kipay-btn kipay-btn-blue mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
                   >
                     Thử thanh toán bằng Ví KIPAY
@@ -527,8 +544,20 @@ export function CheckoutFloatingStage() {
 
               {step === 'paid' && (
                 <div className="rounded-[22px] bg-white p-6 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAFAF3] text-[#0A6847]">
-                    <Check className="h-8 w-8" />
+                  <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
+                    <span aria-hidden="true" className="animate-pop-ring absolute inset-0 rounded-full bg-[#0A6847]/20" />
+                    <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#EAFAF3] text-[#0A6847]">
+                      <svg viewBox="0 0 36 36" className="h-9 w-9" fill="none" aria-hidden="true">
+                        <path
+                          d="M9 18.5L15.2 24.5L27 12.5"
+                          stroke="currentColor"
+                          strokeWidth="3.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="animate-check-draw"
+                        />
+                      </svg>
+                    </div>
                   </div>
                   <p className="mt-4 text-xl font-extrabold text-[#0B1F3A]">Thanh toán thành công</p>
                   <p className="mt-1 text-2xl font-extrabold text-[#0A6847]">{store.amountText}</p>
@@ -631,7 +660,7 @@ export function ApiFloatingStage() {
           className="pointer-events-none absolute -bottom-4 left-8 hidden h-16 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522]/80 sm:block"
         />
 
-        <div className="relative z-10 overflow-hidden rounded-[26px] bg-white/[0.07] p-2.5 sm:p-4">
+        <div className="kipay-glass-rim relative z-10 overflow-hidden rounded-[28px] p-2.5 sm:p-4">
           <div key={current.id} className="animate-stage-swap overflow-hidden rounded-[18px] bg-white">
             <RealPhoto
               id={current.photo}

@@ -348,6 +348,72 @@
   }
 }
 
+@keyframes kipay-check-draw {
+  0% {
+    stroke-dashoffset: 48;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kipay-pop-ring {
+  0% {
+    opacity: 0.55;
+    transform: scale(0.75);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: kipay-check-draw 620ms var(--ease-liquid) 140ms forwards;
+}
+
+.animate-pop-ring {
+  animation: kipay-pop-ring 820ms var(--ease-liquid) 80ms forwards;
+}
+
+/* Frosted crystal glass rim over vibrant KiPay slant shapes */
+.kipay-glass-rim {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+
+/* Cursor-reactive studio spotlight on dark showcase sections */
+.kipay-dark-spotlight {
+  position: relative;
+}
+
+.kipay-dark-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-silk);
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(242, 101, 34, 0.13),
+    rgba(20, 86, 198, 0.08) 42%,
+    transparent 72%
+  );
+}
+
+.kipay-dark-spotlight:hover::before {
+  opacity: 1;
+}
+
 .animate-hero-in {
   animation: kipay-hero-in 760ms var(--ease-liquid) both;
 }

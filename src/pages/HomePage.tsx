@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
@@ -18,7 +18,14 @@ import { SeoHead } from '../components/SeoHead';
 import { FEATURED_BANKS, REAL_PLATFORMS } from '../data/realEcosystem';
 
 const LIVE_BANKS = FEATURED_BANKS.slice(0, 6);
+const LIVE_AMOUNTS = [50000, 200000, 500000];
 const INTEGRATIONS_PREVIEW = REAL_PLATFORMS.slice(0, 10);
+
+function handleDarkSpotlightMove(e: ReactPointerEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(0)}px`);
+  e.currentTarget.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(0)}px`);
+}
 
 const STORE_SCENES: {
   variant: 'cafe' | 'restaurant' | 'fashion';
@@ -71,10 +78,11 @@ const QUICK_FAQS = [
 
 export function HomePage() {
   const [selectedBankCode, setSelectedBankCode] = useState(LIVE_BANKS[0]?.code ?? 'VCB');
+  const [selectedAmount, setSelectedAmount] = useState<number>(200000);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const currentBank = LIVE_BANKS.find((b) => b.code === selectedBankCode) ?? LIVE_BANKS[0];
-  const liveQrUrl = `https://img.vietqr.io/image/${currentBank.bin}-0000000000-compact2.png?amount=200000&addInfo=KIPAY&accountName=KIPAY`;
+  const liveQrUrl = `https://img.vietqr.io/image/${currentBank.bin}-0000000000-compact2.png?amount=${selectedAmount}&addInfo=KIPAY&accountName=KIPAY`;
 
   return (
     <div className="bg-white">
@@ -123,7 +131,10 @@ export function HomePage() {
       </section>
 
       {/* 5. ESPRESSO BROWN DARK STAGE + LIVE CLICKABLE MULTI-METHOD CHECKOUT */}
-      <section className="relative overflow-x-clip bg-[#1F1611] py-24 text-white lg:py-32">
+      <section
+        onPointerMove={handleDarkSpotlightMove}
+        className="kipay-dark-spotlight relative overflow-x-clip bg-[#1F1611] py-24 text-white lg:py-32"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(640px_520px_at_82%_26%,rgba(20,86,198,0.22),transparent_64%),radial-gradient(540px_440px_at_16%_80%,rgba(242,101,34,0.18),transparent_64%)]"
@@ -338,8 +349,29 @@ export function HomePage() {
                 })}
               </div>
 
-              <div className="mt-8 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-                <div key={currentBank.code} className="animate-stage-swap w-48 shrink-0 overflow-hidden rounded-2xl bg-[#F4EAE0] p-3">
+              {/* Quick Live Amount Switcher */}
+              <div className="mt-5 flex flex-wrap items-center gap-2">
+                {LIVE_AMOUNTS.map((amt) => {
+                  const active = amt === selectedAmount;
+                  return (
+                    <button
+                      key={amt}
+                      type="button"
+                      onClick={() => setSelectedAmount(amt)}
+                      className={`kipay-btn-soft cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold ${
+                        active
+                          ? 'bg-[#0B1F3A] text-white'
+                          : 'bg-[#F4EAE0] text-[#3A271D] hover:bg-[#E7D7C4]'
+                      }`}
+                    >
+                      {amt.toLocaleString('vi-VN')} đ
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="mt-7 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+                <div key={`${currentBank.code}-${selectedAmount}`} className="animate-stage-swap w-48 shrink-0 overflow-hidden rounded-2xl bg-[#F4EAE0] p-3">
                   <img
                     src={liveQrUrl}
                     alt={`Mã thanh toán mẫu ${currentBank.shortName}`}
@@ -352,9 +384,12 @@ export function HomePage() {
 
                 <div>
                   <p className="text-2xl font-bold text-[#0B1F3A]">{currentBank.shortName}</p>
+                  <p className="mt-1 font-mono text-sm font-semibold text-[#1456C6]">
+                    {selectedAmount.toLocaleString('vi-VN')} đ
+                  </p>
                   <div className="mt-5">
                     <Link
-                      to={`/vietqr?bank=${currentBank.code}`}
+                      to={`/vietqr?bank=${currentBank.code}&amount=${selectedAmount}`}
                       className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
                     >
                       Tùy chỉnh mã của bạn
@@ -369,7 +404,10 @@ export function HomePage() {
       </section>
 
       {/* 10. DEEP LOGO NAVY INTERACTIVE API & MERCHANT CONSOLE */}
-      <section className="relative overflow-x-clip bg-[#0B1F3A] py-24 text-white lg:py-32">
+      <section
+        onPointerMove={handleDarkSpotlightMove}
+        className="kipay-dark-spotlight relative overflow-x-clip bg-[#0B1F3A] py-24 text-white lg:py-32"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(660px_520px_at_22%_30%,rgba(20,86,198,0.34),transparent_64%),radial-gradient(560px_460px_at_84%_76%,rgba(242,101,34,0.18),transparent_64%)]"

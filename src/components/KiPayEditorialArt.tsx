@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { RealPhoto } from './RealPhoto';
@@ -249,9 +249,34 @@ export function KiPayArtisticHero() {
  */
 export function KiPayQrGatewayFeature() {
   const isSm = useMinWidth(640);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [parallax, setParallax] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 900;
+      const progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
+      setParallax(progress);
+    };
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
-    <section className="overflow-x-clip bg-white py-20 lg:py-26">
+    <section ref={sectionRef} className="overflow-x-clip bg-white py-20 lg:py-26">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <Reveal direction="left" className="min-w-0 lg:col-span-5">
@@ -282,9 +307,21 @@ export function KiPayQrGatewayFeature() {
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
-              <path d="M96 86H696L636 238H36L96 86Z" fill="#F1F5FB" />
-              <path d="M138 156H676L634 260H96L138 156Z" fill="#1456C6" />
-              <path d="M92 288H630L588 392H50L92 288Z" fill="#F26522" />
+              <path
+                d="M96 86H696L636 238H36L96 86Z"
+                fill="#F1F5FB"
+                style={{ transform: `translate3d(${(parallax * -10).toFixed(1)}px, 0, 0)` }}
+              />
+              <path
+                d="M138 156H676L634 260H96L138 156Z"
+                fill="#1456C6"
+                style={{ transform: `translate3d(${(parallax * 22).toFixed(1)}px, 0, 0)` }}
+              />
+              <path
+                d="M92 288H630L588 392H50L92 288Z"
+                fill="#F26522"
+                style={{ transform: `translate3d(${(parallax * -22).toFixed(1)}px, 0, 0)` }}
+              />
             </svg>
 
             <div className="relative z-10 flex items-center justify-center gap-6 sm:gap-8">
