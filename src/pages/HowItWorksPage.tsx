@@ -60,7 +60,7 @@ export function HowItWorksPage() {
         </p>
 
         {/* Visual A2A Bank Logos Strip */}
-        <div className="mt-10 flex flex-wrap items-center gap-5 rounded-3xl bg-[#F6F4EF] px-6 py-5">
+        <div className="mt-10 flex flex-wrap items-center gap-5 rounded-[6px] bg-[#F6F4EF] px-6 py-5">
           <img src="/logos/banks/mb.png" alt="MB Bank" width={70} height={26} className="h-7 w-auto object-contain" />
           <ArrowRight className="h-4 w-4 text-[#E8432E]" />
           <img src="/logos/napas247-official.svg" alt="NAPAS 247" width={88} height={18} className="h-4 w-auto" />
@@ -74,7 +74,7 @@ export function HowItWorksPage() {
         {FLOW_STAGES.map((stage, i) => (
           <div key={stage.step} className="grid items-center gap-10 lg:grid-cols-12">
             <div className={`min-w-0 lg:col-span-6 ${i % 2 === 1 ? 'lg:order-2' : ''}`}>
-              <div className="overflow-hidden rounded-[32px]">
+              <div className="overflow-hidden rounded-[6px]">
                 <RealPhoto
                   id={stage.photo}
                   alt={stage.alt}
@@ -100,7 +100,7 @@ export function HowItWorksPage() {
       <section className="mx-auto mt-20 max-w-5xl px-5 text-center sm:px-8">
         <Link
           to="/vietqr"
-          className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+          className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
         >
           Tự tạo thử một mã VietQR thật
           <ArrowRight className="h-4 w-4" />

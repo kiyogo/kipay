@@ -152,13 +152,13 @@ export function DocsPage() {
                 client.
               </p>
 
-              <div className="mt-5 overflow-hidden rounded-3xl bg-[#111318] p-5 text-[#E5E7EB]">
+              <div className="mt-5 overflow-hidden rounded-[6px] bg-[#111318] p-5 text-[#E5E7EB]">
                 <div className="flex items-center justify-between gap-2 pb-3 font-mono text-[11px] text-[#949AA7]">
                   <span>QUICK LINK SPEC</span>
                   <button
                     type="button"
                     onClick={() => copyText('url', vietqrTemplateUrl)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-white hover:bg-white/20"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-white/10 px-3 py-1 text-white hover:bg-white/20"
                   >
                     {copiedId === 'url' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copiedId === 'url' ? 'Đã chép' : 'Copy'}
@@ -186,13 +186,13 @@ export function DocsPage() {
                 </a>
               </div>
 
-              <div className="mt-5 overflow-hidden rounded-3xl bg-[#111318] p-5 text-[#E5E7EB]">
+              <div className="mt-5 overflow-hidden rounded-[6px] bg-[#111318] p-5 text-[#E5E7EB]">
                 <div className="flex items-center justify-between pb-3 font-mono text-[11px] text-[#949AA7]">
                   <span>RESPONSE JSON (MẪU THỰC TẾ)</span>
                   <button
                     type="button"
                     onClick={() => copyText('banks', BANK_API_SAMPLE)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-white hover:bg-white/20"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-white/10 px-3 py-1 text-white hover:bg-white/20"
                   >
                     {copiedId === 'banks' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copiedId === 'banks' ? 'Đã chép' : 'Copy'}
@@ -214,7 +214,7 @@ export function DocsPage() {
                 timing attack khi tiếp nhận Webhook thanh toán.
               </p>
 
-              <div className="mt-5 overflow-hidden rounded-3xl bg-[#111318] text-[#E5E7EB]">
+              <div className="mt-5 overflow-hidden rounded-[6px] bg-[#111318] text-[#E5E7EB]">
                 <div className="flex flex-wrap items-center justify-between gap-2 bg-white/[0.04] px-5 py-3.5">
                   <div className="flex flex-wrap items-center gap-2">
                     {(Object.keys(HMAC_SNIPPETS) as LangKey[]).map((key) => (
@@ -222,7 +222,7 @@ export function DocsPage() {
                         key={key}
                         type="button"
                         onClick={() => setLang(key)}
-                        className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`inline-flex cursor-pointer items-center gap-2 rounded-[6px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                           lang === key
                             ? 'bg-white text-[#111318]'
                             : 'text-[#A2A8B4] hover:bg-white/10 hover:text-white'
@@ -242,7 +242,7 @@ export function DocsPage() {
                   <button
                     type="button"
                     onClick={() => copyText('hmac', HMAC_SNIPPETS[lang].code)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-mono text-[11px] text-white hover:bg-white/20"
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-white/10 px-3 py-1 font-mono text-[11px] text-white hover:bg-white/20"
                   >
                     {copiedId === 'hmac' ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                     {copiedId === 'hmac' ? 'Đã chép' : 'Copy'}

@@ -33,7 +33,7 @@ export function KnowledgeHubPage() {
           to={`/kien-thuc/${lead.slug}`}
           className="group mt-12 grid items-center gap-10 lg:grid-cols-12"
         >
-          <div className="overflow-hidden rounded-[34px] lg:col-span-7">
+          <div className="overflow-hidden rounded-[6px] lg:col-span-7">
             <RealPhoto
               id={lead.photo}
               alt={lead.photoAlt}
@@ -62,7 +62,7 @@ export function KnowledgeHubPage() {
         <div className="mt-20 grid gap-10 md:grid-cols-3">
           {rest.map((article) => (
             <Link key={article.slug} to={`/kien-thuc/${article.slug}`} className="group block">
-              <div className="overflow-hidden rounded-[26px]">
+              <div className="overflow-hidden rounded-[6px]">
                 <RealPhoto
                   id={article.photo}
                   alt={article.photoAlt}
@@ -125,7 +125,7 @@ export function KnowledgeArticlePage() {
           {article.summary}
         </p>
 
-        <div className="mt-10 overflow-hidden rounded-[32px]">
+        <div className="mt-10 overflow-hidden rounded-[6px]">
           <RealPhoto
             id={article.photo}
             alt={article.photoAlt}
@@ -145,7 +145,7 @@ export function KnowledgeArticlePage() {
         </div>
 
         {/* Cited Sources */}
-        <div className="mt-12 rounded-3xl bg-[#F6F4EF] p-6">
+        <div className="mt-12 rounded-[6px] bg-[#F6F4EF] p-6">
           <p className="font-mono text-xs uppercase tracking-wider text-[#6E7583]">
             Nguồn tham chiếu công khai
           </p>
@@ -173,7 +173,7 @@ export function KnowledgeArticlePage() {
               <Link
                 key={item.slug}
                 to={`/kien-thuc/${item.slug}`}
-                className="rounded-2xl bg-[#FAF9F6] p-5 transition-colors hover:bg-[#F3EFE6]"
+                className="rounded-[6px] bg-[#FAF9F6] p-5 transition-colors hover:bg-[#F3EFE6]"
               >
                 <p className="text-sm font-bold text-[#111318]">{item.title}</p>
                 <p className="mt-2 font-mono text-[11px] text-[#6E7583]">{item.readTime}</p>
@@ -215,7 +215,7 @@ export function FaqPage() {
           {FAQ_LIST.map((item, idx) => {
             const open = openIdx === idx;
             return (
-              <div key={item.q} className="rounded-3xl bg-[#F6F4EF] px-6 py-5">
+              <div key={item.q} className="rounded-[6px] bg-[#F6F4EF] px-6 py-5">
                 <button
                   type="button"
                   aria-expanded={open}
@@ -240,7 +240,7 @@ export function FaqPage() {
         <div className="mt-12 flex flex-wrap items-center gap-4">
           <Link
             to="/lien-he"
-            className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E8432E]"
+            className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E8432E]"
           >
             Đặt câu hỏi qua GitHub <ArrowRight className="h-4 w-4" />
           </Link>

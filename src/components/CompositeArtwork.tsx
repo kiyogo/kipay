@@ -11,10 +11,10 @@ export function HeroComposite() {
     <div className="relative mx-auto max-w-2xl lg:max-w-none lg:-mr-10">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-6 -z-10 rounded-[48px] bg-[radial-gradient(circle_at_75%_25%,rgba(232,67,46,0.14),rgba(246,244,239,0.7)_48%,transparent_75%)]"
+        className="pointer-events-none absolute -inset-6 -z-10 rounded-[6px] bg-[radial-gradient(circle_at_75%_25%,rgba(232,67,46,0.14),rgba(246,244,239,0.7)_48%,transparent_75%)]"
       />
 
-      <div className="relative overflow-hidden rounded-[34px]">
+      <div className="relative overflow-hidden rounded-[6px]">
         <RealPhoto
           id="art-hero-iphone-vietqr"
           alt="Tay cầm iPhone hiển thị mã thanh toán VietQR"
@@ -25,25 +25,25 @@ export function HeroComposite() {
       </div>
 
       {/* Real official VietQR tilted naturally breaking lower-left edge */}
-      <div className="relative z-10 -mt-20 ml-3 w-44 -rotate-3 rounded-2xl bg-white p-2.5 sm:absolute sm:-bottom-10 sm:left-5 sm:mt-0 sm:ml-0 sm:w-48 lg:-bottom-12 lg:-left-10 lg:w-52">
+      <div className="relative z-10 -mt-20 ml-3 w-44 -rotate-3 rounded-[6px] bg-white p-2.5 sm:absolute sm:-bottom-10 sm:left-5 sm:mt-0 sm:ml-0 sm:w-48 lg:-bottom-12 lg:-left-10 lg:w-52">
         <img
           src="/images/vietqr-official-sample.svg"
           alt="Mã VietQR chuẩn NAPAS 247"
           width={540}
           height={640}
-          className="h-auto w-full rounded-xl"
+          className="h-auto w-full rounded-[6px]"
         />
       </div>
 
       {/* Real bank logos floating clean top-right */}
-      <div className="hidden items-center gap-4 rounded-full bg-white/95 px-5 py-3 sm:absolute sm:-top-6 sm:right-6 sm:flex">
+      <div className="hidden items-center gap-4 rounded-[6px] bg-white/95 px-5 py-3 sm:absolute sm:-top-6 sm:right-6 sm:flex">
         <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={64} height={24} className="h-6 w-auto object-contain" />
         <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={24} className="h-6 w-auto object-contain" />
         <img src="/logos/banks-opt/acb.webp" alt="ACB" width={64} height={24} className="h-6 w-auto object-contain" />
       </div>
 
       {/* Real coffee bar inset breaking lower-right edge */}
-      <div className="hidden overflow-hidden rounded-2xl ring-4 ring-white md:absolute md:-right-4 md:-bottom-9 md:block md:w-44">
+      <div className="hidden overflow-hidden rounded-[6px] ring-4 ring-white md:absolute md:-right-4 md:-bottom-9 md:block md:w-44">
         <RealPhoto
           id="photo-barista-pour"
           alt="Phục vụ cà phê tại quầy"
@@ -57,7 +57,7 @@ export function HeroComposite() {
 
 export function SaigonCafeComposite() {
   return (
-    <div className="overflow-hidden rounded-[32px]">
+    <div className="overflow-hidden rounded-[6px]">
       <RealPhoto
         id="art-vn-cafe-counter"
         alt="Quầy pha chế quán cà phê hiện đại tại Việt Nam"
@@ -71,7 +71,7 @@ export function SaigonCafeComposite() {
 export function WarehouseCommerceComposite() {
   return (
     <div className="relative pb-10 sm:pl-8">
-      <div className="overflow-hidden rounded-[34px]">
+      <div className="overflow-hidden rounded-[6px]">
         <RealPhoto
           id="photo-packaging"
           alt="Kho vận và xử lý đơn thương mại điện tử"
@@ -80,20 +80,20 @@ export function WarehouseCommerceComposite() {
         />
       </div>
 
-      <div className="absolute bottom-2 left-0 flex items-center gap-4 rounded-2xl bg-white/95 px-5 py-3.5">
+      <div className="absolute bottom-2 left-0 flex items-center gap-4 rounded-[6px] bg-white/95 px-5 py-3.5">
         <img src="/logos/integrations/woocommerce.svg" alt="WooCommerce" width={28} height={28} className="h-7 w-7 object-contain" />
         <img src="/logos/integrations/shopify.svg" alt="Shopify" width={28} height={28} className="h-7 w-7 object-contain" />
         <img src="/logos/integrations/wordpress.svg" alt="WordPress" width={28} height={28} className="h-7 w-7 object-contain" />
         <img src="/logos/integrations/googlesheets.svg" alt="Google Sheets" width={24} height={24} className="h-6 w-6 object-contain" />
       </div>
 
-      <div className="hidden w-28 rotate-3 rounded-2xl bg-white p-1.5 sm:absolute sm:-top-5 sm:right-5 sm:block">
+      <div className="hidden w-28 rotate-3 rounded-[6px] bg-white p-1.5 sm:absolute sm:-top-5 sm:right-5 sm:block">
         <img
           src="/images/vietqr-official-sample.svg"
           alt="VietQR mẫu"
           width={540}
           height={640}
-          className="h-auto w-full rounded-xl"
+          className="h-auto w-full rounded-[6px]"
         />
       </div>
     </div>
@@ -103,7 +103,7 @@ export function WarehouseCommerceComposite() {
 export function DeveloperFlowComposite() {
   return (
     <div className="relative pb-8 sm:pr-6">
-      <div className="overflow-hidden rounded-[34px]">
+      <div className="overflow-hidden rounded-[6px]">
         <RealPhoto
           id="photo-code-laptop"
           alt="Lập trình viên tích hợp API thanh toán"
@@ -112,7 +112,7 @@ export function DeveloperFlowComposite() {
         />
       </div>
 
-      <div className="absolute right-0 bottom-0 flex flex-wrap items-center gap-3.5 rounded-2xl bg-[#111318]/95 px-5 py-3.5">
+      <div className="absolute right-0 bottom-0 flex flex-wrap items-center gap-3.5 rounded-[6px] bg-[#111318]/95 px-5 py-3.5">
         <img src="/logos/integrations/nodedotjs.svg" alt="Node.js" width={24} height={24} className="h-6 w-6 object-contain" />
         <img src="/logos/integrations/php.svg" alt="PHP" width={24} height={24} className="h-6 w-6 object-contain" />
         <img src="/logos/integrations/python.svg" alt="Python" width={24} height={24} className="h-6 w-6 object-contain" />
@@ -127,7 +127,7 @@ export function DeveloperFlowComposite() {
 export function BankingSecurityComposite() {
   return (
     <div className="relative pb-12 sm:pr-10">
-      <div className="relative overflow-hidden rounded-[36px]">
+      <div className="relative overflow-hidden rounded-[6px]">
         <RealPhoto
           id="photo-arch-glass"
           alt="Kiến trúc tháp tài chính ngân hàng"
@@ -156,7 +156,7 @@ export function BankingSecurityComposite() {
         </div>
       </div>
 
-      <div className="hidden w-52 overflow-hidden rounded-2xl ring-4 ring-white sm:absolute sm:right-0 sm:bottom-0 sm:block">
+      <div className="hidden w-52 overflow-hidden rounded-[6px] ring-4 ring-white sm:absolute sm:right-0 sm:bottom-0 sm:block">
         <RealPhoto
           id="photo-office"
           alt="Hạ tầng vận hành tối giản"

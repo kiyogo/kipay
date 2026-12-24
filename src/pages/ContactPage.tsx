@@ -30,7 +30,7 @@ export function ContactPage() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-14 lg:grid-cols-12">
           <div className="relative min-w-0 pb-10 lg:col-span-6">
-            <div className="overflow-hidden rounded-[36px]">
+            <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
                 id="photo-studio-desk"
                 alt="Không gian làm việc KiPay"
@@ -39,7 +39,7 @@ export function ContactPage() {
                 className="aspect-[4/3] w-full object-cover"
               />
             </div>
-            <div className="hidden w-56 overflow-hidden rounded-2xl ring-4 ring-white sm:absolute sm:right-4 sm:bottom-0 sm:block">
+            <div className="hidden w-56 overflow-hidden rounded-[6px] ring-4 ring-white sm:absolute sm:right-4 sm:bottom-0 sm:block">
               <RealPhoto
                 id="photo-saigon-skyline"
                 alt="Sài Gòn, Việt Nam"
@@ -80,7 +80,7 @@ export function ContactPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ví dụ: Đề xuất bổ sung nội dung cho kipay.vn"
-                  className="mt-2 w-full rounded-2xl bg-[#F6F4EF] px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
+                  className="mt-2 w-full rounded-[6px] bg-[#F6F4EF] px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
                 />
               </div>
 
@@ -95,13 +95,13 @@ export function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Mô tả ngắn gọn nhu cầu hoặc góp ý của bạn..."
-                  className="mt-2 w-full rounded-2xl bg-[#F6F4EF] px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
+                  className="mt-2 w-full rounded-[6px] bg-[#F6F4EF] px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
                 />
               </div>
 
               <button
                 type="submit"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
               >
                 <Send className="h-4 w-4" />
                 Mở GitHub Issue gửi góp ý

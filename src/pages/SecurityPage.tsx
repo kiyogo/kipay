@@ -35,7 +35,7 @@ export function SecurityPage() {
           </div>
         </div>
 
-        <div className="mt-20 rounded-[36px] bg-[#F6F4EF] p-8 sm:p-12">
+        <div className="mt-20 rounded-[6px] bg-[#F6F4EF] p-8 sm:p-12">
           <p className="font-mono text-xs uppercase tracking-widest text-[#4F5664]">
             Luồng thanh toán trực tiếp A2A
           </p>

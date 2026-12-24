@@ -102,7 +102,7 @@ export function VietQrStudioPage() {
                       key={item.code}
                       type="button"
                       onClick={() => handleSelectBank(item)}
-                      className={`flex cursor-pointer items-center justify-center rounded-2xl px-3 py-2.5 transition-all ${
+                      className={`flex cursor-pointer items-center justify-center rounded-[6px] px-3 py-2.5 transition-all ${
                         active
                           ? 'bg-white ring-2 ring-[#111318]'
                           : 'bg-white opacity-75 hover:opacity-100'
@@ -125,7 +125,7 @@ export function VietQrStudioPage() {
                   const found = REAL_BANKS.find((b) => b.code === e.target.value);
                   if (found) handleSelectBank(found);
                 }}
-                className="mt-3.5 w-full rounded-2xl bg-[#F6F4EF] px-4 py-3 text-sm font-medium text-[#111318] outline-none"
+                className="mt-3.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-3 text-sm font-medium text-[#111318] outline-none"
               >
                 {REAL_BANKS.map((b) => (
                   <option key={`${b.code}-${b.bin}`} value={b.code}>
@@ -150,7 +150,7 @@ export function VietQrStudioPage() {
                     key={key}
                     type="button"
                     onClick={() => setTemplate(key)}
-                    className={`cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-[6px] px-4 py-1.5 text-xs font-semibold transition-colors ${
                       template === key
                         ? 'bg-[#111318] text-white'
                         : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
@@ -170,7 +170,7 @@ export function VietQrStudioPage() {
                     key={val}
                     type="button"
                     onClick={() => setAmount(val)}
-                    className={`cursor-pointer rounded-full px-3 py-1.5 text-center font-mono text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-[6px] px-3 py-1.5 text-center font-mono text-xs font-semibold transition-colors ${
                       amount === val
                         ? 'bg-[#111318] text-white'
                         : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
@@ -192,7 +192,7 @@ export function VietQrStudioPage() {
                   type="text"
                   value={accountNo}
                   onChange={(e) => setAccountNo(e.target.value)}
-                  className="mt-1.5 w-full rounded-2xl bg-[#F6F4EF] px-4 py-2.5 font-mono text-sm text-[#111318] outline-none"
+                  className="mt-1.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-2.5 font-mono text-sm text-[#111318] outline-none"
                 />
               </div>
               <div>
@@ -204,7 +204,7 @@ export function VietQrStudioPage() {
                   type="text"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
-                  className="mt-1.5 w-full rounded-2xl bg-[#F6F4EF] px-4 py-2.5 text-sm text-[#111318] outline-none"
+                  className="mt-1.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-2.5 text-sm text-[#111318] outline-none"
                 />
               </div>
             </div>
@@ -219,7 +219,7 @@ export function VietQrStudioPage() {
                 maxLength={40}
                 value={addInfo}
                 onChange={(e) => setAddInfo(e.target.value)}
-                className="mt-1.5 w-full rounded-2xl bg-[#F6F4EF] px-4 py-2.5 font-mono text-sm text-[#111318] outline-none"
+                className="mt-1.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-2.5 font-mono text-sm text-[#111318] outline-none"
               />
             </div>
 
@@ -227,7 +227,7 @@ export function VietQrStudioPage() {
               <button
                 type="button"
                 onClick={handleCopyUrl}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1456C6] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#F26522]"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-[6px] bg-[#1456C6] px-6 py-3 text-xs font-semibold text-white transition-colors hover:bg-[#F26522]"
               >
                 {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                 {copied ? 'Đã sao chép liên kết mã QR' : 'Sao chép liên kết mã QR'}
@@ -246,7 +246,7 @@ export function VietQrStudioPage() {
                     key={item.key}
                     type="button"
                     onClick={() => setBackdrop(item.key)}
-                    className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-[6px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       backdrop === item.key
                         ? 'bg-[#111318] text-white'
                         : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
@@ -259,7 +259,7 @@ export function VietQrStudioPage() {
             </div>
 
             <div
-              className={`relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-[36px] p-6 sm:min-h-[560px] sm:p-12 ${
+              className={`relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-[6px] p-6 sm:min-h-[560px] sm:p-12 ${
                 activeStage.photo ? '' : 'bg-[#F6F4EF]'
               }`}
             >
@@ -279,18 +279,18 @@ export function VietQrStudioPage() {
                 </>
               )}
 
-              <div className="relative z-10 w-68 rounded-3xl bg-white p-3.5 sm:w-80">
+              <div className="relative z-10 w-68 rounded-[6px] bg-white p-3.5 sm:w-80">
                 <img
                   key={qrUrl}
                   src={qrUrl}
                   alt={`Mã VietQR thật của ${bank.shortName}`}
                   width={540}
                   height={640}
-                  className="h-auto w-full rounded-2xl bg-white"
+                  className="h-auto w-full rounded-[6px] bg-white"
                 />
               </div>
 
-              <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 rounded-full bg-white/95 px-4 py-2 sm:flex">
+              <div className="absolute bottom-5 left-5 z-10 hidden items-center gap-3 rounded-[6px] bg-white/95 px-4 py-2 sm:flex">
                 <img src={bank.logoPath} alt={bank.shortName} width={54} height={20} className="h-5 w-auto object-contain" />
                 <span className="font-mono text-[11px] font-semibold text-[#111318]">
                   BIN {bank.bin}

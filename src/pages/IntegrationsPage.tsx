@@ -76,7 +76,7 @@ export function IntegrationsPage() {
               key={g.key}
               type="button"
               onClick={() => setGroup(g.key)}
-              className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+              className={`cursor-pointer rounded-[6px] px-4 py-2 text-xs font-semibold transition-colors ${
                 group === g.key
                   ? 'bg-[#111318] text-white'
                   : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
@@ -94,7 +94,7 @@ export function IntegrationsPage() {
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-start justify-between gap-4 rounded-3xl bg-[#FAF9F6] p-6 transition-colors hover:bg-[#F3EFE6]"
+              className="group flex items-start justify-between gap-4 rounded-[6px] bg-[#FAF9F6] p-6 transition-colors hover:bg-[#F3EFE6]"
             >
               <div className="flex items-start gap-4">
                 <img

@@ -43,11 +43,11 @@ export function BrandIdentityPage() {
 
         {/* Light & Dark Logo Specimens */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
-          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[32px] bg-[#F5EFE7] p-10">
+          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[6px] bg-[#F5EFE7] p-10">
             <KiPayLogo size="lg" />
             <p className="mt-6 text-xs text-[#4A5568]">Logo chính thức trên nền sáng</p>
           </div>
-          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[32px] bg-[#0B1F3A] p-10">
+          <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[6px] bg-[#0B1F3A] p-10">
             <KiPayLogo dark size="lg" />
             <p className="mt-6 text-xs text-white/70">Logo chính thức trên nền tối</p>
           </div>
@@ -57,7 +57,7 @@ export function BrandIdentityPage() {
           <a
             href="/logos/kipay-logo.svg"
             download="kipay-logo.svg"
-            className="inline-flex items-center gap-2 rounded-full bg-[#1456C6] px-6 py-3 text-xs font-semibold text-white hover:bg-[#F26522]"
+            className="inline-flex items-center gap-2 rounded-[6px] bg-[#1456C6] px-6 py-3 text-xs font-semibold text-white hover:bg-[#F26522]"
           >
             <Download className="h-3.5 w-3.5" />
             Tải logo chính thức (kipay-logo.svg)
@@ -73,7 +73,7 @@ export function BrandIdentityPage() {
                 key={c.hex}
                 type="button"
                 onClick={() => copyHex(c.hex)}
-                className="group flex cursor-pointer flex-col justify-between rounded-3xl p-6 text-left transition-opacity hover:opacity-92"
+                className="group flex cursor-pointer flex-col justify-between rounded-[6px] p-6 text-left transition-opacity hover:opacity-92"
                 style={{ backgroundColor: c.hex, color: c.darkText ? '#111318' : '#FFFFFF' }}
               >
                 <div className="flex items-center justify-between">
@@ -120,7 +120,7 @@ export function BrandIdentityPage() {
           </div>
 
           <div className="lg:col-span-6">
-            <div className="overflow-hidden rounded-[32px]">
+            <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
                 id="photo-saigon-skyline"
                 alt="Phong cách nhiếp ảnh thực tế Việt Nam của KiPay"

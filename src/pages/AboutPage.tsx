@@ -56,7 +56,7 @@ export function AboutPage() {
       />
 
       <section className="mx-auto max-w-7xl px-5 pt-8 sm:px-8">
-        <div className="relative overflow-hidden rounded-[40px]">
+        <div className="relative overflow-hidden rounded-[6px]">
           <RealPhoto
             id="photo-saigon-skyline"
             alt="Thành phố Hồ Chí Minh lúc hoàng hôn"
@@ -105,7 +105,7 @@ export function AboutPage() {
             </div>
           </div>
           <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-[32px]">
+            <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
                 id="photo-team"
                 alt="Đội ngũ phát triển phần mềm"
@@ -127,7 +127,7 @@ export function AboutPage() {
           {EVIDENCE_LEDGER.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-3xl bg-[#F6F4EF] p-6 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-[6px] bg-[#F6F4EF] p-6 sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-4">
                 <span className="font-mono text-xs font-bold text-[#C93320]">{item.id}</span>
@@ -142,7 +142,7 @@ export function AboutPage() {
                 href={item.source}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 font-mono text-xs font-semibold text-[#111318] transition-colors hover:bg-[#111318] hover:text-white"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-[6px] bg-white px-4 py-2 font-mono text-xs font-semibold text-[#111318] transition-colors hover:bg-[#111318] hover:text-white"
               >
                 {item.label}
                 <ArrowUpRight className="h-3.5 w-3.5" />

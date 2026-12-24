@@ -64,7 +64,7 @@ export function SearchPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Nhập tên ngân hàng, mã BIN (970436), quán cà phê, HMAC, WooCommerce..."
-            className="w-full rounded-full bg-[#F6F4EF] py-4 pr-6 pl-14 text-base text-[#111318] outline-none placeholder:text-[#7E8594] focus:ring-2 focus:ring-[#111318]/20"
+            className="w-full rounded-[6px] bg-[#F6F4EF] py-4 pr-6 pl-14 text-base text-[#111318] outline-none placeholder:text-[#7E8594] focus:ring-2 focus:ring-[#111318]/20"
           />
         </div>
 
@@ -79,7 +79,7 @@ export function SearchPage() {
                 <Link
                   key={`${b.code}-${b.bin}`}
                   to={`/ngan-hang/${b.code.toLowerCase()}`}
-                  className="flex items-center justify-between gap-3 rounded-2xl bg-[#F5F7FA] p-4 transition-colors hover:bg-[#EAF0FA]"
+                  className="flex items-center justify-between gap-3 rounded-[6px] bg-[#F5F7FA] p-4 transition-colors hover:bg-[#EAF0FA]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <img src={b.logoPath} alt={b.shortName} width={60} height={22} className="h-5 w-auto shrink-0 object-contain" />
@@ -108,7 +108,7 @@ export function SearchPage() {
                   href={p.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#F6F4EF] px-4 py-2 text-xs font-semibold text-[#111318] hover:bg-[#EDE9E0]"
+                  className="inline-flex items-center gap-2.5 rounded-[6px] bg-[#F6F4EF] px-4 py-2 text-xs font-semibold text-[#111318] hover:bg-[#EDE9E0]"
                 >
                   <img src={p.logo} alt={p.name} width={16} height={16} className="h-4 w-4 object-contain" />
                   {p.name}
@@ -207,7 +207,7 @@ export function SitemapHtmlPage() {
               <Link
                 key={`${b.code}-${b.bin}`}
                 to={`/ngan-hang/${b.code.toLowerCase()}`}
-                className="rounded-full bg-[#F6F4EF] px-3.5 py-1.5 text-xs font-medium text-[#111318] hover:bg-[#111318] hover:text-white"
+                className="rounded-[6px] bg-[#F6F4EF] px-3.5 py-1.5 text-xs font-medium text-[#111318] hover:bg-[#111318] hover:text-white"
               >
                 {b.shortName} ({b.bin})
               </Link>
@@ -239,13 +239,13 @@ export function NotFoundPage() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#E8432E]"
+            className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white hover:bg-[#E8432E]"
           >
             Về trang chủ <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/tim-kiem"
-            className="inline-flex items-center gap-2 rounded-full bg-[#F6F4EF] px-6 py-3.5 text-sm font-semibold text-[#111318] hover:bg-[#EDE9E0]"
+            className="inline-flex items-center gap-2 rounded-[6px] bg-[#F6F4EF] px-6 py-3.5 text-sm font-semibold text-[#111318] hover:bg-[#EDE9E0]"
           >
             Tìm kiếm toàn trang
           </Link>

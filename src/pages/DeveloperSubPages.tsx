@@ -60,7 +60,7 @@ export function BinReferencePage() {
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Lọc theo tên ngân hàng, BIN hoặc SWIFT..."
-          className="mt-8 w-full max-w-sm rounded-full bg-[#F6F4EF] px-5 py-3 text-sm text-[#111318] outline-none focus:ring-2 focus:ring-[#111318]/15"
+          className="mt-8 w-full max-w-sm rounded-[6px] bg-[#F6F4EF] px-5 py-3 text-sm text-[#111318] outline-none focus:ring-2 focus:ring-[#111318]/15"
         />
 
         <div className="mt-8 overflow-x-auto">
@@ -165,7 +165,7 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
           cộng tiền trùng lặp: băm trên raw body, so sánh thời gian hằng số và khóa idempotency.
         </p>
 
-        <div className="mt-8 overflow-hidden rounded-3xl bg-[#111318] p-6 text-[#F3F4F6]">
+        <div className="mt-8 overflow-hidden rounded-[6px] bg-[#111318] p-6 text-[#F3F4F6]">
           <div className="flex items-center justify-between pb-3 font-mono text-xs text-[#949AA7]">
             <span>express-webhook-hmac.ts</span>
             <button
@@ -175,7 +175,7 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
                 setCopied(true);
                 window.setTimeout(() => setCopied(false), 1500);
               }}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-white hover:bg-white/20"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-white/10 px-3 py-1 text-white hover:bg-white/20"
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               {copied ? 'Đã chép' : 'Copy'}
@@ -187,19 +187,19 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-3xl bg-[#F6F4EF] p-6">
+          <div className="rounded-[6px] bg-[#F6F4EF] p-6">
             <h2 className="text-base font-bold text-[#111318]">Raw Buffer gốc</h2>
             <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">
               Không giải mã JSON rồi stringify lại trước khi băm HMAC để tránh sai lệch byte.
             </p>
           </div>
-          <div className="rounded-3xl bg-[#F6F4EF] p-6">
+          <div className="rounded-[6px] bg-[#F6F4EF] p-6">
             <h2 className="text-base font-bold text-[#111318]">Constant-time</h2>
             <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">
               Dùng timingSafeEqual / hash_equals / compare_digest để loại bỏ rủi ro timing attack.
             </p>
           </div>
-          <div className="rounded-3xl bg-[#F6F4EF] p-6">
+          <div className="rounded-[6px] bg-[#F6F4EF] p-6">
             <h2 className="text-base font-bold text-[#111318]">Idempotency Key</h2>
             <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">
               Ràng buộc mã tham chiếu giao dịch là duy nhất trong database để chống ghi nhận 2 lần.

@@ -1,6 +1,6 @@
 import { useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Copy } from 'lucide-react';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
 import {
   ApiFloatingStage,
@@ -79,10 +79,17 @@ const QUICK_FAQS = [
 export function HomePage() {
   const [selectedBankCode, setSelectedBankCode] = useState(LIVE_BANKS[0]?.code ?? 'VCB');
   const [selectedAmount, setSelectedAmount] = useState<number>(200000);
+  const [copiedBin, setCopiedBin] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const currentBank = LIVE_BANKS.find((b) => b.code === selectedBankCode) ?? LIVE_BANKS[0];
   const liveQrUrl = `https://img.vietqr.io/image/${currentBank.bin}-0000000000-compact2.png?amount=${selectedAmount}&addInfo=KIPAY&accountName=KIPAY`;
+
+  const copyBin = () => {
+    navigator.clipboard?.writeText(currentBank.bin).catch(() => {});
+    setCopiedBin(true);
+    window.setTimeout(() => setCopiedBin(false), 1500);
+  };
 
   return (
     <div className="bg-white">
@@ -101,34 +108,7 @@ export function HomePage() {
       {/* 3. FRAMELESS 3-ROW WALL OF ALL 78 OFFICIAL VIETNAMESE BANKS */}
       <BankMarqueeWall78 />
 
-      {/* 4. REAL HUMAN HAND HOLDING IPHONE — SUNLIT CINEMA ON PURE WHITE */}
-      <section className="bg-white py-20 lg:py-26">
-        <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl lg:text-[44px]">
-              Cầm điện thoại quét là xong
-            </h2>
-            <Link
-              to="/san-pham"
-              className="kipay-btn kipay-btn-orange inline-flex shrink-0 items-center gap-1.5 rounded-full px-6 py-3 text-sm font-semibold"
-            >
-              Xem sản phẩm
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-
-          <div className="mt-10 overflow-hidden rounded-[28px] sm:rounded-[36px]">
-            <RealPhoto
-              id="art-v5-phone-sunlit"
-              alt="Tay người cầm iPhone hiển thị trang thanh toán KiPay ngoài ánh sáng tự nhiên"
-              sizes="(max-width: 1380px) 100vw, 1380px"
-              className="aspect-[16/10] w-full object-cover lg:aspect-[16/9] lg:min-h-[640px]"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* 5. ESPRESSO BROWN DARK STAGE + LIVE CLICKABLE MULTI-METHOD CHECKOUT */}
+      {/* 4. ESPRESSO BROWN DARK STAGE + LIVE CLICKABLE MULTI-METHOD CHECKOUT */}
       <section
         onPointerMove={handleDarkSpotlightMove}
         className="kipay-dark-spotlight relative overflow-x-clip bg-[#1F1611] py-24 text-white lg:py-32"
@@ -172,14 +152,14 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/san-pham/qr-tai-quay"
-                  className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                  className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
                 >
                   Thanh toán tại quầy
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/san-pham/qr-truc-tuyen"
-                  className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
+                  className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
                 >
                   Bán hàng trực tuyến
                 </Link>
@@ -217,8 +197,11 @@ export function HomePage() {
           <Reveal>
             <Link
               to={STORE_SCENES[0].to}
-              className="group relative mt-10 block overflow-hidden rounded-[28px] sm:rounded-[34px]"
+              className="group relative mt-10 block overflow-hidden rounded-[6px]"
             >
+              <span className="absolute top-5 left-5 z-30 rounded-[6px] bg-[#0B1F3A]/65 px-2.5 py-1 font-mono text-[11px] font-medium text-white">
+                Quầy pha chế
+              </span>
               <StoreFloatingVisual
                 variant="cafe"
                 bgPhoto={STORE_SCENES[0].photo}
@@ -234,12 +217,15 @@ export function HomePage() {
           </Reveal>
 
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
-            {STORE_SCENES.slice(1).map((scene) => (
+            {STORE_SCENES.slice(1).map((scene, idx) => (
               <Link
                 key={scene.to}
                 to={scene.to}
-                className="group relative overflow-hidden rounded-[28px]"
+                className="group relative overflow-hidden rounded-[6px]"
               >
+                <span className="absolute top-5 left-5 z-30 rounded-[6px] bg-[#0B1F3A]/65 px-2.5 py-1 font-mono text-[11px] font-medium text-white">
+                  {idx === 0 ? 'Thanh toán tại bàn' : 'Cửa hàng bán lẻ'}
+                </span>
                 <StoreFloatingVisual
                   variant={scene.variant}
                   bgPhoto={scene.photo}
@@ -258,8 +244,11 @@ export function HomePage() {
           <div className="mt-6 grid gap-6 lg:grid-cols-12">
             <Link
               to="/giai-phap/khach-san-homestay"
-              className="group relative overflow-hidden rounded-[28px] lg:col-span-5"
+              className="group relative overflow-hidden rounded-[6px] lg:col-span-5"
             >
+              <span className="absolute top-5 left-5 z-30 rounded-[6px] bg-[#0B1F3A]/65 px-2.5 py-1 font-mono text-[11px] font-medium text-white">
+                Đặt cọc phòng
+              </span>
               <StoreFloatingVisual
                 variant="hotel"
                 bgPhoto="photo-hotel"
@@ -275,8 +264,11 @@ export function HomePage() {
 
             <Link
               to="/giai-phap/thuong-mai-dien-tu"
-              className="group relative overflow-hidden rounded-[28px] lg:col-span-7"
+              className="group relative overflow-hidden rounded-[6px] lg:col-span-7"
             >
+              <span className="absolute top-5 left-5 z-30 rounded-[6px] bg-[#0B1F3A]/65 px-2.5 py-1 font-mono text-[11px] font-medium text-white">
+                Đơn giao nhanh
+              </span>
               <StoreFloatingVisual
                 variant="ecommerce"
                 bgPhoto="photo-packaging"
@@ -300,11 +292,11 @@ export function HomePage() {
             <div className="relative flex justify-center lg:col-span-6">
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-10 left-1/2 h-72 w-72 -translate-x-1/2 -skew-x-[16deg] rounded-[36px] bg-[#FFF0E6]"
+                className="pointer-events-none absolute bottom-10 left-1/2 h-72 w-72 -translate-x-1/2 -skew-x-[16deg] rounded-[6px] bg-[#FFF0E6]"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-24 left-[18%] h-14 w-32 -skew-x-[18deg] rounded-[14px] bg-[#1456C6]/20"
+                className="pointer-events-none absolute bottom-24 left-[18%] h-14 w-32 -skew-x-[18deg] rounded-[6px] bg-[#1456C6]/20"
               />
               <RealPhoto
                 id="art-phone-hand-cutout"
@@ -356,7 +348,7 @@ export function HomePage() {
                       key={amt}
                       type="button"
                       onClick={() => setSelectedAmount(amt)}
-                      className={`kipay-btn-soft cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold ${
+                      className={`kipay-btn-soft cursor-pointer rounded-[6px] px-4 py-1.5 font-mono text-xs font-semibold ${
                         active
                           ? 'bg-[#0B1F3A] text-white'
                           : 'bg-[#F4EAE0] text-[#3A271D] hover:bg-[#E7D7C4]'
@@ -369,26 +361,37 @@ export function HomePage() {
               </div>
 
               <div className="mt-7 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-                <div key={`${currentBank.code}-${selectedAmount}`} className="animate-stage-swap w-48 shrink-0 overflow-hidden rounded-2xl bg-[#F4EAE0] p-3">
+                <div key={`${currentBank.code}-${selectedAmount}`} className="animate-stage-swap w-48 shrink-0 overflow-hidden rounded-[6px] bg-[#F4EAE0] p-3">
                   <img
                     src={liveQrUrl}
                     alt={`Mã thanh toán mẫu ${currentBank.shortName}`}
                     width={540}
                     height={640}
                     loading="lazy"
-                    className="h-auto w-full rounded-xl"
+                    className="h-auto w-full rounded-[6px]"
                   />
                 </div>
 
                 <div>
                   <p className="text-2xl font-bold text-[#0B1F3A]">{currentBank.shortName}</p>
-                  <p className="mt-1 font-mono text-sm font-semibold text-[#1456C6]">
-                    {selectedAmount.toLocaleString('vi-VN')} đ
-                  </p>
+                  <p className="mt-1 max-w-xs text-xs text-[#5C6675]">{currentBank.name}</p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-xs">
+                    <span className="rounded-[6px] bg-[#EAF2FF] px-2.5 py-1 font-semibold text-[#1456C6]">
+                      {selectedAmount.toLocaleString('vi-VN')} đ
+                    </span>
+                    <button
+                      type="button"
+                      onClick={copyBin}
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#F4EAE0] px-2.5 py-1 font-semibold text-[#3A271D] transition-colors hover:bg-[#E7D7C4]"
+                    >
+                      {copiedBin ? <Check className="h-3 w-3 text-[#0A6847]" /> : <Copy className="h-3 w-3" />}
+                      BIN {currentBank.bin}
+                    </button>
+                  </div>
                   <div className="mt-5">
                     <Link
                       to={`/vietqr?bank=${currentBank.code}&amount=${selectedAmount}`}
-                      className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                      className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
                     >
                       Tùy chỉnh mã của bạn
                       <ArrowRight className="h-4 w-4" />
@@ -418,14 +421,14 @@ export function HomePage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/tai-lieu"
-                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
               >
                 Xem hướng dẫn kết nối
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/tich-hop"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
               >
                 Nền tảng hỗ trợ
               </Link>
@@ -441,9 +444,9 @@ export function HomePage() {
               <Link
                 key={p.name}
                 to="/tich-hop"
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 py-2 pr-4 pl-2.5 text-xs font-medium text-white/90 transition-colors hover:bg-white/22 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-white/10 py-2 pr-4 pl-2.5 text-xs font-medium text-white/90 transition-colors hover:bg-white/22 hover:text-white"
               >
-                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white p-1">
+                <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-white p-1">
                   <img src={p.logo} alt={p.name} width={16} height={16} loading="lazy" className="h-4 w-4 object-contain" />
                 </span>
                 {p.name}
@@ -505,7 +508,7 @@ export function HomePage() {
 
       {/* 12. SAIGON TWILIGHT CLOSING STAGE ON PURE WHITE */}
       <section className="bg-white px-5 pt-10 pb-24 sm:px-8 lg:pb-28">
-        <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-[30px] sm:rounded-[38px]">
+        <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-[6px] sm:rounded-[6px]">
           <RealPhoto
             id="art-saigon-bluehour"
             alt="Thành phố Hồ Chí Minh bên sông Sài Gòn"
@@ -523,14 +526,14 @@ export function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/vietqr"
-                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-[6px] px-7 py-3.5 text-sm font-semibold"
               >
                 Mở trang tạo mã QR
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/ngan-hang"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
               >
                 Xem 78 ngân hàng
               </Link>

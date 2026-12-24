@@ -49,7 +49,7 @@ export function ProductDetailPage() {
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to={product.ctaTo}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1456C6] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
+                  className="inline-flex items-center gap-2 rounded-[6px] bg-[#1456C6] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
                 >
                   {product.ctaLabel}
                   <ArrowRight className="h-4 w-4" />
@@ -64,7 +64,7 @@ export function ProductDetailPage() {
             </div>
 
             <div className="relative min-w-0 pb-8 lg:col-span-6">
-              <div className="overflow-hidden rounded-[34px]">
+              <div className="overflow-hidden rounded-[6px]">
                 <RealPhoto
                   id={product.photo}
                   alt={product.photoAlt}
@@ -74,7 +74,7 @@ export function ProductDetailPage() {
                 />
               </div>
               {product.secondaryPhoto && (
-                <div className="hidden w-48 overflow-hidden rounded-2xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-6 sm:bottom-0 sm:block">
+                <div className="hidden w-48 overflow-hidden rounded-[6px] ring-4 ring-[#F6F4EF] sm:absolute sm:right-6 sm:bottom-0 sm:block">
                   <RealPhoto
                     id={product.secondaryPhoto}
                     alt={product.secondaryAlt ?? product.name}
@@ -109,7 +109,7 @@ export function ProductDetailPage() {
               <Link
                 key={r.slug}
                 to={`/san-pham/${r.slug}`}
-                className="group block rounded-3xl bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
+                className="group block rounded-[6px] bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
               >
                 <p className="text-base font-bold text-[#111318] group-hover:text-[#E8432E]">
                   {r.name}

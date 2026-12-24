@@ -100,7 +100,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 to="/tai-lieu"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E8432E]"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E8432E]"
               >
                 Xem tài liệu kỹ thuật <ArrowRight className="h-4 w-4" />
               </Link>
@@ -114,7 +114,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
           </div>
 
           <div className="min-w-0 lg:col-span-6">
-            <div className="overflow-hidden rounded-[34px]">
+            <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
                 id={config.photo}
                 alt={config.photoAlt}
@@ -134,7 +134,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-start justify-between gap-4 rounded-3xl bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
+              className="group flex items-start justify-between gap-4 rounded-[6px] bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
             >
               <div className="flex items-start gap-4">
                 <img src={item.logo} alt={item.name} width={32} height={32} className="mt-0.5 h-8 w-8 object-contain" />
@@ -149,7 +149,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
         </div>
 
         {/* Clean Real Reference Snippet */}
-        <div className="mt-14 overflow-hidden rounded-3xl bg-[#111318] p-6 text-[#F3F4F6]">
+        <div className="mt-14 overflow-hidden rounded-[6px] bg-[#111318] p-6 text-[#F3F4F6]">
           <p className="font-mono text-xs text-[#949AA7]">{config.snippetTitle}</p>
           <pre className="no-scrollbar mt-4 overflow-x-auto font-mono text-xs leading-6">
             <code>{config.snippet}</code>

@@ -74,7 +74,7 @@ export function BanksPage() {
           </div>
 
           <div className="hidden lg:col-span-5 lg:block">
-            <div className="overflow-hidden rounded-[28px]">
+            <div className="overflow-hidden rounded-[6px]">
               <RealPhoto
                 id="photo-arch-glass"
                 alt="Hệ thống ngân hàng thương mại"
@@ -95,7 +95,7 @@ export function BanksPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm tên ngân hàng, mã BIN (970436) hoặc SWIFT..."
-              className="w-full rounded-full bg-[#F6F4EF] py-3 pr-5 pl-11 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
+              className="w-full rounded-[6px] bg-[#F6F4EF] py-3 pr-5 pl-11 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
             />
           </div>
 
@@ -109,7 +109,7 @@ export function BanksPage() {
                 key={item.key}
                 type="button"
                 onClick={() => setFilter(item.key)}
-                className={`cursor-pointer rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                className={`cursor-pointer rounded-[6px] px-4 py-2 text-xs font-semibold transition-colors ${
                   filter === item.key
                     ? 'bg-[#111318] text-white'
                     : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
@@ -127,10 +127,10 @@ export function BanksPage() {
             <Link
               key={`${bank.code}-${bank.bin}`}
               to={`/ngan-hang/${bank.code.toLowerCase()}`}
-              className="group flex items-center justify-between gap-4 rounded-3xl bg-[#FAF9F6] p-5 transition-colors hover:bg-[#F3EFE6]"
+              className="group flex items-center justify-between gap-4 rounded-[6px] bg-[#FAF9F6] p-5 transition-colors hover:bg-[#F3EFE6]"
             >
               <div className="flex min-w-0 items-center gap-4">
-                <div className="flex h-12 w-24 shrink-0 items-center justify-center rounded-2xl bg-white px-2.5 py-1.5">
+                <div className="flex h-12 w-24 shrink-0 items-center justify-center rounded-[6px] bg-white px-2.5 py-1.5">
                   <img
                     src={bank.logoPath}
                     alt={bank.shortName}

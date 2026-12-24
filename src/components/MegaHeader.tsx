@@ -201,20 +201,24 @@ export function MegaHeader() {
 
   const currentMega = MEGA_MENUS.find((m) => m.key === activeMenu) ?? null;
 
+  const menuOpen = Boolean(activeMenu || mobileOpen);
+
   return (
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled || activeMenu || mobileOpen
-          ? 'shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
-          : 'shadow-none'
+      className={`sticky top-0 z-50 transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        menuOpen
+          ? 'bg-white shadow-none'
+          : scrolled
+            ? 'bg-white/95 backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
+            : 'bg-white shadow-none'
       }`}
     >
       {/* WCAG 2.2 AA skip link */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-[#0B1F3A] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-[6px] focus:bg-[#0B1F3A] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         Bỏ qua tới nội dung chính
       </a>
@@ -266,13 +270,13 @@ export function MegaHeader() {
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm trên KiPay"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#3A271D] transition-colors hover:bg-black/[0.06] hover:text-[#1456C6]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] text-[#3A271D] transition-colors hover:bg-black/[0.06] hover:text-[#1456C6]"
           >
             <Search className="h-4 w-4" />
           </Link>
           <Link
             to="/vietqr"
-            className="kipay-btn kipay-btn-blue whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold"
+            className="kipay-btn kipay-btn-blue whitespace-nowrap rounded-[6px] px-4 py-1.5 text-xs font-semibold"
           >
             Tạo mã QR
           </Link>
@@ -283,7 +287,7 @@ export function MegaHeader() {
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#0B1F3A]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] bg-black/[0.05] text-[#0B1F3A]"
           >
             <Search className="h-4 w-4" />
           </Link>
@@ -292,7 +296,7 @@ export function MegaHeader() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Đóng menu' : 'Mở menu'}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/[0.05] text-[#0B1F3A]"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-[6px] bg-black/[0.05] text-[#0B1F3A]"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -342,7 +346,7 @@ export function MegaHeader() {
             <div className="col-span-4">
               <Link
                 to={currentMega.spotlight.to}
-                className="group block overflow-hidden rounded-3xl bg-[#F7F9FC]"
+                className="group block overflow-hidden rounded-[6px] bg-[#F7F9FC]"
               >
                 <div className="overflow-hidden">
                   <RealPhoto
@@ -374,7 +378,7 @@ export function MegaHeader() {
             {MEGA_MENUS.map((group) => {
               const expanded = mobileGroup === group.key;
               return (
-                <div key={group.key} className="rounded-2xl bg-[#F7F9FC]">
+                <div key={group.key} className="rounded-[6px] bg-[#F7F9FC]">
                   <button
                     type="button"
                     aria-expanded={expanded}
@@ -428,7 +432,7 @@ export function MegaHeader() {
 
             <Link
               to="/vietqr"
-              className="kipay-btn kipay-btn-blue mt-4 inline-flex w-full justify-center rounded-full px-6 py-3.5 text-sm font-semibold"
+              className="kipay-btn kipay-btn-blue mt-4 inline-flex w-full justify-center rounded-[6px] px-6 py-3.5 text-sm font-semibold"
             >
               Tạo mã QR
             </Link>

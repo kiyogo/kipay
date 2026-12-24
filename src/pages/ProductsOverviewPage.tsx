@@ -36,7 +36,7 @@ export function ProductsOverviewPage() {
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
               >
                 Mở VietQR Studio
                 <ArrowRight className="h-4 w-4" />
@@ -52,7 +52,7 @@ export function ProductsOverviewPage() {
 
           <div className="relative min-w-0 lg:col-span-6">
             <div className="relative py-4">
-              <div className="-rotate-[3.5deg] overflow-hidden rounded-[22px] bg-white">
+              <div className="-rotate-[3.5deg] overflow-hidden rounded-[6px] bg-white">
                 <RealPhoto
                   id="ui-fashion"
                   alt="Trang chọn phương thức thanh toán thực tế của KiPay"
@@ -61,7 +61,7 @@ export function ProductsOverviewPage() {
                   className="block h-auto w-full"
                 />
               </div>
-              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] rotate-[5deg] overflow-hidden rounded-[20px] bg-white sm:right-2">
+              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] rotate-[5deg] overflow-hidden rounded-[6px] bg-white sm:right-2">
                 <RealPhoto
                   id="ui-cafe-qr"
                   alt="Thẻ mã thanh toán VietQR thực tế của KiPay"
@@ -84,7 +84,7 @@ export function ProductsOverviewPage() {
                 <div
                   className={`min-w-0 lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}
                 >
-                  <div className="overflow-hidden rounded-[28px]">
+                  <div className="overflow-hidden rounded-[6px]">
                     <RealPhoto
                       id={item.photo}
                       alt={item.photoAlt}

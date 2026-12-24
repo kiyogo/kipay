@@ -55,7 +55,7 @@ export function IndustryDetailPage() {
           <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-between px-5 py-10 sm:px-8 lg:py-14">
             <Link
               to="/giai-phap"
-              className="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/25"
+              className="inline-flex w-fit items-center gap-1.5 rounded-[6px] bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/25"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Giải pháp ngành nghề
@@ -90,7 +90,7 @@ export function IndustryDetailPage() {
             </div>
             <p className="text-sm leading-relaxed text-[#4F5664] lg:col-span-4">{spec.subtitle}</p>
           </div>
-          <div className="mt-10 overflow-hidden rounded-[36px]">
+          <div className="mt-10 overflow-hidden rounded-[6px]">
             <RealPhoto
               id={spec.primaryPhoto}
               alt={spec.primaryAlt}
@@ -125,7 +125,7 @@ export function IndustryDetailPage() {
               </div>
             </div>
             <div className="min-w-0 lg:col-span-7">
-              <div className="overflow-hidden rounded-[30px]">
+              <div className="overflow-hidden rounded-[6px]">
                 <RealPhoto
                   id={spec.primaryPhoto}
                   alt={spec.primaryAlt}
@@ -151,7 +151,7 @@ export function IndustryDetailPage() {
             </Link>
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
               <div className="relative min-w-0 pb-10 lg:col-span-7">
-                <div className="overflow-hidden rounded-[34px]">
+                <div className="overflow-hidden rounded-[6px]">
                   <RealPhoto
                     id={spec.primaryPhoto}
                     alt={spec.primaryAlt}
@@ -160,7 +160,7 @@ export function IndustryDetailPage() {
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
-                <div className="hidden w-52 overflow-hidden rounded-2xl ring-4 ring-[#F6F4EF] sm:absolute sm:right-4 sm:bottom-0 sm:block">
+                <div className="hidden w-52 overflow-hidden rounded-[6px] ring-4 ring-[#F6F4EF] sm:absolute sm:right-4 sm:bottom-0 sm:block">
                   <RealPhoto
                     id={spec.secondaryPhoto}
                     alt={spec.secondaryAlt}
@@ -205,9 +205,9 @@ export function IndustryDetailPage() {
                     {matchedPlatforms.map((p) => (
                       <div
                         key={p.name}
-                        className="inline-flex items-center gap-2.5 rounded-full bg-white/10 py-1.5 pr-3.5 pl-2 text-xs font-medium text-white"
+                        className="inline-flex items-center gap-2.5 rounded-[6px] bg-white/10 py-1.5 pr-3.5 pl-2 text-xs font-medium text-white"
                       >
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white p-1">
+                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-[6px] bg-white p-1">
                           <img src={p.logo} alt={p.name} width={16} height={16} className="h-4 w-4 object-contain" />
                         </span>
                         <span>{p.name}</span>
@@ -217,7 +217,7 @@ export function IndustryDetailPage() {
                 )}
               </div>
               <div className="min-w-0 lg:col-span-7">
-                <div className="overflow-hidden rounded-[34px]">
+                <div className="overflow-hidden rounded-[6px]">
                   <RealPhoto
                     id={spec.primaryPhoto}
                     alt={spec.primaryAlt}
@@ -265,7 +265,7 @@ export function IndustryDetailPage() {
 
           {/* Live Real img.vietqr.io Specimen Staged over Secondary Real Photo */}
           <div className="min-w-0 lg:col-span-6">
-            <div className="relative flex min-h-[430px] items-center justify-center overflow-hidden rounded-[34px] p-6 sm:p-10">
+            <div className="relative flex min-h-[430px] items-center justify-center overflow-hidden rounded-[6px] p-6 sm:p-10">
               <RealPhoto
                 id={spec.secondaryPhoto}
                 alt={spec.secondaryAlt}
@@ -274,14 +274,14 @@ export function IndustryDetailPage() {
               />
               <div aria-hidden="true" className="absolute inset-0 bg-[#111318]/45" />
 
-              <div className="relative z-10 w-64 rounded-3xl bg-white p-3 sm:w-72">
+              <div className="relative z-10 w-64 rounded-[6px] bg-white p-3 sm:w-72">
                 <img
                   src={sampleQrUrl}
                   alt={`Mã VietQR minh họa cho ${spec.name}`}
                   width={540}
                   height={640}
                   loading="lazy"
-                  className="h-auto w-full rounded-2xl"
+                  className="h-auto w-full rounded-[6px]"
                 />
               </div>
             </div>
@@ -310,7 +310,7 @@ export function IndustryDetailPage() {
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {siblings.map((item) => (
               <Link key={item.slug} to={`/giai-phap/${item.slug}`} className="group block">
-                <div className="overflow-hidden rounded-2xl">
+                <div className="overflow-hidden rounded-[6px]">
                   <RealPhoto
                     id={item.primaryPhoto}
                     alt={item.primaryAlt}

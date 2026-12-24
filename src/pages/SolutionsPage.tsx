@@ -39,7 +39,7 @@ export function SolutionsPage() {
             <div className="mt-8">
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111318] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
               >
                 Mở VietQR Studio
                 <ArrowRight className="h-4 w-4" />
@@ -119,7 +119,7 @@ export function SolutionsPage() {
           <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
             {INDUSTRY_PAGES.map((ind) => (
               <Link key={ind.slug} to={`/giai-phap/${ind.slug}`} className="group block">
-                <div className="overflow-hidden rounded-[26px]">
+                <div className="overflow-hidden rounded-[6px]">
                   <RealPhoto
                     id={ind.primaryPhoto}
                     alt={ind.primaryAlt}
