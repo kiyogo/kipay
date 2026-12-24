@@ -39,7 +39,7 @@ export function KnowledgeHubPage() {
               alt={lead.photoAlt}
               priority
               sizes="(max-width: 1024px) 100vw, 58vw"
-              className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+              className="aspect-[16/10] w-full object-cover"
             />
           </div>
           <div className="lg:col-span-5">
@@ -67,7 +67,7 @@ export function KnowledgeHubPage() {
                   id={article.photo}
                   alt={article.photoAlt}
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                  className="aspect-[16/10] w-full object-cover"
                 />
               </div>
               <p className="mt-4 font-mono text-xs text-[#6E7583]">

@@ -117,16 +117,14 @@ export function HomePage() {
             </Link>
           </div>
 
-          <Reveal direction="scale">
-            <div className="group mt-10 overflow-hidden rounded-[28px] sm:rounded-[36px]">
-              <RealPhoto
-                id="art-v5-phone-sunlit"
-                alt="Tay người cầm iPhone hiển thị trang thanh toán KiPay ngoài ánh sáng tự nhiên"
-                sizes="(max-width: 1380px) 100vw, 1380px"
-                className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.025] lg:aspect-[16/9] lg:min-h-[640px]"
-              />
-            </div>
-          </Reveal>
+          <div className="mt-10 overflow-hidden rounded-[28px] sm:rounded-[36px]">
+            <RealPhoto
+              id="art-v5-phone-sunlit"
+              alt="Tay người cầm iPhone hiển thị trang thanh toán KiPay ngoài ánh sáng tự nhiên"
+              sizes="(max-width: 1380px) 100vw, 1380px"
+              className="aspect-[16/10] w-full object-cover lg:aspect-[16/9] lg:min-h-[640px]"
+            />
+          </div>
         </div>
       </section>
 
@@ -166,7 +164,7 @@ export function HomePage() {
       <section className="bg-black py-24 text-white lg:py-32">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-12">
-            <Reveal direction="left" className="min-w-0 lg:col-span-5">
+            <div className="min-w-0 lg:col-span-5">
               <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-[42px]">
                 Rõ nét trên mọi màn hình
               </h2>
@@ -186,16 +184,16 @@ export function HomePage() {
                   Bán hàng trực tuyến
                 </Link>
               </div>
-            </Reveal>
+            </div>
 
-            <Reveal direction="scale" delay={100} className="min-w-0 lg:col-span-7">
+            <div className="min-w-0 lg:col-span-7">
               <RealPhoto
                 id="art-v5-phone-dark"
                 alt="Tay cầm điện thoại hiển thị trang thanh toán thành công KiPay nổi bật trong nền tối"
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                className="mx-auto aspect-[4/3] w-full max-w-3xl object-contain transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
+                className="mx-auto aspect-[4/3] w-full max-w-3xl object-contain"
               />
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -230,7 +228,7 @@ export function HomePage() {
               />
               <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between gap-4 text-white sm:right-10 sm:bottom-9 sm:left-10">
                 <p className="text-2xl font-bold sm:text-3xl">{STORE_SCENES[0].title}</p>
-                <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="h-6 w-6 shrink-0" />
               </div>
             </Link>
           </Reveal>
@@ -251,7 +249,7 @@ export function HomePage() {
                 />
                 <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between gap-4 text-white">
                   <p className="text-xl font-bold sm:text-2xl">{scene.title}</p>
-                  <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  <ArrowUpRight className="h-5 w-5 shrink-0" />
                 </div>
               </Link>
             ))}
@@ -271,7 +269,7 @@ export function HomePage() {
               />
               <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between text-white">
                 <p className="text-xl font-bold">Khách sạn và lưu trú</p>
-                <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="h-5 w-5 shrink-0" />
               </div>
             </Link>
 
@@ -288,7 +286,7 @@ export function HomePage() {
               />
               <div className="absolute right-7 bottom-7 left-7 z-30 flex items-end justify-between text-white">
                 <p className="text-xl font-bold">Bán hàng trực tuyến và giao nhận</p>
-                <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:-translate-y-1" />
+                <ArrowUpRight className="h-5 w-5 shrink-0" />
               </div>
             </Link>
           </div>
@@ -299,7 +297,7 @@ export function HomePage() {
       <section className="overflow-hidden bg-white pt-20 pb-0 lg:pt-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="grid items-end gap-12 lg:grid-cols-12">
-            <Reveal direction="up" className="relative flex justify-center lg:col-span-6">
+            <div className="relative flex justify-center lg:col-span-6">
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute bottom-10 left-1/2 h-72 w-72 -translate-x-1/2 -skew-x-[16deg] rounded-[36px] bg-[#FFF0E6]"
@@ -312,11 +310,11 @@ export function HomePage() {
                 id="art-phone-hand-cutout"
                 alt="Tay cầm điện thoại hiển thị mã thanh toán Bếp Phố trên KiPay tách nền hoàn toàn"
                 sizes="(max-width: 1024px) 92vw, 44vw"
-                className="relative z-10 h-auto w-[310px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 sm:w-[390px] lg:w-[440px]"
+                className="relative z-10 h-auto w-[310px] sm:w-[390px] lg:w-[440px]"
               />
-            </Reveal>
+            </div>
 
-            <Reveal direction="right" delay={80} className="min-w-0 pb-20 lg:col-span-6 lg:pb-24">
+            <div className="min-w-0 pb-20 lg:col-span-6 lg:pb-24">
               <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl lg:text-[38px]">
                 Chọn ngân hàng xem mã QR
               </h2>
@@ -330,10 +328,10 @@ export function HomePage() {
                       key={bank.code}
                       type="button"
                       onClick={() => setSelectedBankCode(bank.code)}
-                      className={`cursor-pointer border-b-2 pb-2 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      className={`cursor-pointer border-b-2 pb-2 transition-colors ${
                         active
-                          ? 'scale-105 border-[#1456C6] opacity-100'
-                          : 'border-transparent opacity-55 hover:scale-105 hover:opacity-100'
+                          ? 'border-[#1456C6] opacity-100'
+                          : 'border-transparent opacity-55 hover:opacity-100'
                       }`}
                       title={bank.shortName}
                     >
@@ -398,7 +396,7 @@ export function HomePage() {
                   </div>
                 </div>
               </div>
-            </Reveal>
+            </div>
           </div>
         </div>
       </section>
@@ -443,7 +441,7 @@ export function HomePage() {
               <Link
                 key={p.name}
                 to="/tich-hop"
-                className="inline-flex items-center gap-2 rounded-full bg-white/10 py-2 pr-4 pl-2.5 text-xs font-medium text-white/90 transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:bg-white/22 hover:text-white"
+                className="inline-flex items-center gap-2 rounded-full bg-white/10 py-2 pr-4 pl-2.5 text-xs font-medium text-white/90 transition-colors hover:bg-white/22 hover:text-white"
               >
                 <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white p-1">
                   <img src={p.logo} alt={p.name} width={16} height={16} loading="lazy" className="h-4 w-4 object-contain" />
@@ -507,40 +505,38 @@ export function HomePage() {
 
       {/* 12. SAIGON TWILIGHT CLOSING STAGE ON PURE WHITE */}
       <section className="bg-white px-5 pt-10 pb-24 sm:px-8 lg:pb-28">
-        <Reveal direction="scale">
-          <div className="group relative mx-auto max-w-[1380px] overflow-hidden rounded-[30px] sm:rounded-[38px]">
-            <RealPhoto
-              id="art-saigon-bluehour"
-              alt="Thành phố Hồ Chí Minh bên sông Sài Gòn"
-              sizes="(max-width: 1380px) 100vw, 1380px"
-              className="aspect-[16/10] min-h-[360px] w-full object-cover transition-transform duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] sm:aspect-[16/8] lg:min-h-[500px]"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/85 via-[#0B1F3A]/45 to-transparent"
-            />
-            <div className="absolute inset-0 flex flex-col justify-end p-7 sm:p-12 lg:p-16">
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
-                Thử tạo mã thanh toán ngay hôm nay
-              </h2>
-              <div className="mt-7 flex flex-wrap items-center gap-3.5">
-                <Link
-                  to="/vietqr"
-                  className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-                >
-                  Mở trang tạo mã QR
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/ngan-hang"
-                  className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
-                >
-                  Xem 78 ngân hàng
-                </Link>
-              </div>
+        <div className="relative mx-auto max-w-[1380px] overflow-hidden rounded-[30px] sm:rounded-[38px]">
+          <RealPhoto
+            id="art-saigon-bluehour"
+            alt="Thành phố Hồ Chí Minh bên sông Sài Gòn"
+            sizes="(max-width: 1380px) 100vw, 1380px"
+            className="aspect-[16/10] min-h-[360px] w-full object-cover sm:aspect-[16/8] lg:min-h-[500px]"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#0B1F3A]/85 via-[#0B1F3A]/45 to-transparent"
+          />
+          <div className="absolute inset-0 flex flex-col justify-end p-7 sm:p-12 lg:p-16">
+            <h2 className="text-3xl font-bold tracking-[-0.03em] text-white sm:text-4xl lg:text-5xl">
+              Thử tạo mã thanh toán ngay hôm nay
+            </h2>
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
+              <Link
+                to="/vietqr"
+                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+              >
+                Mở trang tạo mã QR
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/ngan-hang"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
+              >
+                Xem 78 ngân hàng
+              </Link>
             </div>
           </div>
-        </Reveal>
+        </div>
       </section>
     </div>
   );

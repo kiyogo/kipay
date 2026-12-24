@@ -73,7 +73,7 @@ export function BrandIdentityPage() {
                 key={c.hex}
                 type="button"
                 onClick={() => copyHex(c.hex)}
-                className="group flex cursor-pointer flex-col justify-between rounded-3xl p-6 text-left transition-transform hover:-translate-y-0.5"
+                className="group flex cursor-pointer flex-col justify-between rounded-3xl p-6 text-left transition-opacity hover:opacity-92"
                 style={{ backgroundColor: c.hex, color: c.darkText ? '#111318' : '#FFFFFF' }}
               >
                 <div className="flex items-center justify-between">

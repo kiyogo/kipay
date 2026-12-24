@@ -62,7 +62,6 @@ function useCursorRippleOrigin() {
 }
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
   useCursorRippleOrigin();
 
   return (
@@ -71,9 +70,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <MegaHeader />
 
       <main id="main-content" className="flex-1">
-        <div key={pathname} className="animate-page-in">
-          {children}
-        </div>
+        {children}
       </main>
 
       {/* Clean Footer in Official Deep Logo Navy #0B1F3A */}
@@ -108,11 +105,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   Sản phẩm
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/san-pham" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Tổng quan</Link></li>
-                  <li><Link to="/vietqr" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">VietQR Studio</Link></li>
-                  <li><Link to="/san-pham/vietqr" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Chuẩn VietQR</Link></li>
-                  <li><Link to="/san-pham/chuyen-khoan-napas-247" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">NAPAS 247</Link></li>
-                  <li><Link to="/cach-hoat-dong" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Cách hoạt động</Link></li>
+                  <li><Link to="/san-pham" className="transition-colors hover:text-white">Tổng quan</Link></li>
+                  <li><Link to="/vietqr" className="transition-colors hover:text-white">VietQR Studio</Link></li>
+                  <li><Link to="/san-pham/vietqr" className="transition-colors hover:text-white">Chuẩn VietQR</Link></li>
+                  <li><Link to="/san-pham/chuyen-khoan-napas-247" className="transition-colors hover:text-white">NAPAS 247</Link></li>
+                  <li><Link to="/cach-hoat-dong" className="transition-colors hover:text-white">Cách hoạt động</Link></li>
                 </ul>
               </div>
 
@@ -121,11 +118,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   Giải pháp
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/giai-phap" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Tất cả ngành</Link></li>
-                  <li><Link to="/giai-phap/quan-ca-phe" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Quán cà phê</Link></li>
-                  <li><Link to="/giai-phap/nha-hang" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Nhà hàng</Link></li>
-                  <li><Link to="/giai-phap/thuong-mai-dien-tu" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">TMĐT</Link></li>
-                  <li><Link to="/giai-phap/phan-mem-saas" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Phần mềm SaaS</Link></li>
+                  <li><Link to="/giai-phap" className="transition-colors hover:text-white">Tất cả ngành</Link></li>
+                  <li><Link to="/giai-phap/quan-ca-phe" className="transition-colors hover:text-white">Quán cà phê</Link></li>
+                  <li><Link to="/giai-phap/nha-hang" className="transition-colors hover:text-white">Nhà hàng</Link></li>
+                  <li><Link to="/giai-phap/thuong-mai-dien-tu" className="transition-colors hover:text-white">TMĐT</Link></li>
+                  <li><Link to="/giai-phap/phan-mem-saas" className="transition-colors hover:text-white">Phần mềm SaaS</Link></li>
                 </ul>
               </div>
 
@@ -134,11 +131,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   Tài nguyên
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/ngan-hang" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">78 Ngân hàng</Link></li>
-                  <li><Link to="/tich-hop" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">19 Tích hợp</Link></li>
-                  <li><Link to="/tai-lieu" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Tài liệu kỹ thuật</Link></li>
-                  <li><Link to="/kien-thuc" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Kiến thức</Link></li>
-                  <li><Link to="/hoi-dap" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Hỏi đáp</Link></li>
+                  <li><Link to="/ngan-hang" className="transition-colors hover:text-white">78 Ngân hàng</Link></li>
+                  <li><Link to="/tich-hop" className="transition-colors hover:text-white">19 Tích hợp</Link></li>
+                  <li><Link to="/tai-lieu" className="transition-colors hover:text-white">Tài liệu kỹ thuật</Link></li>
+                  <li><Link to="/kien-thuc" className="transition-colors hover:text-white">Kiến thức</Link></li>
+                  <li><Link to="/hoi-dap" className="transition-colors hover:text-white">Hỏi đáp</Link></li>
                 </ul>
               </div>
 
@@ -147,11 +144,11 @@ export function Layout({ children }: { children: ReactNode }) {
                   KiPay
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/ve-kipay" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Về KiPay &amp; Nguồn</Link></li>
-                  <li><Link to="/bao-mat" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Kiến trúc an toàn</Link></li>
-                  <li><Link to="/nhan-dien-thuong-hieu" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Thương hiệu</Link></li>
-                  <li><Link to="/lien-he" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Liên hệ</Link></li>
-                  <li><Link to="/so-do-trang" className="inline-block transition-all duration-300 ease-out hover:translate-x-0.5 hover:text-white">Sơ đồ trang</Link></li>
+                  <li><Link to="/ve-kipay" className="transition-colors hover:text-white">Về KiPay &amp; Nguồn</Link></li>
+                  <li><Link to="/bao-mat" className="transition-colors hover:text-white">Kiến trúc an toàn</Link></li>
+                  <li><Link to="/nhan-dien-thuong-hieu" className="transition-colors hover:text-white">Thương hiệu</Link></li>
+                  <li><Link to="/lien-he" className="transition-colors hover:text-white">Liên hệ</Link></li>
+                  <li><Link to="/so-do-trang" className="transition-colors hover:text-white">Sơ đồ trang</Link></li>
                 </ul>
               </div>
             </div>

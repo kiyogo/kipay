@@ -50,13 +50,12 @@
    KIPAY SILK MOTION SYSTEM — GPU-ONLY, GRADUAL & FLUID
    ========================================================= */
 
-/* 1. Signature KiPay cursor-origin radial ink-bloom buttons & tiles (780ms silk) */
+/* 1. Signature KiPay cursor-origin radial ink-bloom buttons — rock-solid in place, zero bounce/shift */
 .kipay-btn {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   transition:
-    transform 520ms var(--ease-silk),
     color 520ms var(--ease-silk),
     background-color 140ms ease 0ms;
 }
@@ -83,24 +82,9 @@
 
 .kipay-btn:hover,
 .kipay-btn:focus-visible {
-  transform: translateY(-2px);
   transition:
-    transform 520ms var(--ease-silk),
     color 520ms var(--ease-silk),
     background-color 180ms ease 560ms;
-}
-
-.kipay-btn:active {
-  transform: translateY(0) scale(0.985);
-  transition-duration: 160ms;
-}
-
-.kipay-btn svg:not([data-static="true"]) {
-  transition: transform 520ms var(--ease-silk);
-}
-
-.kipay-btn:hover svg:not([data-static="true"]) {
-  transform: translateX(4px);
 }
 
 .kipay-btn-blue {
@@ -139,15 +123,14 @@
   background-color: #1456c6;
 }
 
-/* 2. Secondary soft pill buttons — cursor-origin subtle radial bloom + gentle lift */
+/* 2. Secondary soft pill buttons — cursor-origin subtle radial bloom in place */
 .kipay-btn-soft {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   transition:
     background-color 560ms var(--ease-silk),
-    color 460ms var(--ease-silk),
-    transform 460ms var(--ease-silk);
+    color 460ms var(--ease-silk);
 }
 
 .kipay-btn-soft::before {
@@ -171,24 +154,7 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
-.kipay-btn-soft:hover {
-  transform: translateY(-1.5px);
-}
-
-.kipay-btn-soft:active {
-  transform: translateY(0) scale(0.985);
-  transition-duration: 160ms;
-}
-
-.kipay-btn-soft svg {
-  transition: transform 480ms var(--ease-silk);
-}
-
-.kipay-btn-soft:hover svg {
-  transform: translateX(4px);
-}
-
-/* 3. Editorial inline links — directional underline draw + arrow glide */
+/* 3. Editorial inline links — smooth color + underline fade, zero arrow jump */
 .kipay-link {
   position: relative;
   transition: color 440ms var(--ease-silk);
@@ -213,22 +179,13 @@
   transform-origin: left center;
 }
 
-.kipay-link svg {
-  transition: transform 480ms var(--ease-silk);
-}
-
-.kipay-link:hover svg {
-  transform: translateX(5px);
-}
-
-/* 4. Interactive brand tiles — cursor-origin radial ink-bloom & floating lift */
+/* 4. Interactive brand tiles — cursor-origin radial ink-bloom in place, zero lift */
 .kipay-tile {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   transition:
     background-color 540ms var(--ease-silk),
-    transform 520ms var(--ease-silk),
     color 460ms var(--ease-silk);
 }
 
@@ -253,15 +210,6 @@
   transform: translate(-50%, -50%) scale(1);
 }
 
-.kipay-tile:hover {
-  transform: translateY(-4px);
-}
-
-.kipay-tile:active {
-  transform: translateY(-1px) scale(0.99);
-  transition-duration: 180ms;
-}
-
 /* 5. Smooth GPU CSS grid accordion (FAQs & Mobile Menu) */
 .kipay-accordion {
   display: grid;
@@ -282,70 +230,43 @@
 }
 
 /* 6. Entrance & swap keyframes */
-@keyframes kipay-hero-in {
-  0% {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes kipay-mosaic-in {
-  0% {
-    opacity: 0;
-    transform: scale(0.96) translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
-}
-
 @keyframes kipay-menu-in {
   0% {
     opacity: 0;
-    transform: translateY(-8px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 @keyframes kipay-step-in {
   0% {
     opacity: 0;
-    transform: translateX(12px);
   }
   100% {
     opacity: 1;
-    transform: translateX(0);
   }
 }
 
 @keyframes kipay-stage-swap {
   0% {
     opacity: 0;
-    transform: scale(0.985);
   }
   100% {
     opacity: 1;
-    transform: scale(1);
   }
 }
 
-@keyframes kipay-page-in {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.animate-menu-in {
+  animation: kipay-menu-in 260ms var(--ease-silk) both;
+}
+
+.animate-step-in {
+  animation: kipay-step-in 320ms var(--ease-silk) both;
+}
+
+.animate-stage-swap {
+  animation: kipay-stage-swap 340ms var(--ease-silk) both;
 }
 
 @keyframes kipay-check-draw {
@@ -473,31 +394,14 @@
   animation-play-state: paused;
 }
 
-/* 7. Scroll reveal variants */
+/* 7. Scroll reveal — pure gentle opacity fade, ZERO movement */
 .reveal-base {
   opacity: 0;
-  transform: translateY(22px);
-  transition:
-    opacity 720ms var(--ease-liquid),
-    transform 760ms var(--ease-liquid);
-  will-change: opacity, transform;
-}
-
-.reveal-base[data-dir="left"] {
-  transform: translateX(-24px);
-}
-
-.reveal-base[data-dir="right"] {
-  transform: translateX(24px);
-}
-
-.reveal-base[data-dir="scale"] {
-  transform: scale(0.965) translateY(14px);
+  transition: opacity 520ms var(--ease-silk);
 }
 
 .reveal-visible {
   opacity: 1 !important;
-  transform: none !important;
 }
 
 .no-scrollbar {

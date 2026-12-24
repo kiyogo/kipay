@@ -124,7 +124,7 @@ export function SolutionsPage() {
                     id={ind.primaryPhoto}
                     alt={ind.primaryAlt}
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-2">

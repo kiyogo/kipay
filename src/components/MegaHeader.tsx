@@ -289,7 +289,7 @@ export function MegaHeader() {
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm trên KiPay"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#3A271D] transition-all duration-300 ease-out hover:scale-105 hover:bg-black/[0.06] hover:text-[#1456C6]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#3A271D] transition-colors hover:bg-black/[0.06] hover:text-[#1456C6]"
           >
             <Search className="h-4 w-4" />
           </Link>
@@ -343,9 +343,9 @@ export function MegaHeader() {
                       <li key={link.to}>
                         <Link
                           to={link.to}
-                          className="group block py-0.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1"
+                          className="group block py-0.5"
                         >
-                          <span className="text-sm font-semibold text-[#0B1F3A] transition-colors duration-300 group-hover:text-[#1456C6]">
+                          <span className="text-sm font-semibold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
                             {link.label}
                           </span>
                           {link.desc && (
@@ -372,15 +372,15 @@ export function MegaHeader() {
                     id={currentMega.spotlight.photo}
                     alt={currentMega.spotlight.alt}
                     sizes="360px"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#0B1F3A] transition-colors duration-300 group-hover:text-[#1456C6]">
+                    <p className="text-sm font-bold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
                       {currentMega.spotlight.title}
                     </p>
-                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 group-hover:text-[#F26522]" />
+                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors group-hover:text-[#F26522]" />
                   </div>
                   <p className="mt-1 text-xs text-[#4F5664]">{currentMega.spotlight.sub}</p>
                 </div>

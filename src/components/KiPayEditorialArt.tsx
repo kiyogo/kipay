@@ -1,8 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { RealPhoto } from './RealPhoto';
-import { Reveal } from './Reveal';
 import { REAL_BANKS } from '../data/realEcosystem';
 
 function useMinWidth(px: number) {
@@ -28,15 +27,15 @@ export function KiPayArtisticHero() {
 
   return (
     <section className="relative overflow-hidden bg-white lg:min-h-[min(calc(100vh-56px),960px)]">
-      {/* Right-bleeding rounded architectural mosaic — staggered silky entrance */}
+      {/* Right-bleeding rounded architectural mosaic — completely calm & steady */}
       {isLg && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute top-4 -right-4 bottom-20 w-[50%] xl:w-[51.5%]">
             <div className="grid h-full w-full grid-cols-12 grid-rows-6 gap-2.5">
               {/* LEFT STEPPED ZONE (cols 1–5) */}
-              <div style={{ animationDelay: '60ms' }} className="animate-mosaic-in col-start-3 col-span-2 row-start-1 row-span-1 rounded-[18px] bg-[#1456C6]" />
-              <div style={{ animationDelay: '110ms' }} className="animate-mosaic-in col-start-5 col-span-1 row-start-1 row-span-1 rounded-[14px] bg-[#F26522]" />
-              <div style={{ animationDelay: '150ms' }} className="animate-mosaic-in relative col-start-4 col-span-2 row-start-2 row-span-1 overflow-hidden rounded-[16px]">
+              <div className="col-start-3 col-span-2 row-start-1 row-span-1 rounded-[18px] bg-[#1456C6]" />
+              <div className="col-start-5 col-span-1 row-start-1 row-span-1 rounded-[14px] bg-[#F26522]" />
+              <div className="relative col-start-4 col-span-2 row-start-2 row-span-1 overflow-hidden rounded-[16px]">
                 <RealPhoto
                   id="photo-barista-pour"
                   alt="Pha chế cà phê tại quầy"
@@ -46,7 +45,7 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div style={{ animationDelay: '130ms' }} className="animate-mosaic-in relative col-start-1 col-span-5 row-start-3 row-span-2 overflow-hidden rounded-[22px]">
+              <div className="relative col-start-1 col-span-5 row-start-3 row-span-2 overflow-hidden rounded-[22px]">
                 <RealPhoto
                   id="art-vn-cafe-counter"
                   alt="Quầy cà phê Việt Nam đón khách"
@@ -56,7 +55,7 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div style={{ animationDelay: '200ms' }} className="animate-mosaic-in relative col-start-2 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
+              <div className="relative col-start-2 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
                   id="photo-fashion"
                   alt="Cửa hàng thời trang hiện đại"
@@ -67,7 +66,7 @@ export function KiPayArtisticHero() {
               </div>
 
               {/* RIGHT SEALED ZONE (cols 6–12) — 2 + 2 + 2 = 6 rows across EVERY column */}
-              <div style={{ animationDelay: '90ms' }} className="animate-mosaic-in relative col-start-6 col-span-7 row-start-1 row-span-2 overflow-hidden rounded-[22px]">
+              <div className="relative col-start-6 col-span-7 row-start-1 row-span-2 overflow-hidden rounded-[22px]">
                 <RealPhoto
                   id="art-saigon-bluehour"
                   alt="Thành phố Hồ Chí Minh bên sông Sài Gòn"
@@ -77,7 +76,7 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div style={{ animationDelay: '170ms' }} className="animate-mosaic-in relative col-start-6 col-span-4 row-start-3 row-span-2 overflow-hidden rounded-[22px]">
+              <div className="relative col-start-6 col-span-4 row-start-3 row-span-2 overflow-hidden rounded-[22px]">
                 <RealPhoto
                   id="photo-saigon-cafe"
                   alt="Quán cà phê Sài Gòn buổi tối"
@@ -87,7 +86,7 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div style={{ animationDelay: '220ms' }} className="animate-mosaic-in relative col-start-10 col-span-3 row-start-3 row-span-2 overflow-hidden rounded-[20px]">
+              <div className="relative col-start-10 col-span-3 row-start-3 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
                   id="photo-restaurant"
                   alt="Không gian nhà hàng ấm cúng"
@@ -97,7 +96,7 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div style={{ animationDelay: '250ms' }} className="animate-mosaic-in relative col-start-6 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
+              <div className="relative col-start-6 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
                   id="photo-hotel"
                   alt="Khu nghỉ dưỡng ven biển Việt Nam"
@@ -107,7 +106,7 @@ export function KiPayArtisticHero() {
                 />
               </div>
 
-              <div style={{ animationDelay: '280ms' }} className="animate-mosaic-in col-start-10 col-span-3 row-start-5 row-span-2 flex items-center justify-center rounded-[22px] bg-[#0B1F3A] p-6">
+              <div className="col-start-10 col-span-3 row-start-5 row-span-2 flex items-center justify-center rounded-[22px] bg-[#0B1F3A] p-6">
                 <svg viewBox="0 0 88 64" className="h-12 w-auto" fill="none">
                   <path d="M18 8H84L74 28H8L18 8Z" fill="#1456C6" />
                   <path d="M10 36H76L66 56H0L10 36Z" fill="#F26522" />
@@ -118,12 +117,12 @@ export function KiPayArtisticHero() {
         </div>
       )}
 
-      {/* Main Hero Content Container — choreographed headline & silky 3-color dock */}
+      {/* Main Hero Content Container — rock-solid headline & calm 3-color dock */}
       <div className="relative z-10 mx-auto flex max-w-[1380px] flex-col justify-between px-5 pt-14 pb-10 sm:px-8 sm:pt-20 lg:min-h-[min(calc(100vh-56px),960px)] lg:pt-16 lg:pb-8">
         <div className="max-w-[580px] lg:my-auto lg:pb-16">
           <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-[-0.03em] text-[#0B1F3A] sm:text-[42px] lg:text-[42px] xl:text-[48px]">
-            <span className="animate-hero-in block">Thanh toán nhanh gọn</span>
-            <span style={{ animationDelay: '100ms' }} className="animate-hero-in mt-2 block text-[#1456C6]">
+            <span className="block">Thanh toán nhanh gọn</span>
+            <span className="mt-2 block text-[#1456C6]">
               Tiền về thẳng ngân hàng
             </span>
           </h1>
@@ -159,11 +158,8 @@ export function KiPayArtisticHero() {
           </div>
         )}
 
-        {/* Vibrant 3-Color KiPay Brand Dock — silky hover transitions & signature diagonal fill on CTA tile */}
-        <div
-          style={{ animationDelay: '200ms' }}
-          className="animate-hero-in relative z-20 mt-10 grid grid-cols-1 gap-3 rounded-[28px] bg-white p-2 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4"
-        >
+        {/* Vibrant 3-Color KiPay Brand Dock — cursor-origin radial ink-bloom in place, zero movement */}
+        <div className="relative z-20 mt-10 grid grid-cols-1 gap-3 rounded-[28px] bg-white p-2 sm:grid-cols-2 lg:mt-6 lg:grid-cols-4">
           <Link
             to="/san-pham/qr-tai-quay"
             className="kipay-tile group flex flex-col justify-between rounded-[20px] bg-[#FFF0E6] p-5 hover:bg-[#FFE0CA]"
@@ -176,11 +172,11 @@ export function KiPayArtisticHero() {
                 height={24}
                 className="h-6 w-auto object-contain"
               />
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:bg-[#F26522] group-hover:text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-colors group-hover:bg-[#F26522] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-7 text-[17px] font-bold text-[#3A271D] transition-colors duration-400 group-hover:text-[#C84B11]">
+            <p className="mt-7 text-[17px] font-bold text-[#3A271D] transition-colors group-hover:text-[#C84B11]">
               Thu tiền tại quầy
             </p>
           </Link>
@@ -195,11 +191,11 @@ export function KiPayArtisticHero() {
                 <img src="/logos/integrations/shopify.svg" alt="Shopify" width={20} height={20} className="h-5 w-5 object-contain" />
                 <img src="/logos/integrations/wordpress.svg" alt="WordPress" width={20} height={20} className="h-5 w-5 object-contain" />
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:bg-[#1456C6] group-hover:text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-colors group-hover:bg-[#1456C6] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-7 text-[17px] font-bold text-[#0B1F3A] transition-colors duration-400 group-hover:text-[#1456C6]">
+            <p className="mt-7 text-[17px] font-bold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
               Bán hàng trực tuyến
             </p>
           </Link>
@@ -214,11 +210,11 @@ export function KiPayArtisticHero() {
                 <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
                 <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:bg-[#3A271D] group-hover:text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-colors group-hover:bg-[#3A271D] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
-            <p className="mt-7 text-[17px] font-bold text-[#3A271D] transition-colors duration-400 group-hover:text-[#1456C6]">
+            <p className="mt-7 text-[17px] font-bold text-[#3A271D] transition-colors group-hover:text-[#1456C6]">
               78 ngân hàng Việt Nam
             </p>
           </Link>
@@ -232,7 +228,7 @@ export function KiPayArtisticHero() {
                 <path d="M8 3H38L33 13H3L8 3Z" fill="#FFFFFF" />
                 <path d="M4 17H34L29 27H0L4 17Z" fill="#FFBE98" />
               </svg>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/18 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/18 text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
@@ -249,37 +245,12 @@ export function KiPayArtisticHero() {
  */
 export function KiPayQrGatewayFeature() {
   const isSm = useMinWidth(640);
-  const sectionRef = useRef<HTMLElement>(null);
-  const [parallax, setParallax] = useState(0);
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 900;
-      const progress = Math.max(-1, Math.min(1, (rect.top + rect.height * 0.5 - vh * 0.5) / vh));
-      setParallax(progress);
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
-  }, []);
 
   return (
-    <section ref={sectionRef} className="overflow-x-clip bg-white py-20 lg:py-26">
+    <section className="overflow-x-clip bg-white py-20 lg:py-26">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <Reveal direction="left" className="min-w-0 lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl lg:text-[42px]">
               Cổng thanh toán mã QR
             </h2>
@@ -298,35 +269,23 @@ export function KiPayQrGatewayFeature() {
                 Thử tạo mã QR
               </Link>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal direction="scale" delay={100} className="relative flex min-h-[460px] items-center justify-center lg:col-span-7 lg:min-h-[540px]">
+          <div className="relative flex min-h-[460px] items-center justify-center lg:col-span-7 lg:min-h-[540px]">
             <svg
               viewBox="0 0 740 500"
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 h-full w-full"
               fill="none"
             >
-              <path
-                d="M96 86H696L636 238H36L96 86Z"
-                fill="#F1F5FB"
-                style={{ transform: `translate3d(${(parallax * -10).toFixed(1)}px, 0, 0)` }}
-              />
-              <path
-                d="M138 156H676L634 260H96L138 156Z"
-                fill="#1456C6"
-                style={{ transform: `translate3d(${(parallax * 22).toFixed(1)}px, 0, 0)` }}
-              />
-              <path
-                d="M92 288H630L588 392H50L92 288Z"
-                fill="#F26522"
-                style={{ transform: `translate3d(${(parallax * -22).toFixed(1)}px, 0, 0)` }}
-              />
+              <path d="M96 86H696L636 238H36L96 86Z" fill="#F1F5FB" />
+              <path d="M138 156H676L634 260H96L138 156Z" fill="#1456C6" />
+              <path d="M92 288H630L588 392H50L92 288Z" fill="#F26522" />
             </svg>
 
             <div className="relative z-10 flex items-center justify-center gap-6 sm:gap-8">
               {isSm && (
-                <div className="mt-24 w-[240px] shrink-0 overflow-hidden rounded-[24px] bg-white transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2.5">
+                <div className="mt-24 w-[240px] shrink-0 overflow-hidden rounded-[24px] bg-white">
                   <RealPhoto
                     id="ui-paid-card"
                     alt="Xác nhận thanh toán thành công 115.000 đ"
@@ -336,7 +295,7 @@ export function KiPayQrGatewayFeature() {
                 </div>
               )}
 
-              <div className="w-[262px] shrink-0 rounded-[40px] bg-[#0B1F3A] p-[9px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2.5 sm:w-[278px]">
+              <div className="w-[262px] shrink-0 rounded-[40px] bg-[#0B1F3A] p-[9px] sm:w-[278px]">
                 <div className="overflow-hidden rounded-[31px] bg-white">
                   <RealPhoto
                     id="ui-cafe-mobile"
@@ -347,7 +306,7 @@ export function KiPayQrGatewayFeature() {
                 </div>
               </div>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>
@@ -362,7 +321,7 @@ export function KiPayDashboardFeature() {
     <section className="overflow-x-clip bg-white py-20 lg:py-26">
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          <Reveal direction="scale" className="relative order-2 lg:order-1 lg:col-span-7">
+          <div className="relative order-2 lg:order-1 lg:col-span-7">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -top-5 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[14px] bg-[#1456C6] sm:block"
@@ -372,7 +331,7 @@ export function KiPayDashboardFeature() {
               className="pointer-events-none absolute -right-4 -bottom-5 hidden h-20 w-44 -skew-x-[18deg] rounded-[14px] bg-[#F26522] sm:block"
             />
 
-            <div className="relative z-10 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-2 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 sm:p-2.5">
+            <div className="relative z-10 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-2 sm:p-2.5">
               <div className="overflow-hidden rounded-[17px] bg-white">
                 <RealPhoto
                   id="ui-dashboard"
@@ -382,18 +341,18 @@ export function KiPayDashboardFeature() {
                 />
               </div>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal direction="right" delay={100} className="order-1 min-w-0 lg:order-2 lg:col-span-5">
+          <div className="order-1 min-w-0 lg:order-2 lg:col-span-5">
             <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl lg:text-[42px]">
               Theo dõi rõ từng đơn
             </h2>
 
             <div className="mt-7 flex flex-wrap items-center gap-5">
-              <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={22} className="h-5 w-auto object-contain transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110" />
-              <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={48} height={22} className="h-5 w-auto object-contain transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110" />
-              <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={54} height={22} className="h-5 w-auto object-contain transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110" />
-              <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={72} height={22} className="h-4 w-auto object-contain transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110" />
+              <img src="/logos/banks-opt/vcb.webp" alt="Vietcombank" width={64} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/mb.webp" alt="MB Bank" width={48} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={54} height={22} className="h-5 w-auto object-contain" />
+              <img src="/logos/banks-opt/tcb.webp" alt="Techcombank" width={72} height={22} className="h-4 w-auto object-contain" />
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
@@ -411,7 +370,7 @@ export function KiPayDashboardFeature() {
                 Tổ chức mã giao dịch
               </Link>
             </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>
@@ -440,7 +399,7 @@ function BankMarqueeRow({
           key={`${bank.code}-${i}`}
           to={`/ngan-hang/${bank.code.toLowerCase()}`}
           title={bank.shortName}
-          className="flex h-12 shrink-0 items-center justify-center transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110"
+          className="flex h-12 shrink-0 items-center justify-center opacity-90 transition-opacity hover:opacity-100"
         >
           <img
             src={bank.logoPath}

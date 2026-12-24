@@ -103,7 +103,7 @@ export function IntegrationsPage() {
                   width={32}
                   height={32}
                   loading="lazy"
-                  className="mt-0.5 h-8 w-8 shrink-0 object-contain transition-transform group-hover:scale-110"
+                  className="mt-0.5 h-8 w-8 shrink-0 object-contain"
                 />
                 <div>
                   <h2 className="text-base font-bold text-[#111318]">{item.name}</h2>

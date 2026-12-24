@@ -25,7 +25,7 @@ export function HeroComposite() {
       </div>
 
       {/* Real official VietQR tilted naturally breaking lower-left edge */}
-      <div className="relative z-10 -mt-20 ml-3 w-44 -rotate-3 rounded-2xl bg-white p-2.5 transition-transform duration-500 hover:rotate-0 sm:absolute sm:-bottom-10 sm:left-5 sm:mt-0 sm:ml-0 sm:w-48 lg:-bottom-12 lg:-left-10 lg:w-52">
+      <div className="relative z-10 -mt-20 ml-3 w-44 -rotate-3 rounded-2xl bg-white p-2.5 sm:absolute sm:-bottom-10 sm:left-5 sm:mt-0 sm:ml-0 sm:w-48 lg:-bottom-12 lg:-left-10 lg:w-52">
         <img
           src="/images/vietqr-official-sample.svg"
           alt="Mã VietQR chuẩn NAPAS 247"

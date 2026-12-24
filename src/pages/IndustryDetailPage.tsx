@@ -315,7 +315,7 @@ export function IndustryDetailPage() {
                     id={item.primaryPhoto}
                     alt={item.primaryAlt}
                     sizes="(max-width: 768px) 100vw, 25vw"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
                 <p className="mt-3 text-base font-bold text-[#111318] group-hover:text-[#E8432E]">

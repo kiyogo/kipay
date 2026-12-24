@@ -169,24 +169,24 @@ export function CheckoutFloatingStage() {
               key={s.id}
               type="button"
               onClick={() => switchStore(s.id)}
-              className={`flex cursor-pointer items-center justify-between gap-3 rounded-[22px] px-5 py-4 text-left transition-all duration-450 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`flex cursor-pointer items-center justify-between gap-3 rounded-[22px] px-5 py-4 text-left transition-colors ${
                 active
-                  ? 'translate-x-1 bg-white text-[#0B1F3A]'
-                  : 'bg-white/[0.06] text-white/85 hover:translate-x-1 hover:bg-white/[0.13]'
+                  ? 'bg-white text-[#0B1F3A]'
+                  : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.13]'
               }`}
             >
               <div>
-                <p className={`text-sm font-bold transition-colors duration-400 sm:text-base ${active ? 'text-[#0B1F3A]' : 'text-white'}`}>
+                <p className={`text-sm font-bold transition-colors sm:text-base ${active ? 'text-[#0B1F3A]' : 'text-white'}`}>
                   {s.label}
                 </p>
-                <p className={`mt-0.5 font-mono text-xs transition-colors duration-400 ${active ? 'text-[#1456C6]' : 'text-white/60'}`}>
+                <p className={`mt-0.5 font-mono text-xs transition-colors ${active ? 'text-[#1456C6]' : 'text-white/60'}`}>
                   {s.amountText}
                 </p>
               </div>
               <span
                 aria-hidden="true"
-                className={`h-2.5 w-2.5 shrink-0 rounded-full transition-all duration-400 ${
-                  active ? 'scale-110 bg-[#F26522]' : 'bg-white/25'
+                className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+                  active ? 'bg-[#F26522]' : 'bg-white/25'
                 }`}
               />
             </button>
@@ -299,19 +299,19 @@ export function CheckoutFloatingStage() {
                   <button
                     type="button"
                     onClick={() => setStep('vietqr')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:bg-[#EDF3FF]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <img src="/logos/vietqr-official.svg" alt="VietQR" width={54} height={22} className="h-6 w-12 object-contain" />
                       <span className="text-[15px] font-bold text-[#0B1F3A]">Chuyển khoản VietQR</span>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-[#1456C6]" />
+                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setStep('card')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:bg-[#EDF3FF]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#EDF4FF] text-[#1456C6]">
@@ -319,13 +319,13 @@ export function CheckoutFloatingStage() {
                       </span>
                       <span className="text-[15px] font-bold text-[#0B1F3A]">Thẻ Visa, Mastercard, JCB</span>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-[#1456C6]" />
+                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setStep('wallet')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:bg-[#EDF3FF]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#1456C6] text-white">
@@ -338,13 +338,13 @@ export function CheckoutFloatingStage() {
                         </span>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-[#1456C6]" />
+                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setStep('scratch')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:bg-[#EDF3FF]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <span className="flex h-10 w-12 items-center justify-center rounded-xl bg-[#FFF3EC] text-[#F26522]">
@@ -352,19 +352,19 @@ export function CheckoutFloatingStage() {
                       </span>
                       <span className="text-[15px] font-bold text-[#0B1F3A]">Thẻ cào điện thoại</span>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-[#1456C6]" />
+                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setStep('napas')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1 hover:bg-[#EDF3FF]"
+                    className="group flex w-full cursor-pointer items-center justify-between rounded-[18px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
                   >
                     <div className="flex items-center gap-4">
                       <img src="/logos/napas247-official.svg" alt="NAPAS" width={54} height={16} className="h-4 w-12 object-contain" />
                       <span className="text-[15px] font-bold text-[#0B1F3A]">Thẻ ATM nội địa NAPAS</span>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1 group-hover:text-[#1456C6]" />
+                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
                   </button>
                 </div>
               )}
@@ -701,7 +701,7 @@ export function StoreFloatingVisual({
         id={bgPhoto}
         alt={bgAlt}
         sizes={sizes}
-        className={`${bgClassName} transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]`}
+        className={bgClassName}
       />
       <div
         aria-hidden="true"
@@ -711,7 +711,7 @@ export function StoreFloatingVisual({
       {variant === 'cafe' && (
         <>
           {isDesktop && (
-            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[20px] bg-white transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5">
+            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[20px] bg-white">
               <RealPhoto
                 id="ui-paid-card"
                 alt="Xác nhận thanh toán thành công Kiyo Coffee 115.000 đ"
@@ -720,7 +720,7 @@ export function StoreFloatingVisual({
               />
             </div>
           )}
-          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[26px] bg-[#0B1F3A] p-[6px] transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
+          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[26px] bg-[#0B1F3A] p-[6px] sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
             <div className="overflow-hidden rounded-[20px] bg-white sm:rounded-[26px]">
               <RealPhoto
                 id="ui-cafe-mobile"
@@ -734,7 +734,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'restaurant' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 sm:w-[54%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white sm:w-[54%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-restaurant"
             alt="Trang thanh toán Bếp Phố 680.000 đ qua MB Bank VietQR"
@@ -745,7 +745,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'fashion' && (
-        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 sm:w-[54%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[18px] bg-white sm:w-[54%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-fashion"
             alt="Trang chọn phương thức thanh toán Mộc Linen 490.000 đ"
@@ -756,7 +756,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'hotel' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[16px] bg-white transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 sm:w-[60%] sm:rounded-[18px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[16px] bg-white sm:w-[60%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-hotel"
             alt="Trang đặt cọc Làng Biển Resort 1.500.000 đ qua BIDV VietQR"
@@ -767,7 +767,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'ecommerce' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[18px] bg-white transition-transform duration-650 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-2.5 sm:w-[52%] sm:rounded-[20px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[18px] bg-white sm:w-[52%] sm:rounded-[20px]">
           <RealPhoto
             id="ui-ecommerce"
             alt="Trang thanh toán đơn giao nhanh Kiyo Mart 320.000 đ qua Techcombank"
