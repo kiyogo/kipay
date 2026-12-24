@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy, Minus, Plus, Printer } from 'lucide-react';
 import { RealPhoto } from '../RealPhoto';
+import { DEMO_VIDEOS, DemoVideoGrid } from '../DemoVideoPlayer';
 import type { ProductSpec } from '../../data/siteCatalog';
 
 const MENU_ITEMS = [
@@ -382,6 +383,11 @@ export function QuanLyDongTienView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
+      <DemoVideoGrid
+        heading="Video demo quy ước cú pháp và đối soát tự động"
+        videos={[DEMO_VIDEOS.cashflowReconcile, DEMO_VIDEOS.webhookHmac]}
+      />
+
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="space-y-10">
           {product.sections.map((sec) => (
@@ -501,6 +507,13 @@ export function WebhookProductView({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoGrid
+        heading="Video thao tác thực tế Webhook và API"
+        subtitle="Từ bắn sự kiện HMAC-SHA256, xử lý gửi lại khi lỗi mạng đến gọi API tra cứu danh bạ 78 ngân hàng."
+        videos={[DEMO_VIDEOS.webhookHmac, DEMO_VIDEOS.webhookRetry, DEMO_VIDEOS.apiBanks]}
+        columns={3}
+      />
 
       <section className="mx-auto max-w-5xl px-5 py-18 sm:px-8 lg:py-22">
         <div className="grid gap-10 md:grid-cols-3">

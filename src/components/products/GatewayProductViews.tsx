@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { RealPhoto } from '../RealPhoto';
 import { CheckoutFloatingStage } from '../FloatingProductStages';
+import { DEMO_VIDEOS, DemoVideoGrid } from '../DemoVideoPlayer';
 import { FEATURED_BANKS } from '../../data/realEcosystem';
 import type { ProductSpec } from '../../data/siteCatalog';
 
@@ -56,6 +57,13 @@ export function CongThanhToanView({ product }: { product: ProductSpec }) {
           <CheckoutFloatingStage />
         </div>
       </section>
+
+      <DemoVideoGrid
+        heading="Video thao tác thực tế cổng thanh toán"
+        subtitle="Xem trực tiếp các luồng quét mã VietQR động, chuyển đổi thẻ và nhúng trang thanh toán trên website."
+        videos={[DEMO_VIDEOS.gatewayVietqr, DEMO_VIDEOS.gatewayCardWallet, DEMO_VIDEOS.qrOnline]}
+        columns={3}
+      />
 
       <section className="mx-auto max-w-5xl px-5 py-18 sm:px-8 lg:py-24">
         <div className="space-y-12">
@@ -146,6 +154,11 @@ export function PaymentLinkView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
+      <DemoVideoGrid
+        heading="Video thao tác tạo và mở liên kết thanh toán"
+        videos={[DEMO_VIDEOS.paymentLink, DEMO_VIDEOS.gatewayVietqr]}
+      />
+
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -205,6 +218,11 @@ export function QrTrucTuyenView({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoGrid
+        heading="Video demo thanh toán QR trực tuyến"
+        videos={[DEMO_VIDEOS.qrOnline, DEMO_VIDEOS.gatewayVietqr]}
+      />
 
       <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
         <div className="space-y-12">
@@ -271,6 +289,11 @@ export function VietQrProductView({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoGrid
+        heading="Video demo API ngân hàng và mã VietQR"
+        videos={[DEMO_VIDEOS.apiBanks, DEMO_VIDEOS.gatewayVietqr]}
+      />
 
       {/* Show ALL 6 EMVCo fields directly without tabs */}
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
@@ -342,6 +365,11 @@ export function Napas247View({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoGrid
+        heading="Video demo chuyển mạch NAPAS 247 và đối soát"
+        videos={[DEMO_VIDEOS.gatewayVietqr, DEMO_VIDEOS.cashflowReconcile]}
+      />
 
       {/* Clean A2A Direct Transfer Flow */}
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">

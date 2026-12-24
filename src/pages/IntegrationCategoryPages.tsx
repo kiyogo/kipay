@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
+import { DEMO_VIDEOS, DemoVideoGrid, type DemoVideoSpec } from '../components/DemoVideoPlayer';
 import { REAL_PLATFORMS, type PlatformGroup } from '../data/realEcosystem';
 
 interface CategoryConfig {
@@ -14,6 +15,7 @@ interface CategoryConfig {
   photoAlt: string;
   snippetTitle: string;
   snippet: string;
+  videos: DemoVideoSpec[];
 }
 
 const CONFIGS: Record<string, CategoryConfig> = {
@@ -32,6 +34,7 @@ const CONFIGS: Record<string, CategoryConfig> = {
   width="320"
   height="380"
 />`,
+    videos: [DEMO_VIDEOS.qrOnline, DEMO_VIDEOS.paymentLink],
   },
   notify: {
     path: '/tich-hop/thong-bao-tu-dong',
@@ -49,6 +52,7 @@ const CONFIGS: Record<string, CategoryConfig> = {
   "description": "CF Q1 DON 104",
   "verifiedBy": "HMAC-SHA256"
 }`,
+    videos: [DEMO_VIDEOS.webhookHmac, DEMO_VIDEOS.webhookRetry],
   },
   backend: {
     path: '/tich-hop/cong-nghe-backend',
@@ -62,6 +66,7 @@ const CONFIGS: Record<string, CategoryConfig> = {
     snippet: `const res = await fetch('https://api.vietqr.io/v2/banks');
 const { data: banks } = await res.json();
 // Mỗi mục có: code, shortName, name, bin, swift_code, logo`,
+    videos: [DEMO_VIDEOS.apiBanks, DEMO_VIDEOS.webhookHmac],
   },
 };
 
@@ -148,6 +153,11 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
           </pre>
         </div>
       </div>
+
+      <DemoVideoGrid
+        heading="Video thao tác thực tế"
+        videos={config.videos}
+      />
     </div>
   );
 }
