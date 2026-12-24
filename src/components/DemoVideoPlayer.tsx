@@ -7,391 +7,103 @@ export interface DemoVideoSpec {
   poster: string;
 }
 
+const v = (id: string, label: string): DemoVideoSpec => ({
+  id,
+  label,
+  src: `/videos/demo-${id}.mp4`,
+  poster: `/videos/demo-${id}.webp`,
+});
+
 export const DEMO_VIDEOS = {
-  gatewayVietqr: {
-    id: 'gateway-vietqr',
-    label: 'Thao tác cổng thanh toán VietQR KiPay',
-    src: '/videos/demo-gateway-vietqr.mp4',
-    poster: '/videos/demo-gateway-vietqr.webp',
-  },
-  checkoutCard: {
-    id: 'checkout-card',
-    label: 'Thao tác thanh toán thẻ quốc tế KiPay',
-    src: '/videos/demo-checkout-card.mp4',
-    poster: '/videos/demo-checkout-card.webp',
-  },
-  checkoutWallet: {
-    id: 'checkout-wallet',
-    label: 'Thao tác thanh toán Ví KiPay',
-    src: '/videos/demo-checkout-wallet.mp4',
-    poster: '/videos/demo-checkout-wallet.webp',
-  },
-  qrOnline: {
-    id: 'qr-online',
-    label: 'Thao tác thanh toán QR quán cà phê KiPay',
-    src: '/videos/demo-qr-online.mp4',
-    poster: '/videos/demo-qr-online.webp',
-  },
-  showcaseEcommerce: {
-    id: 'showcase-ecommerce',
-    label: 'Thao tác thanh toán thương mại điện tử Kiyo Mart',
-    src: '/videos/demo-showcase-ecommerce.mp4',
-    poster: '/videos/demo-showcase-ecommerce.webp',
-  },
-  showcaseFashion: {
-    id: 'showcase-fashion',
-    label: 'Thao tác chọn nhiều phương thức thanh toán Mộc Linen',
-    src: '/videos/demo-showcase-fashion.mp4',
-    poster: '/videos/demo-showcase-fashion.webp',
-  },
-  showcaseRestaurant: {
-    id: 'showcase-restaurant',
-    label: 'Thao tác thanh toán nhà hàng Bếp Phố',
-    src: '/videos/demo-showcase-restaurant.mp4',
-    poster: '/videos/demo-showcase-restaurant.webp',
-  },
-  showcaseHotel: {
-    id: 'showcase-hotel',
-    label: 'Thao tác đặt cọc khách sạn Làng Biển Resort',
-    src: '/videos/demo-showcase-hotel.mp4',
-    poster: '/videos/demo-showcase-hotel.webp',
-  },
-  showcasePaid: {
-    id: 'showcase-paid',
-    label: 'Màn hình xác nhận thanh toán thành công KiPay',
-    src: '/videos/demo-showcase-paid.mp4',
-    poster: '/videos/demo-showcase-paid.webp',
-  },
-  showcaseDashboard: {
-    id: 'showcase-dashboard',
-    label: 'Tổng quan dòng tiền thời gian thực KiPay',
-    src: '/videos/demo-showcase-dashboard.mp4',
-    poster: '/videos/demo-showcase-dashboard.webp',
-  },
-  showcaseBankSwitch: {
-    id: 'showcase-bank-switch',
-    label: 'Chuyển đổi ngân hàng VietQR trực tiếp KiPay',
-    src: '/videos/demo-showcase-bank-switch.mp4',
-    poster: '/videos/demo-showcase-bank-switch.webp',
-  },
-  showcasePosCounter: {
-    id: 'showcase-pos-counter',
-    label: 'Thao tác POS quầy bán hàng sinh mã VietQR động',
-    src: '/videos/demo-showcase-pos-counter.mp4',
-    poster: '/videos/demo-showcase-pos-counter.webp',
-  },
-  showcaseSoundbox: {
-    id: 'showcase-soundbox',
-    label: 'Mô phỏng loa thông báo nhận tiền VietQR KiPay',
-    src: '/videos/demo-showcase-soundbox.mp4',
-    poster: '/videos/demo-showcase-soundbox.webp',
-  },
-  showcaseWebhookHub: {
-    id: 'showcase-webhook-hub',
-    label: 'Điều phối sự kiện Webhook tới Telegram, Discord, n8n',
-    src: '/videos/demo-showcase-webhook-hub.mp4',
-    poster: '/videos/demo-showcase-webhook-hub.webp',
-  },
-  showcaseReconcileCsv: {
-    id: 'showcase-reconcile-csv',
-    label: 'Đối soát sao kê tự động và xuất CSV KiPay',
-    src: '/videos/demo-showcase-reconcile-csv.mp4',
-    poster: '/videos/demo-showcase-reconcile-csv.webp',
-  },
-  apiBanks: {
-    id: 'api-banks',
-    label: 'Thao tác API tạo đơn và tra cứu phương thức KiPay',
-    src: '/videos/demo-api-banks.mp4',
-    poster: '/videos/demo-api-banks.webp',
-  },
-  paymentLink: {
-    id: 'payment-link',
-    label: 'Thao tác API tạo liên kết thanh toán KiPay',
-    src: '/videos/demo-payment-link.mp4',
-    poster: '/videos/demo-payment-link.webp',
-  },
-  webhookHmac: {
-    id: 'webhook-hmac',
-    label: 'Thao tác xác thực chữ ký Webhook HMAC-SHA256 KiPay',
-    src: '/videos/demo-webhook-hmac.mp4',
-    poster: '/videos/demo-webhook-hmac.webp',
-  },
-  apiTransactions: {
-    id: 'api-transactions',
-    label: 'Thao tác API truy vấn danh sách và chi tiết giao dịch',
-    src: '/videos/demo-api-transactions.mp4',
-    poster: '/videos/demo-api-transactions.webp',
-  },
-  apiRefundReconcile: {
-    id: 'api-refund-reconcile',
-    label: 'Thao tác API đối soát và hoàn tiền KiPay',
-    src: '/videos/demo-api-refund-reconcile.mp4',
-    poster: '/videos/demo-api-refund-reconcile.webp',
-  },
-  apiCancelPayment: {
-    id: 'api-cancel-payment',
-    label: 'Thao tác API tạo và hủy giao dịch KiPay',
-    src: '/videos/demo-api-cancel-payment.mp4',
-    poster: '/videos/demo-api-cancel-payment.webp',
-  },
-  sdkSnippets: {
-    id: 'sdk-snippets',
-    label: 'Thao tác mã tích hợp SDK Node.js, PHP, Python KiPay',
-    src: '/videos/demo-sdk-snippets.mp4',
-    poster: '/videos/demo-sdk-snippets.webp',
-  },
-  cashflowReconcile: {
-    id: 'cashflow-reconcile',
-    label: 'Mô phỏng trạng thái giao dịch Sandbox KiPay',
-    src: '/videos/demo-cashflow-reconcile.mp4',
-    poster: '/videos/demo-cashflow-reconcile.webp',
-  },
-  sandboxEdgeCases: {
-    id: 'sandbox-edge-cases',
-    label: 'Mô phỏng chuyển thừa, muộn, thất bại, hết hạn KiPay',
-    src: '/videos/demo-sandbox-edge-cases.mp4',
-    poster: '/videos/demo-sandbox-edge-cases.webp',
-  },
-  merchantOverview: {
-    id: 'merchant-overview',
-    label: 'Cổng quản trị cửa hàng Merchant Portal KiPay',
-    src: '/videos/demo-merchant-overview.mp4',
-    poster: '/videos/demo-merchant-overview.webp',
-  },
-  merchantApiWebhook: {
-    id: 'merchant-api-webhook',
-    label: 'Quản lý ứng dụng, Payment Link, API và Webhook KiPay',
-    src: '/videos/demo-merchant-api-webhook.mp4',
-    poster: '/videos/demo-merchant-api-webhook.webp',
-  },
-  adminLedger: {
-    id: 'admin-ledger',
-    label: 'Quản trị sổ cái kép, đối soát và kiểm toán KiPay',
-    src: '/videos/demo-admin-ledger.mp4',
-    poster: '/videos/demo-admin-ledger.webp',
-  },
-  lookupTx: {
-    id: 'lookup-tx',
-    label: 'Tra cứu mã giao dịch công khai KiPay',
-    src: '/videos/demo-lookup-tx.mp4',
-    poster: '/videos/demo-lookup-tx.webp',
-  },
+  // Hosted Payment Gateway ONLY
+  gwVietqr: v('pure-gw-vietqr', 'Chọn chuyển khoản VietQR trên cổng thanh toán KiPay'),
+  gwMethods: v('gw-methods', 'Chuyển đổi phương thức thanh toán trên cổng thanh toán KiPay'),
+  gwCard: v('pure-gw-card', 'Chọn thanh toán thẻ quốc tế trên cổng thanh toán KiPay'),
+  gwWallet: v('pure-gw-wallet', 'Chọn thanh toán Ví KiPay trên cổng thanh toán KiPay'),
+
+  // Payment Links ONLY
+  plApiCreate: v('payment-link', 'Tạo liên kết thanh toán qua API POST /api/v1/payment-links'),
+  plMerchantList: v('pure-merchant-links', 'Danh sách Payment Links trên cổng quản trị Merchant'),
+
+  // Online VietQR ONLY
+  qrEcommerce: v('showcase-ecommerce', 'Thanh toán VietQR trực tuyến trên gian hàng Kiyo Mart'),
+  qrHotel: v('showcase-hotel', 'Thanh toán đặt cọc VietQR trực tuyến Làng Biển Resort'),
+  qrCafe: v('qr-online', 'Thanh toán VietQR Kiyo Coffee'),
+
+  // VietQR Bank BIN & SWIFT Switcher ONLY
+  vietqrSwitch1: v('vietqr-switch-1', 'Đổi mã VietQR giữa Vietcombank, MBBank, BIDV, Techcombank'),
+  vietqrSwitch2: v('vietqr-switch-2', 'Đổi mã VietQR giữa ACB, VPBank, TPBank, VIB'),
+
+  // NAPAS 247 Direct A2A ONLY
+  napasFlow: v('napas-flow', 'Luồng chuyển khoản trực tiếp liên ngân hàng NAPAS 247'),
+  napasPaid: v('showcase-paid', 'Xác nhận tiền về trực tiếp tài khoản Vietcombank'),
+
+  // Soundbox ONLY
+  soundbox1: v('soundbox-1', 'Loa thông báo nhận tiền VietQR các mức 50k, 280k, 115k'),
+  soundbox2: v('soundbox-2', 'Loa thông báo nhận tiền VietQR các mức 480k, 680k, 115k'),
+
+  // POS Counter ONLY
+  posBuildOrder: v('pos-build-order', 'Thêm bớt món trên POS tự cập nhật mã VietQR động'),
+  posConfirmPaid: v('pos-confirm-paid', 'Xác nhận hoàn tất thanh toán trên máy POS'),
+
+  // Standee QR ONLY
+  standeeQr: v('standee-qr', 'Chuyển đổi bốn mẫu bố cục Standee QR in ấn tại quầy'),
+  standeeBanks: v('standee-banks', 'Đổi ngân hàng hiển thị trên Standee QR tại quầy'),
+
+  // Counter Table QR ONLY
+  counterRestaurant: v('showcase-restaurant', 'Mã VietQR thanh toán tại bàn nhà hàng Bếp Phố'),
+
+  // Accounting & Double-Entry Ledger ONLY
+  acctReconcileCsv: v('showcase-reconcile-csv', 'Khớp lệnh sao kê tự động và xuất tệp CSV'),
+  acctAdminLedger: v('pure-admin-ledger', 'Sổ cái kép kế toán trên trang quản trị KiPay'),
+
+  // E-Invoice Receipt & Lookup ONLY
+  invReceipt: v('einvoice-receipt', 'Biên nhận thanh toán và in phiếu nhiệt K80 KiPay'),
+  invLookup: v('lookup-tx', 'Tra cứu mã giao dịch công khai KiPay'),
+
+  // Cashflow & Transactions ONLY
+  cfDashboard: v('showcase-dashboard', 'Tổng quan dòng tiền về tài khoản theo ngày'),
+  cfMerchantOverview: v('pure-merchant-overview', 'Tổng quan doanh số trên cổng quản trị Merchant'),
+  cfMerchantTxs: v('pure-merchant-txs', 'Danh sách giao dịch trên cổng quản trị Merchant'),
+
+  // Webhook ONLY
+  whCode: v('webhook-code', 'Xác thực chữ ký Webhook HMAC-SHA256 trên Node.js, Python, PHP, Go'),
+  whDispatch: v('webhook-dispatch', 'Điều phối sự kiện Webhook tới Telegram, Discord, Sheets, n8n'),
+  whMerchantLogs: v('pure-merchant-webhook', 'Nhật ký gửi Webhook thành công trên cổng Merchant'),
+
+  // REST API Endpoints ONLY (1 endpoint per clip)
+  apiCreate: v('pure-api-create', 'Gọi API tạo thanh toán POST /api/v1/payments'),
+  apiMethods: v('pure-api-methods', 'Gọi API danh sách phương thức GET /api/v1/payment-methods'),
+  apiTxs: v('pure-api-txs', 'Gọi API danh sách giao dịch GET /api/v1/transactions'),
+  apiGet: v('pure-api-get', 'Gọi API chi tiết giao dịch GET /api/v1/payments/{id}'),
+  apiRecon: v('pure-api-recon', 'Gọi API đối soát GET /api/v1/reconciliation'),
 } as const satisfies Record<string, DemoVideoSpec>;
 
 const V = DEMO_VIDEOS;
 
+// Strictly 1 feature per playlist — zero unrelated features mixed into any page!
 export const DEMO_PLAYLISTS = {
-  gateway: [
-    V.gatewayVietqr,
-    V.showcaseFashion,
-    V.showcaseDashboard,
-    V.checkoutCard,
-    V.showcaseEcommerce,
-    V.showcasePaid,
-    V.checkoutWallet,
-    V.showcaseRestaurant,
-    V.showcaseHotel,
-    V.lookupTx,
-  ],
-  paymentLink: [
-    V.paymentLink,
-    V.showcaseEcommerce,
-    V.merchantApiWebhook,
-    V.showcaseFashion,
-    V.apiBanks,
-    V.checkoutCard,
-    V.showcasePaid,
-    V.lookupTx,
-  ],
-  qrOnline: [
-    V.qrOnline,
-    V.showcaseEcommerce,
-    V.showcaseBankSwitch,
-    V.showcaseRestaurant,
-    V.showcaseHotel,
-    V.gatewayVietqr,
-    V.showcasePaid,
-    V.showcaseFashion,
-  ],
-  vietqr: [
-    V.showcaseBankSwitch,
-    V.apiBanks,
-    V.qrOnline,
-    V.showcasePosCounter,
-    V.showcaseSoundbox,
-    V.showcaseRestaurant,
-    V.showcaseHotel,
-    V.showcasePaid,
-  ],
-  napas247: [
-    V.cashflowReconcile,
-    V.showcaseBankSwitch,
-    V.adminLedger,
-    V.sandboxEdgeCases,
-    V.lookupTx,
-    V.showcaseReconcileCsv,
-    V.gatewayVietqr,
-    V.showcasePaid,
-  ],
-  soundbox: [
-    V.showcaseSoundbox,
-    V.showcasePosCounter,
-    V.qrOnline,
-    V.showcasePaid,
-    V.showcaseBankSwitch,
-    V.showcaseRestaurant,
-  ],
-  mayPos: [
-    V.showcasePosCounter,
-    V.checkoutCard,
-    V.showcasePaid,
-    V.showcaseRestaurant,
-    V.showcaseSoundbox,
-    V.showcaseBankSwitch,
-  ],
-  standeeQr: [
-    V.showcaseBankSwitch,
-    V.qrOnline,
-    V.showcaseRestaurant,
-    V.showcaseHotel,
-    V.showcasePaid,
-    V.showcaseSoundbox,
-  ],
-  qrCounter: [
-    V.showcaseRestaurant,
-    V.showcasePosCounter,
-    V.showcaseSoundbox,
-    V.qrOnline,
-    V.showcaseBankSwitch,
-    V.showcasePaid,
-  ],
-  phanMemPos: [
-    V.showcasePosCounter,
-    V.showcaseSoundbox,
-    V.showcaseRestaurant,
-    V.showcasePaid,
-    V.showcaseDashboard,
-    V.merchantOverview,
-    V.showcaseBankSwitch,
-  ],
-  accounting: [
-    V.showcaseReconcileCsv,
-    V.adminLedger,
-    V.merchantOverview,
-    V.apiRefundReconcile,
-    V.showcaseDashboard,
-    V.cashflowReconcile,
-    V.apiTransactions,
-  ],
-  einvoice: [
-    V.showcasePaid,
-    V.lookupTx,
-    V.merchantOverview,
-    V.showcaseReconcileCsv,
-    V.showcaseRestaurant,
-    V.showcaseHotel,
-  ],
-  cashflow: [
-    V.showcaseDashboard,
-    V.cashflowReconcile,
-    V.merchantOverview,
-    V.showcaseReconcileCsv,
-    V.adminLedger,
-    V.apiTransactions,
-    V.sandboxEdgeCases,
-    V.apiRefundReconcile,
-  ],
-  webhook: [
-    V.webhookHmac,
-    V.showcaseWebhookHub,
-    V.merchantApiWebhook,
-    V.sandboxEdgeCases,
-    V.apiTransactions,
-    V.showcaseSoundbox,
-    V.cashflowReconcile,
-    V.sdkSnippets,
-    V.adminLedger,
-    V.apiCancelPayment,
-    V.showcaseReconcileCsv,
-  ],
-  docs: [
-    V.apiBanks,
-    V.showcaseWebhookHub,
-    V.merchantApiWebhook,
-    V.sdkSnippets,
-    V.cashflowReconcile,
-    V.adminLedger,
-    V.apiTransactions,
-    V.showcaseReconcileCsv,
-    V.sandboxEdgeCases,
-    V.apiRefundReconcile,
-    V.lookupTx,
-    V.paymentLink,
-    V.showcaseBankSwitch,
-    V.webhookHmac,
-    V.gatewayVietqr,
-    V.apiCancelPayment,
-    V.showcaseDashboard,
-  ],
-  binRef: [
-    V.showcaseBankSwitch,
-    V.apiBanks,
-    V.qrOnline,
-    V.lookupTx,
-    V.gatewayVietqr,
-  ],
-  webhookGuide: [
-    V.webhookHmac,
-    V.showcaseWebhookHub,
-    V.merchantApiWebhook,
-    V.sandboxEdgeCases,
-    V.sdkSnippets,
-    V.showcaseReconcileCsv,
-    V.apiCancelPayment,
-    V.lookupTx,
-  ],
-  integrationCommerce: [
-    V.showcaseEcommerce,
-    V.showcaseFashion,
-    V.gatewayVietqr,
-    V.showcasePaid,
-    V.paymentLink,
-    V.qrOnline,
-    V.checkoutCard,
-    V.merchantOverview,
-  ],
-  integrationNotify: [
-    V.showcaseWebhookHub,
-    V.webhookHmac,
-    V.merchantApiWebhook,
-    V.sandboxEdgeCases,
-    V.showcaseSoundbox,
-    V.showcaseReconcileCsv,
-    V.cashflowReconcile,
-  ],
-  integrationBackend: [
-    V.sdkSnippets,
-    V.showcaseWebhookHub,
-    V.apiBanks,
-    V.adminLedger,
-    V.apiTransactions,
-    V.merchantApiWebhook,
-    V.apiRefundReconcile,
-    V.sandboxEdgeCases,
-    V.apiCancelPayment,
-    V.showcaseReconcileCsv,
-    V.webhookHmac,
-    V.showcaseBankSwitch,
-  ],
-  howItWorks: [
-    V.gatewayVietqr,
-    V.showcaseBankSwitch,
-    V.showcaseSoundbox,
-    V.cashflowReconcile,
-    V.showcaseReconcileCsv,
-    V.showcasePaid,
-    V.merchantOverview,
-  ],
+  gateway: [V.gwVietqr, V.gwMethods, V.gwCard, V.gwWallet],
+  paymentLink: [V.plApiCreate, V.plMerchantList],
+  qrOnline: [V.qrEcommerce, V.qrHotel, V.qrCafe],
+  vietqr: [V.vietqrSwitch1, V.vietqrSwitch2],
+  napas247: [V.napasFlow, V.napasPaid],
+  soundbox: [V.soundbox1, V.soundbox2],
+  mayPos: [V.posBuildOrder, V.posConfirmPaid],
+  standeeQr: [V.standeeQr, V.standeeBanks],
+  qrCounter: [V.counterRestaurant, V.qrCafe],
+  phanMemPos: [V.posBuildOrder, V.posConfirmPaid],
+  accounting: [V.acctReconcileCsv, V.acctAdminLedger],
+  einvoice: [V.invReceipt, V.invLookup],
+  cashflow: [V.cfDashboard, V.cfMerchantOverview, V.cfMerchantTxs],
+  webhook: [V.whCode, V.whDispatch, V.whMerchantLogs],
+  docs: [V.apiCreate, V.apiMethods, V.apiTxs, V.apiGet, V.apiRecon],
+  binRef: [V.vietqrSwitch1, V.vietqrSwitch2],
+  webhookGuide: [V.whCode, V.whMerchantLogs, V.whDispatch],
+  integrationCommerce: [V.qrEcommerce, V.gwVietqr, V.qrHotel],
+  integrationNotify: [V.whDispatch, V.whMerchantLogs, V.whCode],
+  integrationBackend: [V.apiCreate, V.apiTxs, V.apiGet, V.apiMethods, V.apiRecon],
+  howItWorks: [V.napasFlow, V.qrCafe, V.napasPaid],
 } as const satisfies Record<string, readonly DemoVideoSpec[]>;
 
 type DemoVideoProps =
@@ -405,7 +117,7 @@ export function DemoVideoCard(props: DemoVideoProps) {
   const playlist = useMemo<readonly DemoVideoSpec[]>(() => {
     if (props.videos && props.videos.length > 0) return props.videos;
     if (props.video) return [props.video];
-    return [V.gatewayVietqr];
+    return [V.gwVietqr];
   }, [props.video, props.videos]);
 
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -436,7 +148,6 @@ export function DemoVideoCard(props: DemoVideoProps) {
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
-  // Reset playlist cleanly if route changes
   useEffect(() => {
     switchingRef.current = false;
     if (swapTimerRef.current) {
@@ -482,7 +193,6 @@ export function DemoVideoCard(props: DemoVideoProps) {
     const loadedIdx = slotIndexRef.current[nxt];
 
     const commitSwap = () => {
-      // Keep outgoing frame 100% opaque underneath while incoming fades 0 -> 1 on top (zero brightness dip!)
       setFadingFromSlot(cur);
       setActiveSlot(nxt);
       activeSlotRef.current = nxt;
@@ -506,25 +216,21 @@ export function DemoVideoCard(props: DemoVideoProps) {
     nxtVid.currentTime = 0;
     const playPromise = nxtVid.play();
     if (playPromise && typeof playPromise.then === 'function') {
-      playPromise
-        .then(commitSwap)
-        .catch(() => {
-          // If standby failed to decode, jump one item ahead and release lock
-          const skipIdx = (loadedIdx + 1) % playlist.length;
-          setSlotIndex((prev) => {
-            const copy: [number, number] = [...prev];
-            copy[nxt] = skipIdx;
-            return copy;
-          });
-          switchingRef.current = false;
-          if (curVid && inViewRef.current) curVid.play().catch(() => {});
+      playPromise.then(commitSwap).catch(() => {
+        const skipIdx = (loadedIdx + 1) % playlist.length;
+        setSlotIndex((prev) => {
+          const copy: [number, number] = [...prev];
+          copy[nxt] = skipIdx;
+          return copy;
         });
+        switchingRef.current = false;
+        if (curVid && inViewRef.current) curVid.play().catch(() => {});
+      });
     } else {
       commitSwap();
     }
   }, [playlist.length]);
 
-  // Monitor active slot near EOF so crossfade starts seamlessly before the clip ends
   useEffect(() => {
     const id = window.setInterval(() => {
       if (!inViewRef.current || switchingRef.current) return;
@@ -537,7 +243,6 @@ export function DemoVideoCard(props: DemoVideoProps) {
     return () => window.clearInterval(id);
   }, [advance]);
 
-  // Pause decoding cleanly when scrolled out of viewport
   useEffect(() => {
     const node = containerRef.current;
     if (!node || typeof IntersectionObserver === 'undefined') return;
