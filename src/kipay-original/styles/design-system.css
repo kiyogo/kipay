@@ -81,7 +81,7 @@
   text-decoration: none;
 }
 
-:focus-visible {
+.kp-original-host :focus-visible {
   outline: 1.5px solid rgba(0, 0, 0, 0.24);
   outline-offset: 2px;
 }

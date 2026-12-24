@@ -163,7 +163,7 @@ export function VietQrStudioPage() {
                       value={bankSearch}
                       onChange={(e) => setBankSearch(e.target.value)}
                       placeholder="Tìm tên ngân hàng, mã VCB, MB hoặc BIN..."
-                      className="w-full appearance-none border-0 bg-transparent p-0 text-sm text-[#0B1F3A] placeholder-[#6B7280] shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0"
+                      className="w-full appearance-none border-0 bg-transparent p-0 text-sm text-[#0B1F3A] placeholder-[#6B7280] shadow-none outline-none ring-0 focus:border-0 focus:outline-none focus:ring-0 focus-visible:outline-none focus-visible:ring-0"
                     />
                     {bankSearch ? (
                       <button
