@@ -1,18 +1,11 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
 import { Reveal } from '../components/Reveal';
-import { PRODUCT_CATEGORIES, PRODUCT_PAGES, type ProductCategory } from '../data/siteCatalog';
+import { PRODUCT_PAGES } from '../data/siteCatalog';
 
 export function ProductsOverviewPage() {
-  const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
-  const visibleProducts =
-    activeCategory === 'all'
-      ? PRODUCT_PAGES
-      : PRODUCT_PAGES.filter((p) => p.category === activeCategory);
-
   return (
     <div className="bg-white pb-24">
       <SeoHead
@@ -110,31 +103,10 @@ export function ProductsOverviewPage() {
         </div>
       </section>
 
-      {/* Pure White Category Tabs */}
+      {/* Show All 14 Products Directly — No Category Filter Buttons */}
       <section className="mx-auto mt-16 max-w-7xl px-5 sm:px-8 lg:mt-24">
-        <div className="flex flex-wrap items-center gap-2.5">
-          {PRODUCT_CATEGORIES.map((cat) => {
-            const active = cat.key === activeCategory;
-            return (
-              <button
-                key={cat.key}
-                type="button"
-                onClick={() => setActiveCategory(cat.key)}
-                className={`cursor-pointer rounded-[6px] border bg-white px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                  active
-                    ? 'border-[#1456C6] text-[#1456C6]'
-                    : 'border-[#E2E8F0] text-[#373E4C] hover:border-[#1456C6]'
-                }`}
-              >
-                {cat.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Open Editorial Product Rows */}
-        <div className="mt-14 space-y-16">
-          {visibleProducts.map((item, idx) => (
+        <div className="space-y-16">
+          {PRODUCT_PAGES.map((item, idx) => (
             <Reveal key={item.slug}>
               <article className="grid items-center gap-10 lg:grid-cols-12">
                 <div
