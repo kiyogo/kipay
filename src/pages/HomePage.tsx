@@ -345,10 +345,10 @@ export function HomePage() {
                       key={amt}
                       type="button"
                       onClick={() => setSelectedAmount(amt)}
-                      className={`kipay-btn-soft cursor-pointer rounded-[6px] px-4 py-1.5 font-mono text-xs font-semibold ${
+                      className={`cursor-pointer rounded-[6px] border bg-white px-4 py-1.5 font-mono text-xs font-semibold transition-colors ${
                         active
-                          ? 'bg-[#0B1F3A] text-white'
-                          : 'bg-[#F4EAE0] text-[#3A271D] hover:bg-[#E7D7C4]'
+                          ? 'border-[#1456C6] text-[#1456C6]'
+                          : 'border-[#E2E8F0] text-[#373E4C] hover:border-[#1456C6]'
                       }`}
                     >
                       {amt.toLocaleString('vi-VN')} đ
@@ -357,15 +357,15 @@ export function HomePage() {
                 })}
               </div>
 
-              <div className="mt-7 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-                <div key={`${currentBank.code}-${selectedAmount}`} className="animate-stage-swap w-48 shrink-0 overflow-hidden rounded-[20px] bg-[#F4EAE0] p-3">
+              <div className="mt-7 flex flex-col items-start gap-7 sm:flex-row sm:items-center">
+                <div key={`${currentBank.code}-${selectedAmount}`} className="animate-stage-swap w-64 shrink-0 sm:w-72">
                   <img
                     src={liveQrUrl}
                     alt={`Mã thanh toán mẫu ${currentBank.shortName}`}
                     width={540}
                     height={640}
                     loading="lazy"
-                    className="h-auto w-full rounded-[14px]"
+                    className="h-auto w-full"
                   />
                 </div>
 
@@ -373,13 +373,13 @@ export function HomePage() {
                   <p className="text-2xl font-bold text-[#0B1F3A]">{currentBank.shortName}</p>
                   <p className="mt-1 max-w-xs text-xs text-[#5C6675]">{currentBank.name}</p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-xs">
-                    <span className="rounded-[6px] bg-[#EAF2FF] px-3 py-1 font-semibold text-[#1456C6]">
+                    <span className="rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-1 font-semibold text-[#1456C6]">
                       {selectedAmount.toLocaleString('vi-VN')} đ
                     </span>
                     <button
                       type="button"
                       onClick={copyBin}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#F4EAE0] px-3 py-1 font-semibold text-[#3A271D] transition-colors hover:bg-[#E7D7C4]"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] border border-[#E2E8F0] bg-white px-3 py-1 font-semibold text-[#3A271D] transition-colors hover:border-[#1456C6]"
                     >
                       {copiedBin ? <Check className="h-3 w-3 text-[#0A6847]" /> : <Copy className="h-3 w-3" />}
                       BIN {currentBank.bin}

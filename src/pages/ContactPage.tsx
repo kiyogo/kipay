@@ -79,7 +79,7 @@ export function ContactPage() {
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Ví dụ: Đề xuất bổ sung nội dung cho kipay.vn"
-                  className="mt-2 w-full rounded-[6px] bg-[#F6F4EF] px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
+                  className="mt-2 w-full rounded-[6px] border border-[#E2E8F0] bg-white px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:border-[#1456C6]"
                 />
               </div>
 
@@ -94,7 +94,7 @@ export function ContactPage() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Mô tả ngắn gọn nhu cầu hoặc góp ý của bạn..."
-                  className="mt-2 w-full rounded-[6px] bg-[#F6F4EF] px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
+                  className="mt-2 w-full rounded-[6px] border border-[#E2E8F0] bg-white px-5 py-3.5 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:border-[#1456C6]"
                 />
               </div>
 

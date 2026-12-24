@@ -53,7 +53,7 @@ export function BinReferencePage() {
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
           placeholder="Lọc theo tên ngân hàng, BIN hoặc SWIFT..."
-          className="mt-8 w-full max-w-sm rounded-[6px] bg-[#F6F4EF] px-5 py-3 text-sm text-[#111318] outline-none focus:ring-2 focus:ring-[#111318]/15"
+          className="mt-8 w-full max-w-sm rounded-[6px] border border-[#E2E8F0] bg-white px-5 py-3 text-sm text-[#111318] outline-none focus:border-[#1456C6]"
         />
 
         <div className="mt-8 overflow-x-auto">
@@ -172,19 +172,19 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
         </div>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-3">
-          <div className="rounded-[6px] bg-[#F6F4EF] p-6">
+          <div className="rounded-[6px] border border-[#E2E8F0] bg-white p-6">
             <h2 className="text-base font-bold text-[#111318]">Raw Buffer gốc</h2>
             <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">
               Không giải mã JSON rồi stringify lại trước khi băm HMAC để tránh sai lệch byte.
             </p>
           </div>
-          <div className="rounded-[6px] bg-[#F6F4EF] p-6">
+          <div className="rounded-[6px] border border-[#E2E8F0] bg-white p-6">
             <h2 className="text-base font-bold text-[#111318]">Constant-time</h2>
             <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">
               Dùng timingSafeEqual / hash_equals / compare_digest để loại bỏ rủi ro timing attack.
             </p>
           </div>
-          <div className="rounded-[6px] bg-[#F6F4EF] p-6">
+          <div className="rounded-[6px] border border-[#E2E8F0] bg-white p-6">
             <h2 className="text-base font-bold text-[#111318]">Idempotency Key</h2>
             <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">
               Ràng buộc mã tham chiếu giao dịch là duy nhất trong database để chống ghi nhận 2 lần.

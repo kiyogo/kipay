@@ -95,7 +95,7 @@ export function BanksPage() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Tìm tên ngân hàng, mã BIN (970436) hoặc SWIFT..."
-              className="w-full rounded-[6px] bg-[#F6F4EF] py-3 pr-5 pl-11 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:ring-2 focus:ring-[#111318]/15"
+              className="w-full rounded-[6px] border border-[#E2E8F0] bg-white py-3 pr-5 pl-11 text-sm text-[#111318] outline-none placeholder:text-[#6E7583] focus:border-[#1456C6]"
             />
           </div>
 
@@ -112,7 +112,7 @@ export function BanksPage() {
                 className={`cursor-pointer rounded-[6px] px-4 py-2 text-xs font-semibold transition-colors ${
                   filter === item.key
                     ? 'bg-[#111318] text-white'
-                    : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
+                    : 'border border-[#E2E8F0] bg-white text-[#373E4C] hover:border-[#1456C6]'
                 }`}
               >
                 {item.label}

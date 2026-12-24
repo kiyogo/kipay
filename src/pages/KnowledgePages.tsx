@@ -134,7 +134,7 @@ export function KnowledgeArticlePage() {
         </div>
 
         {/* Cited Sources */}
-        <div className="mt-12 rounded-[6px] bg-[#F6F4EF] p-6">
+        <div className="mt-12 rounded-[6px] border border-[#E2E8F0] bg-white p-6">
           <p className="font-mono text-xs uppercase tracking-wider text-[#6E7583]">
             Nguồn tham chiếu công khai
           </p>
@@ -204,7 +204,7 @@ export function FaqPage() {
           {FAQ_LIST.map((item, idx) => {
             const open = openIdx === idx;
             return (
-              <div key={item.q} className="rounded-[6px] bg-[#F6F4EF] px-6 py-5">
+              <div key={item.q} className="rounded-[6px] border border-[#E2E8F0] bg-white px-6 py-5">
                 <button
                   type="button"
                   aria-expanded={open}

@@ -78,7 +78,7 @@ export function IntegrationsPage() {
               className={`cursor-pointer rounded-[6px] px-4 py-2 text-xs font-semibold transition-colors ${
                 group === g.key
                   ? 'bg-[#111318] text-white'
-                  : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
+                  : 'border border-[#E2E8F0] bg-white text-[#373E4C] hover:border-[#1456C6]'
               }`}
             >
               {g.label}

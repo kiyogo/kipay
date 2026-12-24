@@ -126,7 +126,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
               href={item.url}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-start justify-between gap-4 rounded-[6px] bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
+              className="group flex items-start justify-between gap-4 rounded-[6px] border border-[#E2E8F0] bg-white p-6 transition-colors hover:border-[#1456C6]"
             >
               <div className="flex items-start gap-4">
                 <img src={item.logo} alt={item.name} width={32} height={32} className="mt-0.5 h-8 w-8 object-contain" />

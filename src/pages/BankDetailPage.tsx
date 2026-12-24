@@ -47,7 +47,7 @@ export function BankDetailPage() {
             <p className="mt-2 text-base text-[#4F5664]">{bank.name}</p>
 
             {/* Verified Factual Metadata from api.vietqr.io/v2/banks */}
-            <dl className="mt-8 grid grid-cols-2 gap-6 rounded-[6px] bg-[#F6F4EF] p-6">
+            <dl className="mt-8 grid grid-cols-2 gap-6 rounded-[6px] border border-[#E2E8F0] bg-white p-6">
               <div>
                 <dt className="font-mono text-[11px] uppercase text-[#6E7583]">Mã BIN (NAPAS)</dt>
                 <dd className="mt-1 font-mono text-xl font-bold text-[#111318]">{bank.bin}</dd>

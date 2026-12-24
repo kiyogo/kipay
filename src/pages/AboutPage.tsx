@@ -126,7 +126,7 @@ export function AboutPage() {
           {EVIDENCE_LEDGER.map((item) => (
             <div
               key={item.id}
-              className="flex flex-col justify-between gap-4 rounded-[6px] bg-[#F6F4EF] p-6 sm:flex-row sm:items-center"
+              className="flex flex-col justify-between gap-4 rounded-[6px] border border-[#E2E8F0] bg-white p-6 sm:flex-row sm:items-center"
             >
               <div className="flex items-start gap-4">
                 <span className="font-mono text-xs font-bold text-[#C93320]">{item.id}</span>

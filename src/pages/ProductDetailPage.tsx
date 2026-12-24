@@ -101,7 +101,7 @@ export function ProductDetailPage() {
               <Link
                 key={r.slug}
                 to={`/san-pham/${r.slug}`}
-                className="group block rounded-[6px] bg-[#F6F4EF] p-6 transition-colors hover:bg-[#EDE9E0]"
+                className="group block rounded-[6px] border border-[#E2E8F0] bg-white p-6 transition-colors hover:border-[#1456C6]"
               >
                 <p className="text-base font-bold text-[#111318]">
                   {r.name}

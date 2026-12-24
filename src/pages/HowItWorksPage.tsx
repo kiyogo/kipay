@@ -60,7 +60,7 @@ export function HowItWorksPage() {
         </p>
 
         {/* Visual A2A Bank Logos Strip */}
-        <div className="mt-10 flex flex-wrap items-center gap-5 rounded-[6px] bg-[#F6F4EF] px-6 py-5">
+        <div className="mt-10 flex flex-wrap items-center gap-5 rounded-[6px] border border-[#E2E8F0] bg-white px-6 py-5">
           <img src="/logos/banks/mb.png" alt="MB Bank" width={70} height={26} className="h-7 w-auto object-contain" />
           <ArrowRight className="h-4 w-4 text-[#E8432E]" />
           <img src="/logos/napas247-official.svg" alt="NAPAS 247" width={88} height={18} className="h-4 w-auto" />
