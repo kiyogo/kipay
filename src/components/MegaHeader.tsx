@@ -205,7 +205,7 @@ export function MegaHeader() {
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow duration-200 ${
+      className={`sticky top-0 z-50 bg-white/95 backdrop-blur-md transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled || activeMenu || mobileOpen
           ? 'shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
           : 'shadow-none'
@@ -235,13 +235,13 @@ export function MegaHeader() {
                 aria-expanded={isOpen}
                 onMouseEnter={() => openMenu(item.key)}
                 onClick={() => setActiveMenu(isOpen ? null : item.key)}
-                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors ${
-                  isOpen ? 'text-[#0B1F3A]' : 'text-[#3A271D] hover:text-[#1456C6]'
+                className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors duration-300 ease-out ${
+                  isOpen ? 'text-[#1456C6]' : 'text-[#3A271D] hover:text-[#1456C6]'
                 }`}
               >
                 {item.label}
                 <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                  className={`h-3.5 w-3.5 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                     isOpen ? 'rotate-180 text-[#F26522]' : ''
                   }`}
                 />
@@ -252,8 +252,8 @@ export function MegaHeader() {
             to="/ve-kipay"
             onMouseEnter={() => setActiveMenu(null)}
             className={({ isActive }) =>
-              `whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors ${
-                isActive ? 'font-semibold text-[#0B1F3A]' : 'text-[#3A271D] hover:text-[#1456C6]'
+              `whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors duration-300 ease-out ${
+                isActive ? 'font-semibold text-[#1456C6]' : 'text-[#3A271D] hover:text-[#1456C6]'
               }`
             }
           >
@@ -266,13 +266,13 @@ export function MegaHeader() {
           <Link
             to="/tim-kiem"
             aria-label="Tìm kiếm trên KiPay"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#3A271D] transition-colors hover:bg-black/[0.06] hover:text-[#0B1F3A]"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#3A271D] transition-all duration-300 ease-out hover:scale-105 hover:bg-black/[0.06] hover:text-[#1456C6]"
           >
             <Search className="h-4 w-4" />
           </Link>
           <Link
             to="/vietqr"
-            className="whitespace-nowrap rounded-full bg-[#1456C6] px-4 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#F26522]"
+            className="kipay-btn kipay-btn-blue whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold"
           >
             Tạo mã QR
           </Link>
@@ -302,10 +302,11 @@ export function MegaHeader() {
       {/* Desktop Mega Menu Panel — ABSOLUTE overlay so opening NEVER pushes page content down! */}
       {currentMega && (
         <div
+          key={currentMega.key}
           onMouseEnter={() => {
             if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
           }}
-          className="absolute inset-x-0 top-full z-50 hidden bg-white shadow-[0_24px_56px_-12px_rgba(0,0,0,0.18)] lg:block"
+          className="animate-menu-in absolute inset-x-0 top-full z-50 hidden bg-white shadow-[0_24px_56px_-12px_rgba(0,0,0,0.18)] lg:block"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
             <div className="col-span-8 grid grid-cols-2 gap-10">
@@ -319,9 +320,9 @@ export function MegaHeader() {
                       <li key={link.to}>
                         <Link
                           to={link.to}
-                          className="group block py-0.5 transition-colors"
+                          className="group block py-0.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:translate-x-1"
                         >
-                          <span className="text-sm font-semibold text-[#0B1F3A] group-hover:text-[#1456C6]">
+                          <span className="text-sm font-semibold text-[#0B1F3A] transition-colors duration-300 group-hover:text-[#1456C6]">
                             {link.label}
                           </span>
                           {link.desc && (
@@ -348,15 +349,15 @@ export function MegaHeader() {
                     id={currentMega.spotlight.photo}
                     alt={currentMega.spotlight.alt}
                     sizes="360px"
-                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.05]"
                   />
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#0B1F3A] group-hover:text-[#1456C6]">
+                    <p className="text-sm font-bold text-[#0B1F3A] transition-colors duration-300 group-hover:text-[#1456C6]">
                       {currentMega.spotlight.title}
                     </p>
-                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-transform group-hover:translate-x-1 group-hover:text-[#F26522]" />
+                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-all duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 group-hover:text-[#F26522]" />
                   </div>
                   <p className="mt-1 text-xs text-[#4F5664]">{currentMega.spotlight.sub}</p>
                 </div>
@@ -368,51 +369,53 @@ export function MegaHeader() {
 
       {/* Mobile Hierarchical Drawer — ABSOLUTE overlay so opening NEVER pushes page down! */}
       {mobileOpen && (
-        <div className="absolute inset-x-0 top-full z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto bg-white px-5 pt-2 pb-8 shadow-[0_20px_48px_-10px_rgba(0,0,0,0.18)] lg:hidden">
+        <div className="animate-menu-in absolute inset-x-0 top-full z-50 max-h-[calc(100vh-3.5rem)] overflow-y-auto bg-white px-5 pt-2 pb-8 shadow-[0_20px_48px_-10px_rgba(0,0,0,0.18)] lg:hidden">
           <div className="space-y-2">
             {MEGA_MENUS.map((group) => {
               const expanded = mobileGroup === group.key;
               return (
-                <div key={group.key} className="rounded-2xl bg-[#FAF9F6]">
+                <div key={group.key} className="rounded-2xl bg-[#F7F9FC]">
                   <button
                     type="button"
                     aria-expanded={expanded}
                     onClick={() => setMobileGroup(expanded ? null : group.key)}
-                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-base font-semibold text-[#111318]"
+                    className="flex w-full items-center justify-between px-4 py-3.5 text-left text-base font-semibold text-[#0B1F3A]"
                   >
                     {group.label}
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180 text-[#E8432E]' : ''}`}
+                      className={`h-4 w-4 transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${expanded ? 'rotate-180 text-[#F26522]' : ''}`}
                     />
                   </button>
-                  {expanded && (
-                    <div className="space-y-4 px-4 pb-4">
-                      {group.columns.map((col) => (
-                        <div key={col.heading}>
-                          <p className="font-mono text-[10px] uppercase tracking-wider text-[#6E7583]">
-                            {col.heading}
-                          </p>
-                          <div className="mt-2 flex flex-col gap-2">
-                            {col.links.map((link) => (
-                              <Link
-                                key={link.to}
-                                to={link.to}
-                                className="py-1 text-sm font-medium text-[#2A303C] hover:text-[#E8432E]"
-                              >
-                                {link.label}
-                              </Link>
-                            ))}
+                  <div className="kipay-accordion" data-open={expanded}>
+                    <div>
+                      <div className="space-y-4 px-4 pb-4">
+                        {group.columns.map((col) => (
+                          <div key={col.heading}>
+                            <p className="font-mono text-[10px] uppercase tracking-wider text-[#6E7583]">
+                              {col.heading}
+                            </p>
+                            <div className="mt-2 flex flex-col gap-2">
+                              {col.links.map((link) => (
+                                <Link
+                                  key={link.to}
+                                  to={link.to}
+                                  className="py-1 text-sm font-medium text-[#2A303C] transition-colors duration-300 hover:text-[#1456C6]"
+                                >
+                                  {link.label}
+                                </Link>
+                              ))}
+                            </div>
                           </div>
-                        </div>
-                      ))}
+                        ))}
+                      </div>
                     </div>
-                  )}
+                  </div>
                 </div>
               );
             })}
 
             <div className="flex flex-col gap-1 pt-2">
-              <Link to="/ve-kipay" className="px-4 py-2.5 text-base font-semibold text-[#111318]">
+              <Link to="/ve-kipay" className="px-4 py-2.5 text-base font-semibold text-[#0B1F3A]">
                 Về KiPay &amp; Nguồn dữ liệu
               </Link>
               <Link to="/nhan-dien-thuong-hieu" className="px-4 py-2.5 text-sm font-medium text-[#4F5664]">
@@ -425,7 +428,7 @@ export function MegaHeader() {
 
             <Link
               to="/vietqr"
-              className="mt-4 inline-flex w-full justify-center rounded-full bg-[#1456C6] px-6 py-3.5 text-sm font-semibold text-white"
+              className="kipay-btn kipay-btn-blue mt-4 inline-flex w-full justify-center rounded-full px-6 py-3.5 text-sm font-semibold"
             >
               Tạo mã QR
             </Link>

@@ -16,6 +16,8 @@
   --color-kipay-sand-deep: #E8DDD0;
   --color-kipay-ink: #0B1F3A;
   --color-kipay-muted: #4A5568;
+  --default-transition-duration: 420ms;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -36,6 +38,285 @@
     outline-offset: 3px;
     border-radius: 6px;
   }
+
+  :root {
+    --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-glide: cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+}
+
+/* =========================================================
+   KIPAY SILK MOTION SYSTEM — GPU-ONLY, GRADUAL & FLUID
+   ========================================================= */
+
+/* 1. Signature KiPay gradual diagonal curtain sweep CTA buttons (700ms liquid) */
+.kipay-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 520ms var(--ease-silk),
+    color 520ms var(--ease-silk),
+    background-color 160ms ease 0ms;
+}
+
+.kipay-btn::before {
+  content: "";
+  position: absolute;
+  inset: -6px -28%;
+  z-index: -1;
+  transform: translateX(-118%) skewX(-18deg);
+  transition: transform 700ms cubic-bezier(0.45, 0, 0.15, 1);
+  will-change: transform;
+}
+
+.kipay-btn:hover::before,
+.kipay-btn:focus-visible::before {
+  transform: translateX(0%) skewX(-18deg);
+}
+
+.kipay-btn:hover,
+.kipay-btn:focus-visible {
+  transform: translateY(-2px);
+  transition:
+    transform 520ms var(--ease-silk),
+    color 520ms var(--ease-silk),
+    background-color 180ms ease 540ms;
+}
+
+.kipay-btn:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 160ms;
+}
+
+.kipay-btn svg:not([data-static="true"]) {
+  transition: transform 520ms var(--ease-silk);
+}
+
+.kipay-btn:hover svg:not([data-static="true"]) {
+  transform: translateX(4px);
+}
+
+.kipay-btn-blue {
+  background-color: #1456c6;
+  color: #ffffff;
+}
+.kipay-btn-blue::before {
+  background-color: #f26522;
+}
+.kipay-btn-blue:hover,
+.kipay-btn-blue:focus-visible {
+  background-color: #f26522;
+}
+
+.kipay-btn-orange {
+  background-color: #f26522;
+  color: #ffffff;
+}
+.kipay-btn-orange::before {
+  background-color: #1456c6;
+}
+.kipay-btn-orange:hover,
+.kipay-btn-orange:focus-visible {
+  background-color: #1456c6;
+}
+
+.kipay-btn-dark {
+  background-color: #0b1f3a;
+  color: #ffffff;
+}
+.kipay-btn-dark::before {
+  background-color: #1456c6;
+}
+.kipay-btn-dark:hover,
+.kipay-btn-dark:focus-visible {
+  background-color: #1456c6;
+}
+
+/* 2. Secondary soft pill buttons — silky gradual tint & gentle lift */
+.kipay-btn-soft {
+  transition:
+    background-color 480ms var(--ease-silk),
+    color 460ms var(--ease-silk),
+    transform 460ms var(--ease-silk);
+}
+
+.kipay-btn-soft:hover {
+  transform: translateY(-1.5px);
+}
+
+.kipay-btn-soft:active {
+  transform: translateY(0) scale(0.985);
+  transition-duration: 160ms;
+}
+
+.kipay-btn-soft svg {
+  transition: transform 480ms var(--ease-silk);
+}
+
+.kipay-btn-soft:hover svg {
+  transform: translateX(4px);
+}
+
+/* 3. Editorial inline links — directional underline draw + arrow glide */
+.kipay-link {
+  position: relative;
+  transition: color 440ms var(--ease-silk);
+}
+
+.kipay-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -3px;
+  left: 0;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 480ms var(--ease-liquid);
+}
+
+.kipay-link:hover::after,
+.kipay-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.kipay-link svg {
+  transition: transform 480ms var(--ease-silk);
+}
+
+.kipay-link:hover svg {
+  transform: translateX(5px);
+}
+
+/* 4. Interactive brand tiles — silky color enrichment & floating lift */
+.kipay-tile {
+  transition:
+    background-color 500ms var(--ease-silk),
+    transform 520ms var(--ease-silk),
+    color 460ms var(--ease-silk);
+}
+
+.kipay-tile:hover {
+  transform: translateY(-4px);
+}
+
+.kipay-tile:active {
+  transform: translateY(-1px) scale(0.99);
+  transition-duration: 180ms;
+}
+
+/* 5. Smooth GPU CSS grid accordion (FAQs & Mobile Menu) */
+.kipay-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 460ms var(--ease-silk),
+    opacity 380ms var(--ease-silk);
+}
+
+.kipay-accordion[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.kipay-accordion > div {
+  overflow: hidden;
+}
+
+/* 6. Entrance & swap keyframes */
+@keyframes kipay-hero-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kipay-mosaic-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes kipay-menu-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kipay-step-in {
+  0% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes kipay-stage-swap {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kipay-page-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-in {
+  animation: kipay-hero-in 760ms var(--ease-liquid) both;
+}
+
+.animate-mosaic-in {
+  animation: kipay-mosaic-in 780ms var(--ease-liquid) both;
+}
+
+.animate-menu-in {
+  animation: kipay-menu-in 360ms var(--ease-liquid) both;
+}
+
+.animate-step-in {
+  animation: kipay-step-in 380ms var(--ease-silk) both;
+}
+
+.animate-stage-swap {
+  animation: kipay-stage-swap 440ms var(--ease-silk) both;
+}
+
+.animate-page-in {
+  animation: kipay-page-in 420ms var(--ease-liquid) both;
 }
 
 @keyframes logo-glide {
@@ -56,24 +337,6 @@
   }
 }
 
-@keyframes orbit-cw {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbit-ccw {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(-360deg);
-  }
-}
-
 .animate-logo-glide {
   display: flex;
   width: max-content;
@@ -91,30 +354,31 @@
   animation-play-state: paused;
 }
 
-.animate-orbit-cw {
-  animation: orbit-cw 44s linear infinite;
-}
-
-.animate-orbit-ccw {
-  animation: orbit-ccw 44s linear infinite;
-}
-
-.orbit-wrap:hover .animate-orbit-cw,
-.orbit-wrap:hover .animate-orbit-ccw {
-  animation-play-state: paused;
-}
-
+/* 7. Scroll reveal variants */
 .reveal-base {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(22px);
   transition:
-    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 720ms var(--ease-liquid),
+    transform 760ms var(--ease-liquid);
+  will-change: opacity, transform;
+}
+
+.reveal-base[data-dir="left"] {
+  transform: translateX(-24px);
+}
+
+.reveal-base[data-dir="right"] {
+  transform: translateX(24px);
+}
+
+.reveal-base[data-dir="scale"] {
+  transform: scale(0.965) translateY(14px);
 }
 
 .reveal-visible {
-  opacity: 1;
-  transform: translateY(0);
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 .no-scrollbar {
@@ -137,9 +401,8 @@
     width: auto;
     justify-content: center;
   }
-  .animate-orbit-cw,
-  .animate-orbit-ccw {
-    animation: none !important;
+  .kipay-btn::before {
+    transition: none !important;
   }
   .reveal-base {
     opacity: 1 !important;
