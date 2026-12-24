@@ -39,7 +39,7 @@ export function BanksPage() {
   return (
     <div className="bg-white py-14 lg:py-20">
       <SeoHead
-        title={`Danh bạ ${REAL_BANKS_META.totalInRegistry} ngân hàng Việt Nam (BIN & SWIFT)`}
+        title={`Danh bạ ${REAL_BANKS_META.totalInRegistry} ngân hàng Việt Nam (BIN, SWIFT)`}
         description="Tra cứu đầy đủ 78 ngân hàng và tổ chức thanh toán trong danh bạ công khai VietQR kèm logo chính thức, mã BIN 6 số và mã SWIFT."
         path="/ngan-hang"
         breadcrumbs={[
@@ -86,7 +86,7 @@ export function BanksPage() {
           </div>
         </div>
 
-        {/* Search & Filter */}
+        {/* Search, Filter */}
         <div className="mt-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="relative w-full sm:max-w-sm">
             <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#6E7583]" />
@@ -149,7 +149,7 @@ export function BanksPage() {
                   </div>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583]" />
             </Link>
           ))}
         </div>

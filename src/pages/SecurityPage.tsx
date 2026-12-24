@@ -7,19 +7,18 @@ export function SecurityPage() {
   return (
     <div className="bg-white py-14 lg:py-22">
       <SeoHead
-        title="Kiến trúc & An toàn dòng tiền"
+        title="An toàn dòng tiền"
         description="Mô hình thanh toán trực tiếp Account-to-Account qua NAPAS 247 không qua ví trung gian, xác thực chữ ký HMAC-SHA256 và mã nguồn công khai."
         path="/bao-mat"
         breadcrumbs={[
           { name: 'Trang chủ', path: '/' },
-          { name: 'Kiến trúc & An toàn', path: '/bao-mat' },
+          { name: 'An toàn', path: '/bao-mat' },
         ]}
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
-            <p className="font-mono text-xs text-[#E8432E]">Kiến trúc dòng tiền</p>
             <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
               Tiền không đi qua
               <span className="mt-1 block text-[#6E7583]">bất kỳ ví trung gian nào.</span>

@@ -7,7 +7,7 @@ import { REAL_BANKS_META } from '../data/realEcosystem';
 const EVIDENCE_LEDGER = [
   {
     id: 'EV-001',
-    title: 'Danh bạ & Logo 78 ngân hàng Việt Nam',
+    title: 'Danh bạ, Logo 78 ngân hàng Việt Nam',
     source: 'https://api.vietqr.io/v2/banks',
     label: 'api.vietqr.io/v2/banks',
     detail: `Tải đồng bộ ngày ${REAL_BANKS_META.fetchedAt.slice(0, 10)} — gồm đầy đủ tên pháp lý, mã BIN, mã SWIFT và 78 tệp logo PNG lưu cục bộ tại public/logos/banks/.`,
@@ -21,21 +21,21 @@ const EVIDENCE_LEDGER = [
   },
   {
     id: 'EV-003',
-    title: 'Logo nền tảng & công cụ lập trình',
+    title: 'Logo nền tảng, công cụ lập trình',
     source: 'https://simpleicons.org',
     label: 'simpleicons.org (SVG chính thức)',
     detail: '19 biểu tượng thương hiệu chuẩn SVG (WooCommerce, Shopify, WordPress, Telegram, Discord, Node.js, PHP, Python, Go, Nginx...) lưu cục bộ tại public/logos/integrations/.',
   },
   {
     id: 'EV-004',
-    title: '19 ảnh chụp thương mại thực tế (AVIF & WebP)',
+    title: '19 ảnh chụp thương mại thực tế (AVIF, WebP)',
     source: 'https://unsplash.com',
     label: 'unsplash.com',
     detail: 'Toàn bộ ảnh chụp được kiểm tra trực tiếp bằng mắt, tối ưu bằng Sharp thành bộ ảnh responsive AVIF/WebP — không dùng ảnh nhiếp ảnh do AI tạo.',
   },
   {
     id: 'EV-005',
-    title: 'Kho mã nguồn công khai & Hồ sơ kiểm chứng',
+    title: 'Kho mã nguồn công khai, Hồ sơ kiểm chứng',
     source: 'https://github.com/kiyogo/kipay',
     label: 'github.com/kiyogo/kipay',
     detail: 'Hồ sơ kiểm chứng đầy đủ lưu tại docs/content-evidence.json, docs/asset-evidence.json và docs/unverified-content.md trong kho công khai.',
@@ -46,7 +46,7 @@ export function AboutPage() {
   return (
     <div className="bg-white pb-24">
       <SeoHead
-        title="Về KiPay & Bảng nguồn kiểm chứng"
+        title="Về KiPay, Bảng nguồn kiểm chứng"
         description="Nguyên tắc minh bạch dữ liệu và toàn bộ danh mục nguồn công khai sử dụng trên trang giới thiệu KiPay (kipay.vn)."
         path="/ve-kipay"
         breadcrumbs={[
@@ -69,7 +69,6 @@ export function AboutPage() {
             className="absolute inset-0 bg-gradient-to-t from-[#111318]/80 via-[#111318]/25 to-transparent"
           />
           <div className="absolute right-7 bottom-7 left-7 sm:right-12 sm:bottom-12 sm:left-12">
-            <p className="font-mono text-xs uppercase tracking-widest text-white/80">Về KiPay</p>
             <h1 className="mt-2 max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
               Giao diện thanh toán rõ ràng, trung thực từng dữ liệu.
             </h1>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 34" fill="none" role="img" aria-label="Thẻ cào điện thoại">
+  <!-- Ultra-simple minimalist prepaid card icon -->
+  <rect x="2" y="2" width="44" height="30" rx="7" fill="#EDF4FF" stroke="#1456C6" stroke-width="2.2" />
+  <rect x="9" y="10" width="12" height="4" rx="2" fill="#1456C6" />
+  <rect x="9" y="19" width="30" height="5" rx="2.5" fill="#1456C6" opacity="0.28" />
+</svg>

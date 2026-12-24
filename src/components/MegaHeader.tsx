@@ -28,7 +28,7 @@ const MEGA_MENUS: MegaGroup[] = [
     label: 'Sản phẩm',
     columns: [
       {
-        heading: 'Chuẩn & Công cụ',
+        heading: 'Công cụ',
         links: [
           { to: '/san-pham', label: 'Tổng quan sản phẩm', desc: 'Cách KiPay tổ chức trải nghiệm VietQR' },
           { to: '/vietqr', label: 'VietQR Studio', desc: 'Tạo ảnh mã QR thật từ 78 ngân hàng' },
@@ -41,7 +41,7 @@ const MEGA_MENUS: MegaGroup[] = [
         links: [
           { to: '/san-pham/qr-tai-quay', label: 'Thanh toán QR tại quầy', desc: 'Quầy cà phê, bán lẻ, lễ tân' },
           { to: '/san-pham/qr-truc-tuyen', label: 'Thanh toán QR trực tuyến', desc: 'Nhúng mã QR vào trang checkout' },
-          { to: '/san-pham/webhook-doi-soat', label: 'Kiến trúc Webhook', desc: 'Xác thực HMAC-SHA256 & idempotency' },
+          { to: '/san-pham/webhook-doi-soat', label: 'Kiến trúc Webhook', desc: 'Xác thực HMAC-SHA256' },
           { to: '/san-pham/quan-ly-dong-tien', label: 'Tổ chức mã giao dịch', desc: 'Quy ước cú pháp chuyển khoản rõ ràng' },
         ],
       },
@@ -92,18 +92,18 @@ const MEGA_MENUS: MegaGroup[] = [
     label: 'Tích hợp',
     columns: [
       {
-        heading: 'Ngân hàng & Hệ sinh thái',
+        heading: 'Ngân hàng',
         links: [
-          { to: '/ngan-hang', label: 'Danh bạ 78 ngân hàng', desc: 'Logo chính thức, mã BIN & SWIFT' },
+          { to: '/ngan-hang', label: 'Danh bạ 78 ngân hàng', desc: 'Logo chính thức, mã BIN' },
           { to: '/tich-hop', label: 'Tổng quan 19 công cụ', desc: 'Tất cả nền tảng kết nối chuẩn mở' },
         ],
       },
       {
         heading: 'Theo nhóm công cụ',
         links: [
-          { to: '/tich-hop/thuong-mai-dien-tu', label: 'WooCommerce, Shopify & WordPress' },
-          { to: '/tich-hop/thong-bao-tu-dong', label: 'Telegram, Discord, Sheets & n8n' },
-          { to: '/tich-hop/cong-nghe-backend', label: 'Node.js, PHP, Laravel, Python & Go' },
+          { to: '/tich-hop/thuong-mai-dien-tu', label: 'WooCommerce, Shopify, WordPress' },
+          { to: '/tich-hop/thong-bao-tu-dong', label: 'Telegram, Discord, Sheets, n8n' },
+          { to: '/tich-hop/cong-nghe-backend', label: 'Node.js, PHP, Laravel, Python, Go' },
         ],
       },
     ],
@@ -122,18 +122,18 @@ const MEGA_MENUS: MegaGroup[] = [
       {
         heading: 'Dành cho nhà phát triển',
         links: [
-          { to: '/tai-lieu', label: 'Tài liệu kỹ thuật', desc: 'Chuẩn URL img.vietqr.io & API ngân hàng' },
-          { to: '/tai-lieu/ma-bin-ngan-hang', label: 'Tra cứu mã BIN & SWIFT' },
+          { to: '/tai-lieu', label: 'Tài liệu kỹ thuật', desc: 'Chuẩn URL img.vietqr.io' },
+          { to: '/tai-lieu/ma-bin-ngan-hang', label: 'Tra cứu mã BIN' },
           { to: '/tai-lieu/kiem-tra-chu-ky-webhook', label: 'Xác thực chữ ký HMAC-SHA256' },
         ],
       },
       {
-        heading: 'Kiến thức & Minh bạch',
+        heading: 'Kiến thức',
         links: [
           { to: '/cach-hoat-dong', label: 'Cách hoạt động' },
           { to: '/kien-thuc', label: 'Kiến thức thanh toán' },
           { to: '/hoi-dap', label: 'Câu hỏi thường gặp' },
-          { to: '/bao-mat', label: 'Kiến trúc & An toàn' },
+          { to: '/bao-mat', label: 'An toàn' },
         ],
       },
     ],
@@ -169,7 +169,7 @@ export function MegaHeader() {
     setMobileOpen(false);
   }, [pathname]);
 
-  // Escape & outside click accessibility
+  // Escape, outside click accessibility
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -326,7 +326,7 @@ export function MegaHeader() {
                           to={link.to}
                           className="group block py-0.5"
                         >
-                          <span className="text-sm font-semibold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
+                          <span className="text-sm font-semibold text-[#0B1F3A] transition-colors">
                             {link.label}
                           </span>
                           {link.desc && (
@@ -358,10 +358,10 @@ export function MegaHeader() {
                 </div>
                 <div className="p-5">
                   <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
+                    <p className="text-sm font-bold text-[#0B1F3A] transition-colors">
                       {currentMega.spotlight.title}
                     </p>
-                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors group-hover:text-[#F26522]" />
+                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors" />
                   </div>
                   <p className="mt-1 text-xs text-[#4F5664]">{currentMega.spotlight.sub}</p>
                 </div>

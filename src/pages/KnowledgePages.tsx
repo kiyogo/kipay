@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
 import { FAQ_LIST, KNOWLEDGE_ARTICLES } from '../data/siteCatalog';
@@ -23,7 +23,6 @@ export function KnowledgeHubPage() {
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <p className="font-mono text-xs text-[#E8432E]">Kiến thức chuẩn mở</p>
         <h1 className="mt-3 max-w-2xl text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl">
           Hiểu đúng về VietQR và thanh toán trực tiếp tại Việt Nam.
         </h1>
@@ -46,7 +45,7 @@ export function KnowledgeHubPage() {
             <span className="font-mono text-xs text-[#E8432E]">
               {lead.category}, {lead.readTime}
             </span>
-            <h2 className="mt-3 text-2xl font-extrabold text-[#111318] group-hover:text-[#E8432E] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold text-[#111318] sm:text-3xl">
               {lead.title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[#4F5664] sm:text-base">
@@ -73,7 +72,7 @@ export function KnowledgeHubPage() {
               <p className="mt-4 font-mono text-xs text-[#6E7583]">
                 {article.category}, {article.readTime}
               </p>
-              <h3 className="mt-2 text-lg font-bold text-[#111318] group-hover:text-[#E8432E]">
+              <h3 className="mt-2 text-lg font-bold text-[#111318]">
                 {article.title}
               </h3>
               <p className="mt-2 text-xs leading-relaxed text-[#4F5664]">{article.summary}</p>
@@ -107,17 +106,7 @@ export function KnowledgeArticlePage() {
       />
 
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <Link
-          to="/kien-thuc"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Tất cả bài viết kiến thức
-        </Link>
 
-        <p className="mt-8 font-mono text-xs text-[#E8432E]">
-          {article.category}, {article.readTime}
-        </p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.1]">
           {article.title}
         </h1>
@@ -203,7 +192,6 @@ export function FaqPage() {
       />
 
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <p className="font-mono text-xs text-[#E8432E]">Giải đáp minh bạch</p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl">
           Câu hỏi thường gặp.
         </h1>

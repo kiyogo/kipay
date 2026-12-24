@@ -8,8 +8,8 @@ import { REAL_PLATFORMS, type PlatformGroup } from '../data/realEcosystem';
 const GROUPS: { key: PlatformGroup; label: string }[] = [
   { key: 'all', label: `Tất cả (${REAL_PLATFORMS.length})` },
   { key: 'commerce', label: 'Thương mại điện tử' },
-  { key: 'notify', label: 'Thông báo & Tự động' },
-  { key: 'dev', label: 'Ngôn ngữ & Framework' },
+  { key: 'notify', label: 'Thông báo, Tự động' },
+  { key: 'dev', label: 'Ngôn ngữ, Framework' },
   { key: 'infra', label: 'Hạ tầng' },
 ];
 
@@ -22,7 +22,7 @@ export function IntegrationsPage() {
   return (
     <div className="bg-white py-14 lg:py-22">
       <SeoHead
-        title="Hệ sinh thái 19 công cụ & nền tảng tích hợp"
+        title="Hệ sinh thái 19 công cụ, nền tảng tích hợp"
         description="Tham chiếu các nền tảng thương mại điện tử, bot thông báo, ngôn ngữ lập trình và hạ tầng phổ biến tương thích chuẩn VietQR."
         path="/tich-hop"
         breadcrumbs={[
@@ -34,7 +34,6 @@ export function IntegrationsPage() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-5">
-            <p className="font-mono text-xs text-[#E8432E]">Hệ sinh thái chuẩn mở</p>
             <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
               19 công cụ phổ biến.
               <span className="mt-1 block text-[#6E7583]">Một chuẩn kết nối mở.</span>
@@ -110,7 +109,7 @@ export function IntegrationsPage() {
                   <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{item.note}</p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583]" />
             </a>
           ))}
         </div>

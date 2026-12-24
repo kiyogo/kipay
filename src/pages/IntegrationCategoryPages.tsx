@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
 import { REAL_PLATFORMS, type PlatformGroup } from '../data/realEcosystem';
@@ -35,7 +35,7 @@ const CONFIGS: Record<string, CategoryConfig> = {
   },
   notify: {
     path: '/tich-hop/thong-bao-tu-dong',
-    title: 'Tích hợp Thông báo & Tự động hóa',
+    title: 'Tích hợp Thông báo',
     headline: 'Đẩy sự kiện giao dịch tới đúng kênh đội ngũ đang dùng.',
     lead: 'Kết hợp Webhook tiêu chuẩn với Telegram Bot, Discord Webhook, Google Sheets hoặc công cụ tự động hóa mã nguồn mở n8n.',
     group: 'notify',
@@ -52,7 +52,7 @@ const CONFIGS: Record<string, CategoryConfig> = {
   },
   backend: {
     path: '/tich-hop/cong-nghe-backend',
-    title: 'Tích hợp Backend & API',
+    title: 'Tích hợp Backend',
     headline: 'Tương thích chuẩn mở cho mọi ngăn xếp máy chủ hiện đại.',
     lead: 'Từ Node.js, PHP, Laravel, Python, FastAPI đến Go và Next.js — sử dụng trực tiếp API danh bạ 78 ngân hàng và thư viện mật mã học có sẵn.',
     group: 'dev',
@@ -82,17 +82,9 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
       />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <Link
-          to="/tich-hop"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Tất cả 19 công cụ tích hợp
-        </Link>
 
         <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-6">
-            <p className="font-mono text-xs text-[#E8432E]">{config.title}</p>
             <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
               {config.headline}
             </h1>
@@ -143,7 +135,7 @@ function IntegrationCategoryTemplate({ config }: { config: CategoryConfig }) {
                   <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{item.note}</p>
                 </div>
               </div>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
+              <ArrowUpRight className="h-4 w-4 shrink-0 text-[#6E7583]" />
             </a>
           ))}
         </div>

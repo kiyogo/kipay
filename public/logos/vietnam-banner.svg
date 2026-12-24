@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 132" fill="none" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Vietnam">
+  <defs>
+    <linearGradient id="vnSky" x1="0" y1="0" x2="420" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1F3A" />
+      <stop offset="55%" stop-color="#133B7C" />
+      <stop offset="100%" stop-color="#1456C6" />
+    </linearGradient>
+    <radialGradient id="vnSun" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(345 28) rotate(90) scale(52)">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="420" height="132" fill="url(#vnSky)" />
+  <circle cx="345" cy="28" r="52" fill="url(#vnSun)" />
+  <!-- Subtle distant Ha Long limestone silhouettes -->
+  <path d="M0 110C28 92 52 94 78 106C106 88 136 86 168 108C198 92 224 96 254 112L0 132Z" fill="#0A1B33" fill-opacity="0.45" />
+  <!-- Iconic Vietnam architectural skyline silhouette (Landmark 81, Bitexco, One Pillar Pagoda hint) -->
+  <g fill="#07152B" fill-opacity="0.55">
+    <!-- Bitexco tower -->
+    <path d="M254 132V76L268 72V132H254Z" />
+    <rect x="264" y="84" width="12" height="3" rx="1.5" />
+    <!-- Landmark 81 spire -->
+    <path d="M294 132V52L299 42L304 52V132H294Z" />
+    <path d="M288 132V68H295V132H288Z" />
+    <path d="M303 132V64H310V132H303Z" />
+    <path d="M310 132V82H317V132H310Z" />
+    <!-- Saigon / Hanoi bridges & skyline -->
+    <rect x="330" y="88" width="14" height="44" rx="2" />
+    <rect x="348" y="78" width="18" height="54" rx="2" />
+    <rect x="372" y="94" width="14" height="38" rx="2" />
+    <rect x="392" y="86" width="16" height="46" rx="2" />
+    <!-- Subtle lotus petals motif bottom-left -->
+    <path d="M24 132C24 114 38 104 48 104C58 104 72 114 72 132H24Z" fill-opacity="0.3" />
+    <path d="M38 132C38 110 48 96 48 96C48 96 58 110 58 132H38Z" fill-opacity="0.45" />
+  </g>
+  <!-- Water reflection lines -->
+  <rect x="0" y="122" width="420" height="10" fill="#061224" fill-opacity="0.45" />
+</svg>

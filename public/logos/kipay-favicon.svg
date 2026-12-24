@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="kipay">
+  <!-- High-contrast white tile so KIPAY favicon pops clearly on both dark and light browser tabs -->
+  <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1" />
+  <path
+    d="M12.6 6.8H26.4C27.7 6.8 28.5 8.2 27.9 9.3L25.4 14C25.1 14.6 24.4 15 23.7 15H9.9C8.6 15 7.8 13.6 8.4 12.5L10.9 7.8C11.2 7.2 11.9 6.8 12.6 6.8Z"
+    fill="#1456C6"
+  />
+  <path
+    d="M8.3 17H22.1C23.4 17 24.2 18.4 23.6 19.5L21.1 24.2C20.8 24.8 20.1 25.2 19.4 25.2H5.6C4.3 25.2 3.5 23.8 4.1 22.7L6.6 18C6.9 17.4 7.6 17 8.3 17Z"
+    fill="#0B1F3A"
+  />
+</svg>

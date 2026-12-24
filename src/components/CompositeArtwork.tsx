@@ -2,7 +2,7 @@ import { RealPhoto } from './RealPhoto';
 
 /**
  * Multi-layered art-directed visual composites using Sharp-optimized AVIF/WebP real photography,
- * official VietQR & NAPAS 247 vectors, and official bank/platform logos.
+ * official VietQR, NAPAS 247 vectors, and official bank/platform logos.
  * Zero AI-generated photography, zero nested borders, exact width/height for zero CLS.
  */
 

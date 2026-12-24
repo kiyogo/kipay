@@ -41,7 +41,7 @@ export function BrandIdentityPage() {
           Kết hợp hài hòa ba sắc thái chính gồm xanh dương logo KiPay, nâu ấm và điểm nhấn cam rực rõ ràng
         </p>
 
-        {/* Light & Dark Logo Specimens */}
+        {/* Light, Dark Logo Specimens */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           <div className="flex min-h-[220px] flex-col items-center justify-center rounded-[6px] bg-[#F5EFE7] p-10">
             <KiPayLogo size="lg" />
@@ -93,7 +93,7 @@ export function BrandIdentityPage() {
           </div>
         </div>
 
-        {/* Typography & Photography Direction */}
+        {/* Typography, Photography Direction */}
         <div className="mt-20 grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 className="text-2xl font-extrabold text-[#111318]">Hệ chữ viết tiếng Việt</h2>

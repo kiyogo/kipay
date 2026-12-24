@@ -192,12 +192,12 @@ export function KiPayArtisticHero() {
                 height={24}
                 className="h-6 w-auto object-contain"
               />
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-colors group-hover:bg-[#F26522] group-hover:text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-colors group-hover:bg-[#F26522]">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
             <div className="mt-7">
-              <p className="text-[17px] font-bold text-[#3A271D] transition-colors group-hover:text-[#C84B11]">
+              <p className="text-[17px] font-bold text-[#3A271D] transition-colors">
                 Thu tiền tại quầy
               </p>
               <p className="mt-1 font-mono text-[11px] text-[#7A523B]">Quán cà phê, Nhà hàng, Bán lẻ</p>
@@ -214,12 +214,12 @@ export function KiPayArtisticHero() {
                 <img src="/logos/integrations/shopify.svg" alt="Shopify" width={20} height={20} className="h-5 w-5 object-contain" />
                 <img src="/logos/integrations/wordpress.svg" alt="WordPress" width={20} height={20} className="h-5 w-5 object-contain" />
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-colors group-hover:bg-[#1456C6] group-hover:text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-colors group-hover:bg-[#1456C6]">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
             <div className="mt-7">
-              <p className="text-[17px] font-bold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
+              <p className="text-[17px] font-bold text-[#0B1F3A] transition-colors">
                 Bán hàng trực tuyến
               </p>
               <p className="mt-1 font-mono text-[11px] text-[#45618A]">WooCommerce, Shopify, API</p>
@@ -236,12 +236,12 @@ export function KiPayArtisticHero() {
                 <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
                 <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-colors group-hover:bg-[#3A271D] group-hover:text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-colors group-hover:bg-[#3A271D]">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
             <div className="mt-7">
-              <p className="text-[17px] font-bold text-[#3A271D] transition-colors group-hover:text-[#1456C6]">
+              <p className="text-[17px] font-bold text-[#3A271D] transition-colors">
                 78 ngân hàng Việt Nam
               </p>
               <p className="mt-1 font-mono text-[11px] text-[#6E5644]">Tra cứu mã BIN, SWIFT, Logo</p>

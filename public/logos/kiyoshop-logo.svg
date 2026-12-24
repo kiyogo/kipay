@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" role="img" aria-label="KiyoShop">
+  <!-- KiyoShop Merchant Storefront Mark: bold full-bleed shopping bag + instant bolt -->
+  <path
+    d="M8 13.5C8 11.8431 9.34315 10.5 11 10.5H29C30.6569 10.5 32 11.8431 32 13.5L34 32.5C34.2 34.4 32.7 36 30.8 36H9.2C7.3 36 5.8 34.4 6 32.5L8 13.5Z"
+    fill="#0C2142"
+  />
+  <path
+    d="M14.2 11.2V9.5C14.2 6.3 16.8 3.8 20 3.8C23.2 3.8 25.8 6.3 25.8 9.5V11.2"
+    stroke="#1456C6"
+    stroke-width="3.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M15.2 21.2L18.8 24.8L25.6 17.8"
+    stroke="#38BDF8"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

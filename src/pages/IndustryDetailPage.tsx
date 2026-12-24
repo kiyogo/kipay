@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
 import { INDUSTRY_PAGES } from '../data/siteCatalog';
@@ -52,17 +52,9 @@ export function IndustryDetailPage() {
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-[#111318]/90 via-[#111318]/45 to-[#111318]/20"
           />
-          <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-between px-5 py-10 sm:px-8 lg:py-14">
-            <Link
-              to="/giai-phap"
-              className="inline-flex w-fit items-center gap-1.5 rounded-[6px] bg-white/15 px-4 py-2 text-xs font-semibold text-white backdrop-blur-md hover:bg-white/25"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Giải pháp ngành nghề
-            </Link>
+          <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-5 py-10 sm:px-8 lg:py-14">
 
             <div className="max-w-2xl text-white">
-              <p className="font-mono text-xs text-white/80">{spec.shortTag}</p>
               <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.06]">
                 {spec.headline}
               </h1>
@@ -74,16 +66,8 @@ export function IndustryDetailPage() {
 
       {spec.layout === 'panorama' && (
         <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:pt-16">
-          <Link
-            to="/giai-phap"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Giải pháp ngành nghề
-          </Link>
           <div className="mt-6 grid items-end gap-6 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <p className="font-mono text-xs text-[#F26522]">{spec.shortTag}</p>
               <h1 className="mt-2.5 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl">
                 {spec.headline}
               </h1>
@@ -104,16 +88,8 @@ export function IndustryDetailPage() {
 
       {spec.layout === 'lookbook' && (
         <section className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 lg:pt-16">
-          <Link
-            to="/giai-phap"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            Giải pháp ngành nghề
-          </Link>
           <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
             <div className="min-w-0 lg:col-span-5">
-              <p className="font-mono text-xs text-[#F26522]">{spec.name}</p>
               <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
                 {spec.headline}
               </h1>
@@ -142,13 +118,6 @@ export function IndustryDetailPage() {
       {spec.layout === 'asymmetric-pair' && (
         <section className="bg-white pt-10 pb-20 lg:pt-16 lg:pb-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Link
-              to="/giai-phap"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Giải pháp ngành nghề
-            </Link>
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
               <div className="relative min-w-0 pb-10 lg:col-span-7">
                 <div className="overflow-hidden rounded-[6px]">
@@ -170,7 +139,6 @@ export function IndustryDetailPage() {
                 </div>
               </div>
               <div className="min-w-0 lg:col-span-5">
-                <p className="font-mono text-xs text-[#F26522]">{spec.shortTag}</p>
                 <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
                   {spec.headline}
                 </h1>
@@ -184,16 +152,8 @@ export function IndustryDetailPage() {
       {spec.layout === 'split-dark' && (
         <section className="bg-[#0B1F3A] pt-10 pb-20 text-white lg:pt-16 lg:pb-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <Link
-              to="/giai-phap"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Giải pháp ngành nghề
-            </Link>
             <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
               <div className="min-w-0 lg:col-span-5">
-                <p className="font-mono text-xs text-[#FF8A50]">{spec.shortTag}</p>
                 <h1 className="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl lg:leading-[1.08]">
                   {spec.headline}
                 </h1>
@@ -287,9 +247,6 @@ export function IndustryDetailPage() {
             </div>
 
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#4F5664]">
-              <span className="font-mono">
-                Cú pháp gợi ý: <strong className="text-[#111318]">{spec.recommendedNoteFormat}</strong>
-              </span>
               <div className="flex items-center gap-4">
                 <Link
                   to={`/vietqr?bank=${primaryBank.code}`}
@@ -318,7 +275,7 @@ export function IndustryDetailPage() {
                     className="aspect-[16/10] w-full object-cover"
                   />
                 </div>
-                <p className="mt-3 text-base font-bold text-[#111318] group-hover:text-[#E8432E]">
+                <p className="mt-3 text-base font-bold text-[#111318]">
                   {item.name}
                 </p>
                 <p className="mt-0.5 text-xs text-[#4F5664]">{item.shortTag}</p>

@@ -18,7 +18,7 @@ export function ContactPage() {
   return (
     <div className="bg-white py-14 lg:py-22">
       <SeoHead
-        title="Liên hệ & Góp ý"
+        title="Liên hệ"
         description="Gửi góp ý giao diện hoặc đề xuất kỹ thuật trực tiếp qua kho GitHub công khai của dự án KiPay."
         path="/lien-he"
         breadcrumbs={[
@@ -50,7 +50,6 @@ export function ContactPage() {
           </div>
 
           <div className="min-w-0 lg:col-span-6 lg:pl-6">
-            <p className="font-mono text-xs text-[#E8432E]">Liên hệ &amp; Góp ý</p>
             <h1 className="mt-4 text-4xl font-extrabold tracking-tight text-[#111318]">
               Trao đổi trực tiếp cùng dự án KiPay.
             </h1>

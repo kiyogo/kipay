@@ -132,12 +132,12 @@ export function SearchPage() {
               >
                 <div>
                   <span className="font-mono text-[11px] text-[#E8432E]">{route.group}</span>
-                  <h2 className="text-base font-bold text-[#111318] group-hover:text-[#E8432E]">
+                  <h2 className="text-base font-bold text-[#111318]">
                     {route.title}
                   </h2>
                   <p className="mt-0.5 text-xs text-[#4F5664]">{route.description}</p>
                 </div>
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-[#6E7583]" />
               </Link>
             ))}
           </div>
@@ -169,7 +169,6 @@ export function SitemapHtmlPage() {
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <p className="font-mono text-xs text-[#E8432E]">Sơ đồ toàn trang</p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318]">
           Toàn bộ các trang trên kipay.vn.
         </h1>
@@ -229,7 +228,6 @@ export function NotFoundPage() {
         noindex
       />
       <div className="mx-auto max-w-2xl px-5 text-center sm:px-8">
-        <p className="font-mono text-xs font-semibold text-[#E8432E]">404</p>
         <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl">
           Không tìm thấy trang này.
         </h1>

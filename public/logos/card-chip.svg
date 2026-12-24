@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 40" fill="none" role="img" aria-label="EMV Chip">
+  <defs>
+    <!-- Brushed warm champagne-platinum metallic surface -->
+    <linearGradient id="chipOuter" x1="0" y1="0" x2="54" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D4AF5A" />
+      <stop offset="50%" stop-color="#A88234" />
+      <stop offset="100%" stop-color="#C9A24D" />
+    </linearGradient>
+    <linearGradient id="chipPad" x1="2" y1="2" x2="52" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF5D6" />
+      <stop offset="32%" stop-color="#F0D182" />
+      <stop offset="68%" stop-color="#D8AF54" />
+      <stop offset="100%" stop-color="#F6DF9B" />
+    </linearGradient>
+    <linearGradient id="chipCenter" x1="16" y1="8" x2="38" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF7DC" />
+      <stop offset="50%" stop-color="#E7C26B" />
+      <stop offset="100%" stop-color="#F7E3A6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Recessed dark-gold groove base plate (uniform 1.4px gaps between all pads) -->
+  <rect x="0.5" y="0.5" width="53" height="39" rx="7.5" fill="#7D5D1E" />
+  <rect x="1.2" y="1.2" width="51.6" height="37.6" rx="6.8" fill="url(#chipOuter)" />
+
+  <!-- Top-left contact pad -->
+  <path d="M2.4 7.6C2.4 4.7 4.7 2.4 7.6 2.4H17.4V12.8H2.4V7.6Z" fill="url(#chipPad)" />
+  <!-- Mid-left contact pad -->
+  <rect x="2.4" y="14.3" width="15" height="11.4" fill="url(#chipPad)" />
+  <!-- Bottom-left contact pad -->
+  <path d="M2.4 27.2H17.4V37.6H7.6C4.7 37.6 2.4 35.3 2.4 32.4V27.2Z" fill="url(#chipPad)" />
+
+  <!-- Top-center bridge pad -->
+  <rect x="18.9" y="2.4" width="16.2" height="6.8" fill="url(#chipPad)" />
+  <!-- Center unified IC pad (rounded corners interlocking cleanly with all 6 side pads) -->
+  <rect x="18.9" y="10.7" width="16.2" height="18.6" rx="3.2" fill="url(#chipCenter)" />
+  <!-- Bottom-center bridge pad -->
+  <rect x="18.9" y="30.8" width="16.2" height="6.8" fill="url(#chipPad)" />
+
+  <!-- Top-right contact pad -->
+  <path d="M36.6 2.4H46.4C49.3 2.4 51.6 4.7 51.6 7.6V12.8H36.6V2.4Z" fill="url(#chipPad)" />
+  <!-- Mid-right contact pad -->
+  <rect x="36.6" y="14.3" width="15" height="11.4" fill="url(#chipPad)" />
+  <!-- Bottom-right contact pad -->
+  <path d="M36.6 27.2H51.6V32.4C51.6 35.3 49.3 37.6 46.4 37.6H36.6V27.2Z" fill="url(#chipPad)" />
+</svg>

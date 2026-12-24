@@ -129,12 +129,12 @@ export function SolutionsPage() {
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-bold text-[#111318] group-hover:text-[#E8432E]">
+                    <h3 className="text-lg font-bold text-[#111318]">
                       {ind.name}
                     </h3>
                     <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{ind.subtitle}</p>
                   </div>
-                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#6E7583] group-hover:text-[#E8432E]" />
+                  <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#6E7583]" />
                 </div>
               </Link>
             ))}

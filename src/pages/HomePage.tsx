@@ -401,7 +401,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 10. DEEP LOGO NAVY INTERACTIVE API & MERCHANT CONSOLE */}
+      {/* 10. DEEP LOGO NAVY INTERACTIVE API, MERCHANT CONSOLE */}
       <section
         onPointerMove={handleDarkSpotlightMove}
         className="kipay-dark-spotlight relative overflow-x-clip bg-[#0B1F3A] py-24 text-white lg:py-32"
@@ -489,7 +489,7 @@ export function HomePage() {
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="group flex w-full cursor-pointer items-center justify-between gap-4 text-left"
                     >
-                      <span className="text-base font-semibold text-[#0B1F3A] transition-colors duration-300 group-hover:text-[#1456C6] sm:text-lg">
+                      <span className="text-base font-semibold text-[#0B1F3A] transition-colors duration-300 sm:text-lg">
                         {item.q}
                       </span>
                       <ChevronDown

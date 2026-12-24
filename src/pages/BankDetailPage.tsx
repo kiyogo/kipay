@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
 import { REAL_BANKS, REAL_BANKS_META } from '../data/realEcosystem';
@@ -31,13 +31,6 @@ export function BankDetailPage() {
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Link
-          to="/ngan-hang"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Quay lại danh bạ {REAL_BANKS.length} ngân hàng
-        </Link>
 
         <div className="mt-10 grid items-center gap-12 lg:grid-cols-12">
           <div className="min-w-0 lg:col-span-6">

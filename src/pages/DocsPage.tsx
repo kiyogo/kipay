@@ -96,7 +96,7 @@ export function DocsPage() {
   return (
     <div className="bg-white py-14 lg:py-20">
       <SeoHead
-        title="Tài liệu kỹ thuật chuẩn VietQR & Webhook"
+        title="Tài liệu kỹ thuật chuẩn VietQR, Webhook"
         description="Đặc tả công khai URL tạo ảnh img.vietqr.io, API danh bạ 78 ngân hàng api.vietqr.io/v2/banks và chuẩn xác thực chữ ký HMAC-SHA256."
         path="/tai-lieu"
         breadcrumbs={[
@@ -108,7 +108,6 @@ export function DocsPage() {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <aside className="min-w-0 lg:sticky lg:top-28 lg:col-span-3">
-            <p className="font-mono text-xs text-[#E8432E]">Tài liệu chuẩn mở</p>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111318]">
               Tham chiếu VietQR &amp; Webhook.
             </h1>

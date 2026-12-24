@@ -9,7 +9,7 @@ export function ProductsOverviewPage() {
   return (
     <div className="bg-white pb-24">
       <SeoHead
-        title="Tổng quan sản phẩm & Chuẩn VietQR"
+        title="Tổng quan sản phẩm, Chuẩn VietQR"
         description="Tìm hiểu chuẩn VietQR EMVCo, chuyển khoản trực tiếp NAPAS 247, VietQR Studio và kiến trúc đối soát của KiPay."
         path="/san-pham"
         breadcrumbs={[

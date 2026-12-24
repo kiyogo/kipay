@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, Check, ChevronRight, Copy, CreditCard, Smartphone, Wallet } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { RealPhoto, type PhotoId } from './RealPhoto';
+import '../kipay-original/styles/design-system.css';
+import { I18nProvider } from '../kipay-original/lib/i18n';
+import { CheckoutPage as OriginalKiPayCheckout } from '../kipay-original/pages/CheckoutPage';
 
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(() =>
@@ -111,63 +114,12 @@ const DEMO_STORES: DemoStore[] = [
   },
 ];
 
-type CheckoutStep = 'select' | 'vietqr' | 'card' | 'wallet' | 'scratch' | 'napas' | 'paid';
-
 export function CheckoutFloatingStage() {
   const [storeId, setStoreId] = useState<string>(DEMO_STORES[0].id);
-  const [step, setStep] = useState<CheckoutStep>('select');
-  const [paidVia, setPaidVia] = useState<string>('Chuyển khoản VietQR');
-  const [copied, setCopied] = useState(false);
-  const [copiedAcc, setCopiedAcc] = useState(false);
-  const [telco, setTelco] = useState<'Viettel' | 'VinaPhone' | 'MobiFone'>('Viettel');
-  const [napasBank, setNapasBank] = useState<string>('Vietcombank');
-  const [walletBalance, setWalletBalance] = useState<number>(500000);
-  const [secondsLeft, setSecondsLeft] = useState<number>(14 * 60 + 55);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setSecondsLeft((prev) => (prev > 1 ? prev - 1 : 14 * 60 + 55));
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-
-  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-  const ss = String(secondsLeft % 60).padStart(2, '0');
-  const formattedWallet = `${walletBalance.toLocaleString('vi-VN')} đ`;
-
   const store = DEMO_STORES.find((s) => s.id === storeId) ?? DEMO_STORES[0];
-  const qrSrc = `https://img.vietqr.io/image/${store.bankBin}-0000000000-compact2.png?amount=${store.amount}&addInfo=${encodeURIComponent(store.transferNote)}&accountName=${encodeURIComponent(store.accountName)}`;
-
-  const switchStore = (id: string) => {
-    setStoreId(id);
-    setStep('select');
-    setCopied(false);
-    setSecondsLeft(14 * 60 + 55);
-  };
-
-  const copyNote = () => {
-    navigator.clipboard?.writeText(store.transferNote).catch(() => {});
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1600);
-  };
-
-  const copyAccount = () => {
-    navigator.clipboard?.writeText(store.accountNumber).catch(() => {});
-    setCopiedAcc(true);
-    window.setTimeout(() => setCopiedAcc(false), 1600);
-  };
-
-  const completeDemo = (via: string, deductWallet = false) => {
-    setPaidVia(via);
-    if (deductWallet) {
-      setWalletBalance((prev) => (prev >= store.amount ? prev - store.amount : 500000));
-    }
-    setStep('paid');
-  };
 
   return (
     <div className="mt-10 grid items-start gap-8 lg:mt-12 lg:grid-cols-12">
-      {/* Left 3 cols: Original Dark Espresso Tabs */}
       <div className="grid grid-cols-2 gap-2.5 lg:col-span-3 lg:grid-cols-1">
         {DEMO_STORES.map((s) => {
           const active = s.id === store.id;
@@ -175,464 +127,33 @@ export function CheckoutFloatingStage() {
             <button
               key={s.id}
               type="button"
-              onClick={() => switchStore(s.id)}
+              onClick={() => setStoreId(s.id)}
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-[6px] px-5 py-4 text-left transition-colors ${
                 active
-                  ? 'bg-white text-[#0B1F3A]'
-                  : 'bg-white/[0.06] text-white/85 hover:bg-white/[0.13]'
+                  ? "bg-white text-[#0B1F3A]"
+                  : "bg-white/[0.06] text-white/85 hover:bg-white/[0.13]"
               }`}
             >
               <div>
-                <p className={`text-sm font-bold transition-colors sm:text-base ${active ? 'text-[#0B1F3A]' : 'text-white'}`}>
+                <p className={`text-sm font-bold sm:text-base ${active ? "text-[#0B1F3A]" : "text-white"}`}>
                   {s.label}
                 </p>
-                <p className={`mt-0.5 font-mono text-xs transition-colors ${active ? 'text-[#1456C6]' : 'text-white/60'}`}>
+                <p className={`mt-0.5 font-mono text-xs ${active ? "text-[#1456C6]" : "text-white/60"}`}>
                   {s.amountText}
                 </p>
               </div>
-              <span
-                aria-hidden="true"
-                className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
-                  active ? 'bg-[#F26522]' : 'bg-white/25'
-                }`}
-              />
+              <ChevronRight className={`h-4 w-4 shrink-0 ${active ? "text-[#F26522]" : "text-white/40"}`} />
             </button>
           );
         })}
       </div>
 
-      {/* Right 9 cols: LIVE 100% CLICKABLE KIPAY CHECKOUT IN ORIGINAL DARK GLASS BEZEL */}
-      <div className="relative lg:col-span-9">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-4 -right-4 hidden h-24 w-48 -skew-x-[18deg] rounded-[6px] bg-[#F26522]/85 sm:block"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-4 -left-4 hidden h-20 w-44 -skew-x-[18deg] rounded-[6px] bg-[#1456C6]/75 sm:block"
-        />
-
-        <div className="kipay-glass-rim relative z-10 overflow-hidden rounded-[6px] p-2.5 sm:p-3.5">
-          <div className="overflow-hidden rounded-[6px] bg-[#F4F6FA] text-[#0B1F3A]">
-          {/* Authentic KiPay Checkout Header */}
-          <div className="flex items-center justify-between bg-white px-5 py-3.5 sm:px-7">
-            <div className="flex items-center gap-3">
-              <img src="/logos/kipay-logo.svg" alt="KiPay" width={88} height={26} className="h-6 w-auto" />
-              <span
-                className={`hidden items-center gap-1.5 rounded-[6px] px-2 py-0.5 font-mono text-[11px] font-semibold sm:inline-flex ${
-                  step === 'paid'
-                    ? 'bg-[#EAFAF3] text-[#0A6847]'
-                    : 'bg-[#FFF4EB] text-[#C84B11]'
-                }`}
-              >
-                <span className={`h-1.5 w-1.5 rounded-full ${step === 'paid' ? 'bg-[#0A6847]' : 'bg-[#F26522]'}`} />
-                {step === 'paid' ? 'Đã xác nhận' : 'Chờ thanh toán'}
-              </span>
-            </div>
-            <div className="flex items-center gap-2">
-              {walletBalance < 500000 && (
-                <button
-                  type="button"
-                  onClick={() => setWalletBalance(500000)}
-                  className="cursor-pointer rounded-[6px] bg-[#FFF0E6] px-2.5 py-1.5 text-[11px] font-semibold text-[#C84B11] transition-colors hover:bg-[#FFE0CA]"
-                >
-                  Nạp lại mẫu
-                </button>
-              )}
-              <span className="inline-flex items-center gap-1.5 rounded-[6px] bg-[#F1F5FB] px-3 py-1.5 font-mono text-xs font-bold text-[#0B1F3A] transition-all duration-400">
-                <Wallet className="h-3.5 w-3.5 text-[#1456C6]" />
-                {formattedWallet}
-              </span>
-              <span
-                aria-label="Tiếng Việt"
-                className="inline-flex h-7 w-9 items-center justify-center rounded-[6px] bg-[#F1F5FB]"
-              >
-                <svg viewBox="0 0 24 16" className="h-3.5 w-5 rounded-[2px]" aria-hidden="true">
-                  <rect width="24" height="16" fill="#DA251D" />
-                  <polygon
-                    points="12,3 13.3,7 17.5,7 14.1,9.5 15.4,13.5 12,11 8.6,13.5 9.9,9.5 6.5,7 10.7,7"
-                    fill="#FFFF00"
-                  />
-                </svg>
-              </span>
-            </div>
-          </div>
-
-          {/* Live 2-Column Checkout Body */}
-          <div className="grid gap-6 p-5 sm:p-7 md:grid-cols-12">
-            {/* Order Summary Column */}
-            <div className="overflow-hidden rounded-[6px] bg-white md:col-span-5">
-              <div className="relative h-28 overflow-hidden">
-                <RealPhoto
-                  id={store.bannerPhoto}
-                  alt={store.label}
-                  sizes="360px"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F3A]/75 via-[#0B1F3A]/20 to-transparent" />
-                <div className="absolute right-4 bottom-3 left-4 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      style={{ backgroundColor: store.badgeBg }}
-                      className="flex h-9 w-9 items-center justify-center rounded-[6px] text-xs font-extrabold text-white"
-                    >
-                      {store.initial}
-                    </span>
-                    <span className="text-sm font-extrabold text-white">{store.label}</span>
-                  </div>
-                  <span className="rounded-[6px] bg-[#0B1F3A]/60 px-2 py-1 font-mono text-xs font-bold text-white tabular-nums">
-                    {mm}:{ss}
-                  </span>
-                </div>
-              </div>
-
-              <div className="space-y-3.5 p-5 text-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-[#64748B]">Giá trị đơn hàng</span>
-                  <span className="font-semibold text-[#0B1F3A]">{store.amountText}</span>
-                </div>
-                <div className="flex items-baseline justify-between">
-                  <span className="text-[#64748B]">Số tiền thanh toán</span>
-                  <strong className="text-lg font-extrabold text-[#0B1F3A]">{store.amountText}</strong>
-                </div>
-                <div className="pt-1">
-                  <p className="text-xs text-[#64748B]">Mã giao dịch</p>
-                  <p className="mt-0.5 font-mono text-sm font-bold text-[#0B1F3A]">{store.orderId}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#64748B]">Nội dung</p>
-                  <p className="mt-0.5 text-sm font-semibold text-[#0B1F3A]">{store.content}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-[#64748B]">Nội dung chuyển khoản</p>
-                  <div className="mt-1 flex items-center gap-2">
-                    <span className="font-mono text-sm font-bold text-[#1456C6]">{store.transferNote}</span>
-                    <button
-                      type="button"
-                      onClick={copyNote}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#F1F5FB] px-2 py-1 text-[11px] font-semibold text-[#1456C6] hover:bg-[#1456C6] hover:text-white"
-                    >
-                      {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                      {copied ? 'Đã chép' : 'Chép'}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Interactive Right Action Sheet */}
-            <div key={`${store.id}-${step}`} className="animate-step-in md:col-span-7">
-              {step === 'select' && (
-                <div className="space-y-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setStep('vietqr')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[6px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <img src="/logos/vietqr-official.svg" alt="VietQR" width={54} height={22} className="h-6 w-12 object-contain" />
-                      <span className="text-[15px] font-bold text-[#0B1F3A]">Chuyển khoản VietQR</span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setStep('card')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[6px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="flex h-10 w-12 items-center justify-center rounded-[6px] bg-[#EDF4FF] text-[#1456C6]">
-                        <CreditCard className="h-5 w-5" />
-                      </span>
-                      <span className="text-[15px] font-bold text-[#0B1F3A]">Thẻ Visa, Mastercard, JCB</span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setStep('wallet')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[6px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="flex h-10 w-12 items-center justify-center rounded-[6px] bg-[#1456C6] text-white">
-                        <Wallet className="h-5 w-5" />
-                      </span>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[15px] font-bold text-[#0B1F3A]">Ví KIPAY</span>
-                        <span className="rounded-[6px] bg-[#EAFAF3] px-2.5 py-0.5 font-mono text-xs font-bold text-[#0A6847]">
-                          {formattedWallet}
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setStep('scratch')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[6px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <span className="flex h-10 w-12 items-center justify-center rounded-[6px] bg-[#FFF3EC] text-[#F26522]">
-                        <Smartphone className="h-5 w-5" />
-                      </span>
-                      <span className="text-[15px] font-bold text-[#0B1F3A]">Thẻ cào điện thoại</span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setStep('napas')}
-                    className="group flex w-full cursor-pointer items-center justify-between rounded-[6px] bg-white px-5 py-4 text-left transition-colors hover:bg-[#EDF3FF]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <img src="/logos/napas247-official.svg" alt="NAPAS" width={54} height={16} className="h-4 w-12 object-contain" />
-                      <span className="text-[15px] font-bold text-[#0B1F3A]">Thẻ ATM nội địa NAPAS</span>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-[#94A3B8] transition-colors group-hover:text-[#1456C6]" />
-                  </button>
-                </div>
-              )}
-
-              {step === 'vietqr' && (
-                <div className="rounded-[6px] bg-white p-5 text-center">
-                  <div className="flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => setStep('select')}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#4A5568] hover:text-[#1456C6]"
-                    >
-                      <ArrowLeft className="h-3.5 w-3.5" />
-                      Chọn cách khác
-                    </button>
-                    <img src={store.bankLogo} alt={store.bankShort} width={64} height={22} className="h-5 w-auto object-contain" />
-                  </div>
-
-                  <div className="mx-auto mt-4 w-48 overflow-hidden rounded-[6px] bg-[#F7F9FC] p-2">
-                    <img
-                      src={qrSrc}
-                      alt={`Mã VietQR ${store.label}`}
-                      width={540}
-                      height={640}
-                      className="h-auto w-full rounded-[6px]"
-                    />
-                  </div>
-                  <p className="mt-3 text-sm font-bold text-[#0B1F3A]">{store.accountName}</p>
-                  <div className="mt-1 flex items-center justify-center gap-2">
-                    <p className="font-mono text-xs text-[#64748B]">{store.bankShort} {store.accountNumber}</p>
-                    <button
-                      type="button"
-                      onClick={copyAccount}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#F1F5FB] px-2 py-0.5 text-[11px] font-semibold text-[#1456C6] hover:bg-[#1456C6] hover:text-white"
-                    >
-                      {copiedAcc ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                      {copiedAcc ? 'Đã chép' : 'Chép STK'}
-                    </button>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap items-center justify-center gap-3 opacity-80">
-                    <img src="/logos/banks-opt/vcb.webp" alt="VCB" width={42} height={14} className="h-3.5 w-auto object-contain" />
-                    <img src="/logos/banks-opt/mb.webp" alt="MB" width={34} height={14} className="h-3.5 w-auto object-contain" />
-                    <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={38} height={14} className="h-3.5 w-auto object-contain" />
-                    <img src="/logos/banks-opt/tcb.webp" alt="TCB" width={48} height={14} className="h-3 w-auto object-contain" />
-                    <span className="font-mono text-[10px] font-semibold text-[#64748B]">+74</span>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => completeDemo(`VietQR ${store.bankShort}`)}
-                    className="kipay-btn kipay-btn-blue mt-4 inline-flex cursor-pointer items-center gap-2 rounded-[6px] px-5 py-2.5 text-xs font-semibold"
-                  >
-                    <Check className="h-3.5 w-3.5" />
-                    Xem màn hình đã nhận tiền
-                  </button>
-                </div>
-              )}
-
-              {step === 'card' && (
-                <div className="rounded-[6px] bg-white p-6">
-                  <button
-                    type="button"
-                    onClick={() => setStep('select')}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#4A5568] hover:text-[#1456C6]"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    Chọn cách khác
-                  </button>
-                  <p className="mt-4 text-base font-bold text-[#0B1F3A]">Thẻ Visa, Mastercard, JCB</p>
-                  <div className="mt-4 space-y-3">
-                    <div className="rounded-[6px] bg-[#F7F9FC] px-4 py-3 font-mono text-sm text-[#0B1F3A]">
-                      4242 •••• •••• 4242
-                    </div>
-                    <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-[6px] border border-[#E2E8F0] bg-white px-4 py-3 font-mono text-sm text-[#0B1F3A]">12 / 28</div>
-                      <div className="rounded-[6px] bg-[#F7F9FC] px-4 py-3 font-mono text-sm text-[#0B1F3A]">•••</div>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => completeDemo('Thẻ Visa, Mastercard')}
-                    className="kipay-btn kipay-btn-blue mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
-                  >
-                    Thử xác nhận {store.amountText}
-                  </button>
-                </div>
-              )}
-
-              {step === 'wallet' && (
-                <div className="rounded-[6px] bg-white p-6">
-                  <button
-                    type="button"
-                    onClick={() => setStep('select')}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#4A5568] hover:text-[#1456C6]"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    Chọn cách khác
-                  </button>
-                  <div className="mt-5 flex items-center justify-between rounded-[6px] bg-[#F1F5FB] p-4">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-[6px] bg-[#1456C6] text-white">
-                        <Wallet className="h-5 w-5" />
-                      </span>
-                      <div>
-                        <p className="text-sm font-bold text-[#0B1F3A]">Ví KIPAY</p>
-                        <p className="text-xs text-[#0A6847]">Số dư mẫu {formattedWallet}</p>
-                      </div>
-                    </div>
-                    <strong className="text-base font-extrabold text-[#0B1F3A]">{store.amountText}</strong>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => completeDemo('Ví KIPAY', true)}
-                    className="kipay-btn kipay-btn-blue mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
-                  >
-                    Thử thanh toán bằng Ví KIPAY
-                  </button>
-                </div>
-              )}
-
-              {step === 'scratch' && (
-                <div className="rounded-[6px] bg-white p-6">
-                  <button
-                    type="button"
-                    onClick={() => setStep('select')}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#4A5568] hover:text-[#1456C6]"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    Chọn cách khác
-                  </button>
-                  <p className="mt-4 text-base font-bold text-[#0B1F3A]">Chọn nhà mạng</p>
-                  <div className="mt-3 grid grid-cols-3 gap-2.5">
-                    {(['Viettel', 'VinaPhone', 'MobiFone'] as const).map((n) => (
-                      <button
-                        key={n}
-                        type="button"
-                        onClick={() => setTelco(n)}
-                        className={`cursor-pointer rounded-[6px] py-2.5 text-xs font-bold transition-all ${
-                          telco === n
-                            ? 'bg-[#1456C6] text-white'
-                            : 'bg-[#F7F9FC] text-[#0B1F3A] hover:bg-[#E8EEF7]'
-                        }`}
-                      >
-                        {n}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => completeDemo(`Thẻ cào ${telco}`)}
-                    className="kipay-btn kipay-btn-orange mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
-                  >
-                    Thử xác nhận thẻ {telco}
-                  </button>
-                </div>
-              )}
-
-              {step === 'napas' && (
-                <div className="rounded-[6px] bg-white p-6">
-                  <button
-                    type="button"
-                    onClick={() => setStep('select')}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#4A5568] hover:text-[#1456C6]"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                    Chọn cách khác
-                  </button>
-                  <p className="mt-4 text-base font-bold text-[#0B1F3A]">Chọn ngân hàng phát hành thẻ NAPAS</p>
-                  <div className="mt-3 grid grid-cols-2 gap-2.5">
-                    {['Vietcombank', 'MB Bank', 'BIDV', 'Techcombank'].map((b) => (
-                      <button
-                        key={b}
-                        type="button"
-                        onClick={() => setNapasBank(b)}
-                        className={`cursor-pointer rounded-[6px] px-3 py-2.5 text-xs font-bold transition-all ${
-                          napasBank === b
-                            ? 'bg-[#1456C6] text-white'
-                            : 'bg-[#F7F9FC] text-[#0B1F3A] hover:bg-[#E8EEF7]'
-                        }`}
-                      >
-                        {b}
-                      </button>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => completeDemo(`Thẻ NAPAS ${napasBank}`)}
-                    className="kipay-btn kipay-btn-blue mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
-                  >
-                    Thử thanh toán {store.amountText}
-                  </button>
-                </div>
-              )}
-
-              {step === 'paid' && (
-                <div className="rounded-[6px] bg-white p-6 text-center">
-                  <div className="relative mx-auto flex h-16 w-16 items-center justify-center">
-                    <span aria-hidden="true" className="animate-pop-ring absolute inset-0 rounded-full bg-[#0A6847]/20" />
-                    <div className="relative flex h-16 w-16 items-center justify-center rounded-full bg-[#EAFAF3] text-[#0A6847]">
-                      <svg viewBox="0 0 36 36" className="h-9 w-9" fill="none" aria-hidden="true">
-                        <path
-                          d="M9 18.5L15.2 24.5L27 12.5"
-                          stroke="currentColor"
-                          strokeWidth="3.2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className="animate-check-draw"
-                        />
-                      </svg>
-                    </div>
-                  </div>
-                  <p className="mt-4 text-xl font-extrabold text-[#0B1F3A]">Thanh toán thành công</p>
-                  <p className="mt-1 text-2xl font-extrabold text-[#0A6847]">{store.amountText}</p>
-                  <div className="mx-auto mt-4 max-w-xs space-y-2 rounded-[6px] bg-[#F7F9FC] p-4 text-xs">
-                    <div className="flex justify-between">
-                      <span className="text-[#64748B]">Cửa hàng</span>
-                      <strong className="text-[#0B1F3A]">{store.label}</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#64748B]">Hình thức</span>
-                      <strong className="text-[#0B1F3A]">{paidVia}</strong>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-[#64748B]">Mã đơn</span>
-                      <strong className="font-mono text-[#1456C6]">{store.orderId}</strong>
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setStep('select')}
-                    className="kipay-btn kipay-btn-blue mt-5 inline-flex cursor-pointer items-center gap-2 rounded-[6px] px-6 py-2.5 text-xs font-semibold"
-                  >
-                    Thử lại phương thức khác
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-        </div>
+      {/* Right 9 cols: EXACT original KiPay CheckoutPage source code */}
+      <div className="relative min-w-0 lg:col-span-9">
+        <div className="kp-original-host overflow-hidden rounded-[6px] bg-white">
+          <I18nProvider>
+            <OriginalKiPayCheckout key={store.id} demoToken={`demo-${store.id}`} />
+          </I18nProvider>
         </div>
       </div>
     </div>
@@ -640,7 +161,7 @@ export function CheckoutFloatingStage() {
 }
 
 /**
- * 2. INTERACTIVE DEEP-NAVY API & MERCHANT CONSOLE — 100% STRAIGHT, ZERO OVERLAP.
+ * 2. INTERACTIVE DEEP-NAVY API, MERCHANT CONSOLE — 100% STRAIGHT, ZERO OVERLAP.
  */
 interface DevView {
   id: string;

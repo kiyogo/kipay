@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
+import { ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { FEATURED_BANKS, REAL_BANKS_META } from '../data/realEcosystem';
 
@@ -20,24 +20,17 @@ export function BinReferencePage() {
   return (
     <div className="bg-white py-12 lg:py-20">
       <SeoHead
-        title="Bảng tra cứu mã BIN & SWIFT ngân hàng Việt Nam"
+        title="Bảng tra cứu mã BIN, SWIFT ngân hàng Việt Nam"
         description="Tham chiếu nhanh mã BIN 6 chữ số NAPAS và mã SWIFT của các ngân hàng phổ biến tại Việt Nam theo api.vietqr.io/v2/banks."
         path="/tai-lieu/ma-bin-ngan-hang"
         breadcrumbs={[
           { name: 'Trang chủ', path: '/' },
           { name: 'Tài liệu', path: '/tai-lieu' },
-          { name: 'Mã BIN & SWIFT', path: '/tai-lieu/ma-bin-ngan-hang' },
+          { name: 'Mã BIN, SWIFT', path: '/tai-lieu/ma-bin-ngan-hang' },
         ]}
       />
 
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
-        <Link
-          to="/tai-lieu"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Quay lại Tài liệu kỹ thuật
-        </Link>
 
         <h1 className="mt-6 text-3xl font-extrabold tracking-tight text-[#111318] sm:text-4xl">
           Bảng mã BIN &amp; SWIFT ngân hàng phổ biến.
@@ -148,15 +141,7 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
       />
 
       <div className="mx-auto max-w-4xl px-5 sm:px-8">
-        <Link
-          to="/tai-lieu"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#4F5664] hover:text-[#111318]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Quay lại Tài liệu kỹ thuật
-        </Link>
 
-        <p className="mt-6 font-mono text-xs text-[#E8432E]">RFC 2104, HMAC-SHA256</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111318] sm:text-4xl">
           Kiểm tra chữ ký Webhook an toàn trên máy chủ.
         </h1>
