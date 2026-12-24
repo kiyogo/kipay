@@ -207,12 +207,13 @@ export function MegaHeader() {
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className={`sticky top-0 z-50 bg-white transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      style={menuOpen ? { boxShadow: 'none', transition: 'none', backgroundColor: '#FFFFFF' } : { backgroundColor: '#FFFFFF' }}
+      className={`sticky top-0 z-50 bg-[#FFFFFF] ${
         menuOpen
           ? 'shadow-none'
           : scrolled
-            ? 'shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
-            : 'shadow-none'
+            ? 'transition-shadow duration-300 shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
+            : 'transition-shadow duration-300 shadow-none'
       }`}
     >
       {/* WCAG 2.2 AA skip link */}
@@ -310,7 +311,7 @@ export function MegaHeader() {
           onMouseEnter={() => {
             if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
           }}
-          className="animate-menu-in absolute inset-x-0 top-full z-50 hidden bg-white shadow-[0_24px_56px_-12px_rgba(0,0,0,0.18)] lg:block"
+          className="animate-menu-in absolute inset-x-0 top-full -mt-px z-50 hidden bg-[#FFFFFF] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.16)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-1 before:h-2 before:bg-[#FFFFFF] lg:block"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
             <div className="col-span-8 grid grid-cols-2 gap-10">
