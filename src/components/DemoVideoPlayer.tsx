@@ -91,13 +91,6 @@ export function DemoVideoCard({ video }: { video: DemoVideoSpec }) {
           aria-label={video.title}
         />
       </div>
-      <div className="mt-4">
-        {video.tag && (
-          <p className="font-mono text-[11px] font-semibold text-[#1456C6]">{video.tag}</p>
-        )}
-        <h3 className="mt-1 text-lg font-bold leading-snug text-[#0B1F3A]">{video.title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed text-[#4F5664]">{video.description}</p>
-      </div>
     </article>
   );
 }
