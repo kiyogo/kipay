@@ -110,8 +110,8 @@ type DemoVideoProps =
   | { video: DemoVideoSpec; videos?: never }
   | { videos: readonly DemoVideoSpec[]; video?: never };
 
-const CROSSFADE_LEAD_S = 0.55;
-const CROSSFADE_MS = 420;
+const CROSSFADE_LEAD_S = 0.4;
+const CROSSFADE_MS = 320;
 
 export function DemoVideoCard(props: DemoVideoProps) {
   const playlist = useMemo<readonly DemoVideoSpec[]>(() => {
@@ -239,7 +239,7 @@ export function DemoVideoCard(props: DemoVideoProps) {
       if (vid.currentTime >= vid.duration - CROSSFADE_LEAD_S) {
         advance();
       }
-    }, 120);
+    }, 80);
     return () => window.clearInterval(id);
   }, [advance]);
 

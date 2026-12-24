@@ -5,7 +5,7 @@ import { chromium } from 'playwright-core';
 import sharp from 'sharp';
 
 const BASE = process.env.KP_APP_URL || 'http://localhost:5173';
-const TMP_REC = '/tmp/kp-cdp-focused';
+const TMP_REC = '/tmp/kp-cdp-fast';
 const OUT_DIR = path.resolve('public/videos');
 fs.mkdirSync(TMP_REC, { recursive: true });
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -28,14 +28,14 @@ async function injectArrowCursor(page) {
         position: fixed; top: 0; left: 0; z-index: 2147483646;
         pointer-events: none; width: 26px; height: 26px;
         border-radius: 999px;
-        background: rgba(20, 86, 198, 0.14);
-        border: 1.5px solid rgba(20, 86, 198, 0.45);
+        background: rgba(20, 86, 198, 0.16);
+        border: 1.5px solid rgba(20, 86, 198, 0.48);
         opacity: 0;
         transform: translate3d(-100px, -100px, 0) scale(0.4);
       }
       @keyframes kpClickDot {
-        0% { opacity: 0.85; transform: translate3d(var(--cx), var(--cy), 0) scale(0.4); }
-        100% { opacity: 0; transform: translate3d(var(--cx), var(--cy), 0) scale(1.45); }
+        0% { opacity: 0.9; transform: translate3d(var(--cx), var(--cy), 0) scale(0.4); }
+        100% { opacity: 0; transform: translate3d(var(--cx), var(--cy), 0) scale(1.42); }
       }
     `;
     document.head.appendChild(style);
@@ -56,16 +56,16 @@ async function injectArrowCursor(page) {
       dot.style.setProperty('--cy', `${(y - 13).toFixed(1)}px`);
       dot.style.animation = 'none';
       void dot.offsetWidth;
-      dot.style.animation = 'kpClickDot 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards';
+      dot.style.animation = 'kpClickDot 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards';
     };
   });
 }
 
 let curXY = { x: 640, y: 360 };
-async function glideTo(page, tx, ty, durationMs = 520) {
+async function glideTo(page, tx, ty, durationMs = 230) {
   const sx = curXY.x;
   const sy = curXY.y;
-  const steps = Math.max(12, Math.round(durationMs / 16));
+  const steps = Math.max(8, Math.round(durationMs / 16));
   for (let i = 1; i <= steps; i++) {
     const t = i / steps;
     const e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -75,7 +75,7 @@ async function glideTo(page, tx, ty, durationMs = 520) {
   curXY = { x: tx, y: ty };
 }
 
-async function clickLocator(page, locator, { pauseAfter = 1200, moveMs = 500 } = {}) {
+async function clickLocator(page, locator, { pauseAfter = 480, moveMs = 230 } = {}) {
   await locator.waitFor({ state: 'visible', timeout: 4000 });
   const box = await locator.boundingBox();
   if (!box) return false;
@@ -86,12 +86,31 @@ async function clickLocator(page, locator, { pauseAfter = 1200, moveMs = 500 } =
     window.__kpGlide?.(px, py, 0.86);
     window.__kpPulse?.(px, py);
   }, [tx, ty]);
-  await page.waitForTimeout(85);
+  await page.waitForTimeout(50);
   await locator.click({ force: true }).catch(() => {});
-  await page.waitForTimeout(85);
+  await page.waitForTimeout(50);
   await page.evaluate(([px, py]) => window.__kpGlide?.(px, py, 1), [tx, ty]);
   await page.waitForTimeout(pauseAfter);
   return true;
+}
+
+async function smoothScroll(page, toY, durationMs = 360) {
+  await page.evaluate(
+    ([target, dur]) =>
+      new Promise((resolve) => {
+        const start = window.scrollY;
+        const t0 = performance.now();
+        const step = (now) => {
+          const p = Math.min(1, (now - t0) / dur);
+          const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+          window.scrollTo(0, start + (target - start) * e);
+          if (p < 1) requestAnimationFrame(step);
+          else resolve();
+        };
+        requestAnimationFrame(step);
+      }),
+    [toY, durationMs],
+  );
 }
 
 async function waitImagesReady(page) {
@@ -123,10 +142,10 @@ async function recordClip(browser, { id, url, run }) {
   const page = await context.newPage();
   await page.goto(BASE + url, { waitUntil: 'networkidle' });
   await waitImagesReady(page);
-  await page.waitForTimeout(550);
+  await page.waitForTimeout(450);
   await injectArrowCursor(page);
   curXY = { x: 640, y: 360 };
-  await page.waitForTimeout(200);
+  await page.waitForTimeout(150);
 
   const cdp = await context.newCDPSession(page);
   const frames = [];
@@ -140,21 +159,22 @@ async function recordClip(browser, { id, url, run }) {
   await cdp.send('Page.startScreencast', { format: 'png', everyNthFrame: 1, maxWidth: 1280, maxHeight: 720 });
 
   const tStart = Date.now() / 1000;
-  await page.waitForTimeout(350);
+  await page.waitForTimeout(160);
   await run(page);
-  await page.waitForTimeout(700);
+  await page.waitForTimeout(340);
   const tEnd = Date.now() / 1000;
 
   await cdp.send('Page.stopScreencast').catch(() => {});
-  await page.waitForTimeout(140);
+  await page.waitForTimeout(120);
   await context.close();
 
+  // Snappy real-time concat with tight frame cap (<= 1.1s so never drags!)
   const listPath = path.join(recDir, 'frames.txt');
   let listTxt = '';
   for (let i = 0; i < frames.length; i++) {
     const cur = frames[i];
-    const nextTs = i < frames.length - 1 ? frames[i + 1].ts : Math.max(cur.ts + 0.55, tEnd);
-    const dur = Math.max(0.033, Math.min(2.6, nextTs - cur.ts));
+    const nextTs = i < frames.length - 1 ? frames[i + 1].ts : Math.max(cur.ts + 0.35, tEnd);
+    const dur = Math.max(0.033, Math.min(1.1, nextTs - cur.ts));
     listTxt += `file '${cur.file}'\nduration ${dur.toFixed(4)}\n`;
   }
   listTxt += `file '${frames[frames.length - 1].file}'\n`;
@@ -162,9 +182,10 @@ async function recordClip(browser, { id, url, run }) {
 
   const outMp4 = path.join(OUT_DIR, `demo-${id}.mp4`);
   const outPoster = path.join(OUT_DIR, `demo-${id}.webp`);
+  // Apply crisp 1.18x acceleration on top of already-snappy actions for effortless Stripe-like speed!
   execFileSync('ffmpeg', [
     '-y', '-f', 'concat', '-safe', '0', '-i', listPath,
-    '-vf', 'scale=1280:720:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,format=yuv420p',
+    '-vf', 'setpts=0.85*PTS,scale=1280:720:flags=lanczos:out_color_matrix=bt709:out_range=tv,fps=30,format=yuv420p',
     '-fps_mode', 'cfr', '-r', '30',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '21', '-profile:v', 'high',
     '-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709:fullrange=off',
@@ -173,11 +194,11 @@ async function recordClip(browser, { id, url, run }) {
     '-movflags', '+faststart', '-an', outMp4,
   ], { stdio: 'ignore' });
 
-  const posterSrc = frames[Math.min(frames.length - 1, Math.floor(frames.length * 0.58))].file;
+  const posterSrc = frames[Math.min(frames.length - 1, Math.floor(frames.length * 0.56))].file;
   await sharp(posterSrc).webp({ quality: 84, effort: 4 }).toFile(outPoster);
   const szKb = Math.round(fs.statSync(outMp4).size / 1024);
   const dur = execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=noprint_wrappers=1:nokey=1', outMp4], { encoding: 'utf8' }).trim();
-  console.log(`OK demo-${id}.mp4 (${frames.length}f, ${Number(dur).toFixed(2)}s, ${szKb}KB)`);
+  console.log(`FAST OK demo-${id}.mp4 (${frames.length}f, ${Number(dur).toFixed(2)}s, ${szKb}KB)`);
   fs.rmSync(recDir, { recursive: true, force: true });
 }
 
@@ -188,161 +209,252 @@ const ONLY = new Set(process.argv.slice(2));
 const want = (id) => ONLY.size === 0 || ONLY.has(id);
 
 try {
-  // 1. Standee QR layouts ONLY
+  // 1. Standee QR layouts
   if (want('standee-qr')) await recordClip(browser, {
     id: 'standee-qr',
     url: '/showcase/standee',
     run: async (page) => {
-      await clickLocator(page, page.getByRole('button', { name: 'Gọn nhẹ' }), { pauseAfter: 1200 });
-      await clickLocator(page, page.getByRole('button', { name: 'Chỉ mã QR' }), { pauseAfter: 1200 });
-      await clickLocator(page, page.getByRole('button', { name: 'Bản in quầy' }), { pauseAfter: 1400 });
-      await clickLocator(page, page.getByRole('button', { name: 'Đầy đủ' }), { pauseAfter: 1200 });
+      await clickLocator(page, page.getByRole('button', { name: 'Gọn nhẹ' }), { pauseAfter: 520 });
+      await clickLocator(page, page.getByRole('button', { name: 'Chỉ mã QR' }), { pauseAfter: 520 });
+      await clickLocator(page, page.getByRole('button', { name: 'Bản in quầy' }), { pauseAfter: 600 });
+      await clickLocator(page, page.getByRole('button', { name: 'Đầy đủ' }), { pauseAfter: 500 });
     },
   });
 
-  // 2. Standee QR bank switcher ONLY
+  // 2. Standee QR bank switcher
   if (want('standee-banks')) await recordClip(browser, {
     id: 'standee-banks',
     url: '/showcase/standee',
     run: async (page) => {
       const bankBtns = page.locator('section').first().locator('button:has(img)');
-      await clickLocator(page, bankBtns.nth(1), { pauseAfter: 1200 });
-      await clickLocator(page, bankBtns.nth(2), { pauseAfter: 1200 });
-      await clickLocator(page, bankBtns.nth(3), { pauseAfter: 1200 });
-      await clickLocator(page, bankBtns.nth(0), { pauseAfter: 1100 });
+      await clickLocator(page, bankBtns.nth(1), { pauseAfter: 520 });
+      await clickLocator(page, bankBtns.nth(2), { pauseAfter: 520 });
+      await clickLocator(page, bankBtns.nth(3), { pauseAfter: 520 });
+      await clickLocator(page, bankBtns.nth(0), { pauseAfter: 480 });
     },
   });
 
-  // 3. NAPAS 247 direct A2A flow ONLY
+  // 3. NAPAS 247 direct A2A flow
   if (want('napas-flow')) await recordClip(browser, {
     id: 'napas-flow',
     url: '/showcase/napas-flow',
     run: async (page) => {
-      await page.waitForTimeout(800);
-      await clickLocator(page, page.getByRole('button', { name: /Chuyển mạch NAPAS 247/i }), { pauseAfter: 1800 });
-      await clickLocator(page, page.getByRole('button', { name: /Ghi có tài khoản bán hàng/i }), { pauseAfter: 2000 });
-      await clickLocator(page, page.getByRole('button', { name: /Khách quét mã VietQR/i }), { pauseAfter: 1200 });
+      await clickLocator(page, page.getByRole('button', { name: /Chuyển mạch NAPAS 247/i }), { pauseAfter: 720 });
+      await clickLocator(page, page.getByRole('button', { name: /Ghi có tài khoản bán hàng/i }), { pauseAfter: 780 });
+      await clickLocator(page, page.getByRole('button', { name: /Khách quét mã VietQR/i }), { pauseAfter: 520 });
     },
   });
 
-  // 4. Webhook HMAC-SHA256 verification code ONLY (all 4 languages are REAL HMAC verify!)
+  // 4. Webhook HMAC-SHA256 verification code
   if (want('webhook-code')) await recordClip(browser, {
     id: 'webhook-code',
     url: '/showcase/webhook-code',
     run: async (page) => {
-      await page.waitForTimeout(700);
-      await clickLocator(page, page.getByRole('button', { name: 'Python', exact: true }), { pauseAfter: 1400 });
-      await clickLocator(page, page.getByRole('button', { name: 'PHP', exact: true }), { pauseAfter: 1300 });
-      await clickLocator(page, page.getByRole('button', { name: 'Go', exact: true }), { pauseAfter: 1300 });
-      await clickLocator(page, page.getByRole('button', { name: /Copy/i }), { pauseAfter: 1200 });
+      await clickLocator(page, page.getByRole('button', { name: 'Python', exact: true }), { pauseAfter: 560 });
+      await clickLocator(page, page.getByRole('button', { name: 'PHP', exact: true }), { pauseAfter: 560 });
+      await clickLocator(page, page.getByRole('button', { name: 'Go', exact: true }), { pauseAfter: 560 });
+      await clickLocator(page, page.getByRole('button', { name: /Copy/i }), { pauseAfter: 520 });
     },
   });
 
-  // 5. Webhook Hub single-event dispatch ONLY (payment.succeeded)
+  // 5. Webhook Hub dispatch
   if (want('webhook-dispatch')) await recordClip(browser, {
     id: 'webhook-dispatch',
     url: '/showcase/webhook-hub',
     run: async (page) => {
-      await page.waitForTimeout(800);
-      await clickLocator(page, page.getByRole('button', { name: 'Gửi lại sự kiện' }), { pauseAfter: 2200 });
-      await glideTo(page, 880, 320, 620);
-      await page.waitForTimeout(1000);
-      await glideTo(page, 880, 480, 620);
-      await page.waitForTimeout(1100);
+      await clickLocator(page, page.getByRole('button', { name: 'Gửi lại sự kiện' }), { pauseAfter: 1300 });
+      await glideTo(page, 880, 320, 260);
+      await page.waitForTimeout(380);
+      await glideTo(page, 880, 480, 260);
+      await page.waitForTimeout(380);
     },
   });
 
-  // 6. E-invoice & K80 Thermal Receipt ONLY
+  // 6. E-invoice & K80 receipt
   if (want('einvoice-receipt')) await recordClip(browser, {
     id: 'einvoice-receipt',
     url: '/showcase/einvoice-receipt',
     run: async (page) => {
-      await glideTo(page, 640, 290, 600);
-      await page.waitForTimeout(1100);
-      await glideTo(page, 640, 430, 600);
-      await page.waitForTimeout(1100);
-      await clickLocator(page, page.getByRole('button', { name: /In phiếu/i }), { pauseAfter: 2200 });
+      await glideTo(page, 640, 290, 260);
+      await page.waitForTimeout(360);
+      await glideTo(page, 640, 430, 260);
+      await page.waitForTimeout(360);
+      await clickLocator(page, page.getByRole('button', { name: /In phiếu/i }), { pauseAfter: 900 });
     },
   });
 
-  // 7. VietQR bank switch group 1 ONLY (VCB -> MB -> BIDV -> TCB)
+  // 7. VietQR switch group 1
   if (want('vietqr-switch-1')) await recordClip(browser, {
     id: 'vietqr-switch-1',
     url: '/showcase/bank-switch',
     run: async (page) => {
-      await clickLocator(page, page.getByRole('button', { name: /MBBank/i }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: /BIDV/i }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: /Techcombank/i }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: /Vietcombank/i }), { pauseAfter: 1100 });
+      await clickLocator(page, page.getByRole('button', { name: /MBBank/i }), { pauseAfter: 460 });
+      await clickLocator(page, page.getByRole('button', { name: /BIDV/i }), { pauseAfter: 460 });
+      await clickLocator(page, page.getByRole('button', { name: /Techcombank/i }), { pauseAfter: 460 });
+      await clickLocator(page, page.getByRole('button', { name: /Vietcombank/i }), { pauseAfter: 460 });
     },
   });
 
-  // 8. VietQR bank switch group 2 ONLY (ACB -> VPBank -> TPBank -> VIB)
+  // 8. VietQR switch group 2
   if (want('vietqr-switch-2')) await recordClip(browser, {
     id: 'vietqr-switch-2',
     url: '/showcase/bank-switch',
     run: async (page) => {
-      await clickLocator(page, page.getByRole('button', { name: /ACB/i }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: /VPBank/i }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: /TPBank/i }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: /VIB/i }), { pauseAfter: 1100 });
+      await clickLocator(page, page.getByRole('button', { name: /ACB/i }), { pauseAfter: 460 });
+      await clickLocator(page, page.getByRole('button', { name: /VPBank/i }), { pauseAfter: 460 });
+      await clickLocator(page, page.getByRole('button', { name: /TPBank/i }), { pauseAfter: 460 });
+      await clickLocator(page, page.getByRole('button', { name: /VIB/i }), { pauseAfter: 460 });
     },
   });
 
-  // 9. Soundbox voice alerts group 1 ONLY
+  // 9. Soundbox 1
   if (want('soundbox-1')) await recordClip(browser, {
     id: 'soundbox-1',
     url: '/showcase/soundbox',
     run: async (page) => {
-      await clickLocator(page, page.getByRole('button', { name: /50\.000/i }), { pauseAfter: 1400 });
-      await clickLocator(page, page.getByRole('button', { name: /280\.000/i }), { pauseAfter: 1400 });
-      await clickLocator(page, page.getByRole('button', { name: /115\.000/i }), { pauseAfter: 1300 });
+      await clickLocator(page, page.getByRole('button', { name: /50\.000/i }), { pauseAfter: 580 });
+      await clickLocator(page, page.getByRole('button', { name: /280\.000/i }), { pauseAfter: 580 });
+      await clickLocator(page, page.getByRole('button', { name: /115\.000/i }), { pauseAfter: 520 });
     },
   });
 
-  // 10. Soundbox voice alerts group 2 ONLY
+  // 10. Soundbox 2
   if (want('soundbox-2')) await recordClip(browser, {
     id: 'soundbox-2',
     url: '/showcase/soundbox',
     run: async (page) => {
-      await clickLocator(page, page.getByRole('button', { name: /480\.000/i }), { pauseAfter: 1500 });
-      await clickLocator(page, page.getByRole('button', { name: /680\.000/i }), { pauseAfter: 1500 });
-      await clickLocator(page, page.getByRole('button', { name: /115\.000/i }), { pauseAfter: 1200 });
+      await clickLocator(page, page.getByRole('button', { name: /480\.000/i }), { pauseAfter: 600 });
+      await clickLocator(page, page.getByRole('button', { name: /680\.000/i }), { pauseAfter: 600 });
+      await clickLocator(page, page.getByRole('button', { name: /115\.000/i }), { pauseAfter: 520 });
     },
   });
 
-  // 11. POS counter order build + live QR ONLY
+  // 11. POS build order
   if (want('pos-build-order')) await recordClip(browser, {
     id: 'pos-build-order',
     url: '/showcase/pos-counter',
     run: async (page) => {
-      await clickLocator(page, page.getByRole('button', { name: 'Thêm Trà đào cam sả' }), { pauseAfter: 1000 });
-      await clickLocator(page, page.getByRole('button', { name: 'Thêm Matcha sữa yến mạch' }), { pauseAfter: 1000 });
-      await clickLocator(page, page.getByRole('button', { name: 'Thêm Cà phê sữa đá' }), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByRole('button', { name: 'Bớt Cà phê sữa đá' }), { pauseAfter: 1100 });
+      await clickLocator(page, page.getByRole('button', { name: 'Thêm Trà đào cam sả' }), { pauseAfter: 420 });
+      await clickLocator(page, page.getByRole('button', { name: 'Thêm Matcha sữa yến mạch' }), { pauseAfter: 420 });
+      await clickLocator(page, page.getByRole('button', { name: 'Thêm Cà phê sữa đá' }), { pauseAfter: 420 });
+      await clickLocator(page, page.getByRole('button', { name: 'Bớt Cà phê sữa đá' }), { pauseAfter: 460 });
     },
   });
 
-  // 12. POS counter confirm payment receipt ONLY
+  // 12. POS confirm paid
   if (want('pos-confirm-paid')) await recordClip(browser, {
     id: 'pos-confirm-paid',
     url: '/showcase/pos-counter',
     run: async (page) => {
-      await glideTo(page, 930, 320, 620);
-      await page.waitForTimeout(1000);
-      await clickLocator(page, page.getByRole('button', { name: /Xác nhận đã nhận tiền/i }), { pauseAfter: 2500 });
+      await glideTo(page, 930, 320, 260);
+      await page.waitForTimeout(360);
+      await clickLocator(page, page.getByRole('button', { name: /Xác nhận đã nhận tiền/i }), { pauseAfter: 1050 });
     },
   });
 
-  // 13. Checkout method selector (multi-method hosted gateway) ONLY
+  // 13. Checkout method selector
   if (want('gw-methods')) await recordClip(browser, {
     id: 'gw-methods',
     url: '/showcase/fashion',
     run: async (page) => {
-      await clickLocator(page, page.getByText(/Thẻ Visa/i).first(), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByText(/Ví KIPAY/i).first(), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByText(/Thẻ cào/i).first(), { pauseAfter: 1100 });
-      await clickLocator(page, page.getByText(/Chuyển khoản VietQR/i).first(), { pauseAfter: 1200 });
+      await clickLocator(page, page.getByText(/Thẻ Visa/i).first(), { pauseAfter: 480 });
+      await clickLocator(page, page.getByText(/Ví KIPAY/i).first(), { pauseAfter: 480 });
+      await clickLocator(page, page.getByText(/Thẻ cào/i).first(), { pauseAfter: 480 });
+      await clickLocator(page, page.getByText(/Chuyển khoản VietQR/i).first(), { pauseAfter: 520 });
+    },
+  });
+
+  // 14. Online VietQR Cafe
+  if (want('qr-online')) await recordClip(browser, {
+    id: 'qr-online',
+    url: '/showcase/cafe',
+    run: async (page) => {
+      await glideTo(page, 890, 310, 260);
+      await page.waitForTimeout(380);
+      await clickLocator(page, page.locator('button').filter({ has: page.locator('svg') }).last(), { pauseAfter: 620 });
+      await glideTo(page, 280, 500, 280);
+      await page.waitForTimeout(420);
+    },
+  });
+
+  // 15. Online VietQR Ecommerce
+  if (want('showcase-ecommerce')) await recordClip(browser, {
+    id: 'showcase-ecommerce',
+    url: '/showcase/ecommerce',
+    run: async (page) => {
+      await glideTo(page, 900, 290, 260);
+      await page.waitForTimeout(380);
+      await clickLocator(page, page.locator('button').filter({ has: page.locator('svg') }).last(), { pauseAfter: 620 });
+      await glideTo(page, 310, 490, 280);
+      await page.waitForTimeout(420);
+    },
+  });
+
+  // 16. Counter Restaurant VietQR
+  if (want('showcase-restaurant')) await recordClip(browser, {
+    id: 'showcase-restaurant',
+    url: '/showcase/restaurant',
+    run: async (page) => {
+      await glideTo(page, 890, 310, 260);
+      await page.waitForTimeout(380);
+      await clickLocator(page, page.locator('button').filter({ has: page.locator('svg') }).last(), { pauseAfter: 620 });
+      await glideTo(page, 280, 480, 280);
+      await page.waitForTimeout(420);
+    },
+  });
+
+  // 17. Hotel Deposit VietQR
+  if (want('showcase-hotel')) await recordClip(browser, {
+    id: 'showcase-hotel',
+    url: '/showcase/hotel',
+    run: async (page) => {
+      await glideTo(page, 890, 310, 260);
+      await page.waitForTimeout(380);
+      await clickLocator(page, page.locator('button').filter({ has: page.locator('svg') }).last(), { pauseAfter: 620 });
+      await glideTo(page, 290, 470, 280);
+      await page.waitForTimeout(420);
+    },
+  });
+
+  // 18. Paid Receipt Confirmation
+  if (want('showcase-paid')) await recordClip(browser, {
+    id: 'showcase-paid',
+    url: '/showcase/paid',
+    run: async (page) => {
+      await glideTo(page, 780, 260, 260);
+      await page.waitForTimeout(460);
+      await glideTo(page, 340, 420, 260);
+      await page.waitForTimeout(420);
+      await glideTo(page, 780, 480, 260);
+      await page.waitForTimeout(460);
+    },
+  });
+
+  // 19. Cashflow Dashboard
+  if (want('showcase-dashboard')) await recordClip(browser, {
+    id: 'showcase-dashboard',
+    url: '/showcase/dashboard',
+    run: async (page) => {
+      await glideTo(page, 250, 175, 250);
+      await page.waitForTimeout(380);
+      await glideTo(page, 640, 175, 250);
+      await page.waitForTimeout(380);
+      await smoothScroll(page, 220, 340);
+      await page.waitForTimeout(460);
+      await glideTo(page, 860, 440, 260);
+      await page.waitForTimeout(420);
+      await smoothScroll(page, 0, 340);
+      await page.waitForTimeout(340);
+    },
+  });
+
+  // 20. Accounting Reconcile & CSV
+  if (want('showcase-reconcile-csv')) await recordClip(browser, {
+    id: 'showcase-reconcile-csv',
+    url: '/showcase/reconcile-csv',
+    run: async (page) => {
+      await clickLocator(page, page.getByRole('button', { name: /Khớp lệnh/i }), { pauseAfter: 1450 });
+      await clickLocator(page, page.getByRole('button', { name: /CSV/i }), { pauseAfter: 720 });
     },
   });
 } finally {
