@@ -18,8 +18,40 @@ for (const b of realBanksRaw.banks || []) {
 
 const STATIC_META = {
   '/san-pham': {
-    title: 'Sản phẩm thanh toán mã QR | KiPay',
-    description: 'Khám phá giải pháp mã VietQR tại quầy, bán hàng trực tuyến, quản lý dòng tiền và tài liệu tích hợp của KiPay.',
+    title: 'Hệ sinh thái sản phẩm thanh toán | KiPay',
+    description: 'Khám phá 14 sản phẩm thanh toán gồm Loa thông báo, Cổng thanh toán, Máy POS, Phần mềm POS, Phần mềm kế toán, Hóa đơn điện tử và VietQR.',
+  },
+  '/san-pham/loa-thong-bao': {
+    title: 'Loa thông báo chuyển khoản | KiPay',
+    description: 'Loa thông báo đọc to số tiền ngay khi khách chuyển khoản mã VietQR thành công tại quầy cà phê, nhà hàng và cửa hàng bán lẻ.',
+  },
+  '/san-pham/cong-thanh-toan': {
+    title: 'Cổng thanh toán hợp nhất | KiPay',
+    description: 'Trang thanh toán hợp nhất VietQR, thẻ ATM nội địa NAPAS, thẻ quốc tế Visa, Mastercard, JCB và ví điện tử trên một màn hình.',
+  },
+  '/san-pham/may-pos': {
+    title: 'Máy POS quẹt thẻ và mã VietQR | KiPay',
+    description: 'Thiết bị máy POS cầm tay hỗ trợ quẹt thẻ ngân hàng, hiển thị mã VietQR động và in biên lai rõ mã tham chiếu.',
+  },
+  '/san-pham/phan-mem-pos': {
+    title: 'Phần mềm POS bán hàng | KiPay',
+    description: 'Phần mềm POS quản lý bàn, giỏ hàng, tính tiền, in hóa đơn và sinh mã VietQR động khớp từng đơn hàng.',
+  },
+  '/san-pham/phan-mem-ke-toan': {
+    title: 'Phần mềm kế toán và đối soát | KiPay',
+    description: 'Tự động phân loại khoản thu theo mã giao dịch, tách sổ từng quầy và xuất bảng đối soát ngân hàng cuối ngày.',
+  },
+  '/san-pham/payment-link': {
+    title: 'Liên kết thanh toán Payment Link | KiPay',
+    description: 'Tạo đường dẫn thu tiền nhanh kèm mã VietQR đúng số tiền gửi qua Zalo, Messenger hoặc email mà không cần website.',
+  },
+  '/san-pham/standee-qr': {
+    title: 'Màn hình và bảng mã QR để quầy | KiPay',
+    description: 'Bảng standee mica và màn hình phụ hiển thị mã VietQR sắc nét, rõ tên tài khoản và logo ngân hàng tại quầy.',
+  },
+  '/san-pham/hoa-don-dien-tu': {
+    title: 'Hóa đơn điện tử gắn giao dịch | KiPay',
+    description: 'Liên kết dữ liệu đơn hàng, mã tham chiếu ngân hàng và biên nhận điện tử thống nhất cho bán hàng và kế toán.',
   },
   '/san-pham/vietqr': {
     title: 'Chuẩn mã VietQR EMVCo | KiPay',

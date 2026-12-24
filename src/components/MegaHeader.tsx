@@ -28,28 +28,39 @@ const MEGA_MENUS: MegaGroup[] = [
     label: 'Sản phẩm',
     columns: [
       {
-        heading: 'Công cụ',
+        heading: 'Thiết bị tại quầy',
         links: [
-          { to: '/san-pham', label: 'Tổng quan sản phẩm', desc: 'Cách KiPay tổ chức trải nghiệm VietQR' },
-          { to: '/vietqr', label: 'VietQR Studio', desc: 'Tạo ảnh mã QR thật từ 78 ngân hàng' },
-          { to: '/san-pham/vietqr', label: 'Chuẩn VietQR EMVCo', desc: 'Cấu trúc mã QR quốc gia' },
-          { to: '/san-pham/chuyen-khoan-napas-247', label: 'Chuyển khoản NAPAS 247', desc: 'Dòng tiền trực tiếp A2A' },
+          { to: '/san-pham/loa-thong-bao', label: 'Loa thông báo', desc: 'Đọc to số tiền ngay khi có chuyển khoản' },
+          { to: '/san-pham/may-pos', label: 'Máy POS', desc: 'Quẹt thẻ và hiện mã VietQR động' },
+          { to: '/san-pham/standee-qr', label: 'Màn hình và bảng mã QR', desc: 'Standee để bàn và màn hình phụ' },
+          { to: '/san-pham/qr-tai-quay', label: 'Thanh toán QR tại quầy', desc: 'Quán cà phê, bán lẻ, lễ tân' },
         ],
       },
       {
-        heading: 'Ứng dụng vận hành',
+        heading: 'Cổng thanh toán',
         links: [
-          { to: '/san-pham/qr-tai-quay', label: 'Thanh toán QR tại quầy', desc: 'Quầy cà phê, bán lẻ, lễ tân' },
-          { to: '/san-pham/qr-truc-tuyen', label: 'Thanh toán QR trực tuyến', desc: 'Nhúng mã QR vào trang checkout' },
-          { to: '/san-pham/webhook-doi-soat', label: 'Kiến trúc Webhook', desc: 'Xác thực HMAC-SHA256' },
-          { to: '/san-pham/quan-ly-dong-tien', label: 'Tổ chức mã giao dịch', desc: 'Quy ước cú pháp chuyển khoản rõ ràng' },
+          { to: '/san-pham/cong-thanh-toan', label: 'Cổng thanh toán', desc: 'VietQR, thẻ nội địa và quốc tế' },
+          { to: '/san-pham/payment-link', label: 'Liên kết thanh toán', desc: 'Gửi link thu tiền qua Zalo, email' },
+          { to: '/vietqr', label: 'VietQR Studio', desc: 'Tạo ảnh mã QR thật từ 78 ngân hàng' },
+          { to: '/san-pham/qr-truc-tuyen', label: 'Thanh toán QR trực tuyến', desc: 'Nhúng mã QR vào trang đặt hàng' },
+          { to: '/san-pham/chuyen-khoan-napas-247', label: 'Chuyển khoản NAPAS 247', desc: 'Tiền về thẳng tài khoản ngân hàng' },
+        ],
+      },
+      {
+        heading: 'Phần mềm và API',
+        links: [
+          { to: '/san-pham/phan-mem-pos', label: 'Phần mềm POS bán hàng', desc: 'Quản lý bàn, hóa đơn và mã QR' },
+          { to: '/san-pham/phan-mem-ke-toan', label: 'Phần mềm kế toán', desc: 'Tự phân loại thu và đối soát' },
+          { to: '/san-pham/hoa-don-dien-tu', label: 'Hóa đơn điện tử', desc: 'Chứng từ gắn liền mã giao dịch' },
+          { to: '/san-pham/quan-ly-dong-tien', label: 'Quản lý dòng tiền', desc: 'Quy ước cú pháp rõ theo từng quầy' },
+          { to: '/san-pham/webhook-doi-soat', label: 'Webhook thanh toán', desc: 'Xác thực chữ ký HMAC-SHA256' },
         ],
       },
     ],
     spotlight: {
-      to: '/vietqr',
-      title: 'Tạo mã thanh toán',
-      sub: 'Chọn ngân hàng và xem mẫu mã QR ngay',
+      to: '/san-pham',
+      title: 'Tổng quan 14 sản phẩm',
+      sub: 'Thiết bị quầy, cổng thanh toán và phần mềm vận hành',
       photo: 'ui-dashboard',
       alt: 'Bảng tổng quan cửa hàng KiPay',
     },
@@ -374,8 +385,14 @@ export function MegaHeader() {
                     transition: 'opacity 340ms cubic-bezier(0.22, 1, 0.36, 1)',
                   }}
                 >
-                  <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
-                    <div className="col-span-8 grid grid-cols-2 gap-10">
+                  <div className="mx-auto grid max-w-[1380px] grid-cols-12 gap-8 px-8 py-10">
+                    <div
+                      className={
+                        mega.columns.length === 3
+                          ? 'col-span-9 grid grid-cols-3 gap-7'
+                          : 'col-span-8 grid grid-cols-2 gap-10'
+                      }
+                    >
                       {mega.columns.map((col) => (
                         <div key={col.heading}>
                           <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#6E7583]">
@@ -406,7 +423,7 @@ export function MegaHeader() {
                     </div>
 
                     {/* Single Editorial Real-Photo Spotlight */}
-                    <div className="col-span-4">
+                    <div className={mega.columns.length === 3 ? 'col-span-3' : 'col-span-4'}>
                       <Link
                         to={mega.spotlight.to}
                         tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}

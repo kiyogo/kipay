@@ -241,9 +241,12 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
   },
 ];
 
+export type ProductCategory = 'counter' | 'gateway' | 'software';
+
 export interface ProductSpec {
   slug: string;
   name: string;
+  category: ProductCategory;
   eyebrow: string;
   headline: string;
   lead: string;
@@ -257,10 +260,250 @@ export interface ProductSpec {
   ctaTo: string;
 }
 
+export const PRODUCT_CATEGORIES: { key: ProductCategory | 'all'; label: string }[] = [
+  { key: 'all', label: 'Tất cả sản phẩm' },
+  { key: 'counter', label: 'Thiết bị tại quầy' },
+  { key: 'gateway', label: 'Cổng thanh toán' },
+  { key: 'software', label: 'Phần mềm vận hành' },
+];
+
 export const PRODUCT_PAGES: ProductSpec[] = [
+  {
+    slug: 'loa-thong-bao',
+    name: 'Loa thông báo',
+    category: 'counter',
+    eyebrow: 'Thiết bị báo chuyển khoản tại quầy',
+    headline: 'Nghe ngay số tiền về tài khoản mà không cần cầm điện thoại',
+    lead: 'Loa thông báo đọc to chính xác số tiền ngay khi khách chuyển khoản mã VietQR thành công, giúp thu ngân và nhân viên pha chế giữ nhịp phục vụ giờ cao điểm.',
+    photo: 'art-vn-cafe-counter',
+    photoAlt: 'Quầy cà phê Việt Nam sử dụng loa thông báo nhận tiền chuyển khoản',
+    secondaryPhoto: 'ui-paid-card',
+    secondaryAlt: 'Xác nhận thanh toán thành công 115.000 đ',
+    sections: [
+      {
+        heading: 'Xác nhận bằng âm thanh ngay khi có tiền về',
+        body: 'Nhân viên không phải chạy lại kiểm tra ảnh chụp màn hình hay mở ứng dụng ngân hàng liên tục. Khi có giao dịch hợp lệ, loa phát thông báo số tiền rõ ràng ngay tại quầy.',
+      },
+      {
+        heading: 'Giảm nhầm lẫn ảnh chụp biên lai giả',
+        body: 'Thông báo chỉ phát dựa trên biến động thực tế của tài khoản nhận tiền, giúp chủ quán và thu ngân tránh rủi ro giao nhầm hàng hoặc sót đơn lúc đông khách.',
+      },
+      {
+        heading: 'Phù hợp cho mọi quầy thu ngân nhỏ đến chuỗi cửa hàng',
+        body: 'Gọn nhẹ, đặt cạnh bảng mã VietQR tại quán cà phê, quán ăn, tiệm tạp hóa, nhà thuốc, quầy lễ tân hoặc sạp chợ.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Thử tạo mã QR đặt cạnh loa',
+    ctaTo: '/vietqr',
+  },
+  {
+    slug: 'cong-thanh-toan',
+    name: 'Cổng thanh toán',
+    category: 'gateway',
+    eyebrow: 'Trang thanh toán hợp nhất',
+    headline: 'Nhiều cách thanh toán gọn trong một trang duy nhất',
+    lead: 'Tập hợp chuyển khoản VietQR, thẻ ATM nội địa NAPAS, thẻ quốc tế Visa, Mastercard, JCB và ví điện tử trên cùng một giao diện đơn giản cho người mua.',
+    photo: 'art-v5-diagonal-checkout',
+    photoAlt: 'Giao diện cổng thanh toán hợp nhất KiPay',
+    secondaryPhoto: 'ui-fashion',
+    secondaryAlt: 'Trang chọn phương thức thanh toán Mộc Linen',
+    sections: [
+      {
+        heading: 'Chủ động hiển thị phương thức khách quen dùng',
+        body: 'Từ quét mã VietQR trên ứng dụng ngân hàng đến thẻ nội địa và thẻ quốc tế, người mua chỉ cần chọn một cách thanh toán rõ ràng ngay trên màn hình.',
+      },
+      {
+        heading: 'Đếm ngược thời gian và tự điền thông tin đơn',
+        body: 'Mỗi phiên thanh toán giữ sẵn tên cửa hàng, mã đơn hàng, số tiền và nội dung chuyển khoản để khách sao chép một chạm hoặc quét mã không sai lệch.',
+      },
+      {
+        heading: 'Gọn gàng trên cả điện thoại lẫn máy tính',
+        body: 'Bố cục rõ nét, dễ đọc trong mọi điều kiện ánh sáng, giúp khách hàng hoàn tất giao dịch nhanh chóng ngay ở bước cuối.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Xem trải nghiệm mẫu',
+    ctaTo: '/cach-hoat-dong',
+  },
+  {
+    slug: 'may-pos',
+    name: 'Máy POS',
+    category: 'counter',
+    eyebrow: 'Thiết bị thu tiền cầm tay',
+    headline: 'Quẹt thẻ và hiện mã VietQR ngay tại bàn hoặc quầy',
+    lead: 'Thiết bị POS hỗ trợ thu tiền linh hoạt bằng thẻ ngân hàng và hiển thị mã VietQR động đúng số tiền của từng hóa đơn, kèm in biên lai gọn nhẹ.',
+    photo: 'photo-checkout-smile',
+    photoAlt: 'Nhân viên thu ngân và khách hàng thanh toán tại quầy bằng máy POS',
+    secondaryPhoto: 'ui-cafe-mobile',
+    secondaryAlt: 'Màn hình thanh toán VietQR động trên thiết bị di động',
+    sections: [
+      {
+        heading: 'Một thiết bị cho cả quẹt thẻ và quét mã',
+        body: 'Thu ngân chỉ cần nhập số tiền hoặc chọn đơn hàng, máy hiển thị mã VietQR động ngay trên màn hình để khách quét hoặc chạm thẻ trực tiếp.',
+      },
+      {
+        heading: 'Mang tận bàn tính tiền cho nhà hàng',
+        body: 'Kết nối không dây giúp nhân viên phục vụ thu tiền ngay tại bàn ăn, quầy bar hoặc khu vực giao nhận mà không cần khách đi lại xếp hàng.',
+      },
+      {
+        heading: 'In biên lai rõ mã tham chiếu đơn hàng',
+        body: 'Mỗi giao dịch hoàn tất có mã tham chiếu rõ ràng trên bill giúp nhân viên và kế toán kiểm tra chênh lệch cuối ca nhanh hơn.',
+      },
+    ],
+    evidenceId: 'EV-003',
+    ctaLabel: 'Xem giải pháp nhà hàng',
+    ctaTo: '/giai-phap/nha-hang',
+  },
+  {
+    slug: 'phan-mem-pos',
+    name: 'Phần mềm POS bán hàng',
+    category: 'software',
+    eyebrow: 'Quản lý bán hàng tại điểm bán',
+    headline: 'Gọi món, tính tiền và tạo mã QR khớp từng đơn hàng',
+    lead: 'Phần mềm POS kết nối sơ đồ bàn, giỏ hàng tại quầy, in hóa đơn và sinh mã VietQR động tức thì để toàn bộ quy trình bán hàng diễn ra trên một màn hình.',
+    photo: 'ui-restaurant',
+    photoAlt: 'Giao diện thanh toán Bếp Phố kết nối phần mềm POS bán hàng',
+    secondaryPhoto: 'photo-restaurant',
+    secondaryAlt: 'Không gian nhà hàng vận hành cùng POS',
+    sections: [
+      {
+        heading: 'Tạo mã thanh toán đúng bằng số tiền giỏ hàng',
+        body: 'Không cần bấm lại số tiền trên máy khác. Thu ngân xác nhận hóa đơn xong là mã VietQR động hiện ngay kèm đúng mã bàn hoặc mã bill.',
+      },
+      {
+        heading: 'Quản lý song song đơn tại chỗ và đơn mang đi',
+        body: 'Tách biệt rõ mã giao dịch giữa khách ăn tại bàn, mua mang về và đặt qua mạng giúp quầy pha chế lẫn bếp xử lý đúng thứ tự.',
+      },
+      {
+        heading: 'Tổng hợp doanh thu cuối ca rõ ràng',
+        body: 'Mọi hóa đơn chuyển khoản và tiền mặt đều được gắn trạng thái riêng, hạn chế sót đơn hoặc cộng nhầm tiền khi bàn giao ca.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Xem giải pháp quán cà phê',
+    ctaTo: '/giai-phap/quan-ca-phe',
+  },
+  {
+    slug: 'phan-mem-ke-toan',
+    name: 'Phần mềm kế toán',
+    category: 'software',
+    eyebrow: 'Sổ sách và đối soát tự động',
+    headline: 'Tự phân loại khoản thu và đối soát ngân hàng cuối ngày',
+    lead: 'Gắn từng giao dịch chuyển khoản vào đúng mã đơn, đúng chi nhánh và đúng tài khoản ngân hàng, giúp bộ phận kế toán rà soát sổ sách nhanh và minh bạch.',
+    photo: 'ui-dashboard',
+    photoAlt: 'Bảng tổng quan doanh thu và danh sách giao dịch KiPay',
+    secondaryPhoto: 'photo-office',
+    secondaryAlt: 'Nhân viên kế toán làm việc trên máy tính',
+    sections: [
+      {
+        heading: 'Khớp tự động theo mã giao dịch duy nhất',
+        body: 'Mỗi khoản thu mang nội dung chuyển khoản chuẩn hóa giúp hệ thống tự tách rõ đơn hàng nào đã thanh toán đủ, đơn nào thiếu hoặc chuyển thừa.',
+      },
+      {
+        heading: 'Tách sổ thu theo nhiều chi nhánh hoặc tài khoản',
+        body: 'Theo dõi đồng thời nhiều tài khoản ngân hàng trên cùng một bảng tổng hợp mà không phải mở từng ứng dụng ngân hàng để dò sao kê thủ công.',
+      },
+      {
+        heading: 'Xuất bảng đối chiếu rõ ràng theo ngày hoặc ca',
+        body: 'Lưu trữ đầy đủ thời gian, mã tham chiếu ngân hàng và nội dung gốc phục vụ kiểm tra nội bộ và chốt sổ định kỳ.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Xem cách tổ chức mã đơn',
+    ctaTo: '/san-pham/quan-ly-dong-tien',
+  },
+  {
+    slug: 'payment-link',
+    name: 'Liên kết thanh toán',
+    category: 'gateway',
+    eyebrow: 'Thu tiền qua tin nhắn',
+    headline: 'Tạo một đường dẫn thu tiền gửi ngay qua Zalo hoặc email',
+    lead: 'Không cần xây website phức tạp. Cửa hàng tạo nhanh liên kết thanh toán kèm số tiền và nội dung đơn hàng rồi gửi trực tiếp cho khách qua chat.',
+    photo: 'art-v5-hotel-kipay',
+    photoAlt: 'Trang đặt cọc phòng Làng Biển Resort qua liên kết thanh toán KiPay',
+    secondaryPhoto: 'photo-hotel',
+    secondaryAlt: 'Khách sạn và khu nghỉ dưỡng nhận đặt cọc từ xa',
+    sections: [
+      {
+        heading: 'Chốt đơn ngay trên khung trò chuyện',
+        body: 'Phù hợp cho bán hàng trên mạng xã hội, nhận đặt cọc phòng khách sạn, thu học phí khóa học hoặc gửi hóa đơn dịch vụ cá nhân.',
+      },
+      {
+        heading: 'Khách bấm vào là thấy ngay mã VietQR đúng số tiền',
+        body: 'Không phải gửi tin nhắn dài chứa số tài khoản, tên ngân hàng và nhắc khách ghi đúng nội dung. Mọi thông tin đã nằm gọn trong một liên kết.',
+      },
+      {
+        heading: 'Tùy biến theo tên cửa hàng và từng mã đơn',
+        body: 'Mỗi liên kết hiển thị thương hiệu riêng, mô tả dịch vụ rõ ràng và có thể tra cứu theo đúng mã tham chiếu đã phát hành.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Thử tạo mẫu trên Studio',
+    ctaTo: '/vietqr',
+  },
+  {
+    slug: 'standee-qr',
+    name: 'Màn hình và bảng mã QR',
+    category: 'counter',
+    eyebrow: 'Hiển thị mã QR tại quầy',
+    headline: 'Bảng mã QR sắc nét đặt ngay tầm mắt khách hàng',
+    lead: 'Thiết kế standee để bàn và màn hình phụ hiển thị mã VietQR tĩnh hoặc động rõ ràng logo ngân hàng, tên tài khoản và độ tương phản cao chống lóa.',
+    photo: 'art-v5-phone-brown',
+    photoAlt: 'Thiết kế hiển thị mã QR sắc nét cho quầy thu ngân',
+    secondaryPhoto: 'ui-cafe-qr',
+    secondaryAlt: 'Thẻ mã VietQR chuẩn gọn rõ logo ngân hàng',
+    sections: [
+      {
+        heading: 'Hiển thị đầy đủ thông tin nhận tiền để khách yên tâm',
+        body: 'Bố cục theo chuẩn công khai VietQR đặt logo ngân hàng, mã QR lớn, tên chủ tài khoản và số tài khoản rõ nét ngay tại quầy.',
+      },
+      {
+        heading: 'Dễ dàng chọn bố cục in ấn phù hợp từng không gian',
+        body: 'Hỗ trợ 4 mẫu chuẩn từ VietQR Studio gồm đầy đủ, gọn, chỉ mã QR và bản in tối ưu cho mica để bàn hoặc khung gỗ quán cà phê.',
+      },
+      {
+        heading: 'Màn hình phụ tự đổi mã theo từng đơn mới',
+        body: 'Khi kết nối cùng phần mềm POS, màn hình nhỏ quay về phía khách sẽ tự cập nhật mã QR động khớp đúng đơn đang tính tiền.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Tạo bản in VietQR ngay',
+    ctaTo: '/vietqr',
+  },
+  {
+    slug: 'hoa-don-dien-tu',
+    name: 'Hóa đơn điện tử',
+    category: 'software',
+    eyebrow: 'Chứng từ gắn liền giao dịch',
+    headline: 'Gắn dữ liệu hóa đơn rõ ràng với từng khoản thu đã xác nhận',
+    lead: 'Liên kết trực tiếp thông tin đơn hàng, số tiền, mã tham chiếu ngân hàng và biên nhận điện tử để giảm nhập liệu lặp lại cho đội ngũ bán hàng và kế toán.',
+    photo: 'photo-studio-desk',
+    photoAlt: 'Bàn làm việc quản lý hóa đơn điện tử và đối soát',
+    secondaryPhoto: 'ui-ecommerce',
+    secondaryAlt: 'Trang xác nhận thanh toán đơn hàng Kiyo Mart',
+    sections: [
+      {
+        heading: 'Đồng bộ từ thông tin đơn hàng đã thanh toán',
+        body: 'Tên hàng hóa, số tiền thanh toán và mã giao dịch được kế thừa thống nhất thay vì kế toán phải gõ lại từng dòng từ sao kê.',
+      },
+      {
+        heading: 'Gửi biên nhận điện tử nhanh sau khi chốt đơn',
+        body: 'Khách hàng có thể in biên nhận hoặc lưu mã tham chiếu ngay trên trang hoàn tất giao dịch để tiện tra cứu khi cần hỗ trợ.',
+      },
+      {
+        heading: 'Lưu trữ có cấu trúc theo kỳ báo cáo',
+        body: 'Mỗi chứng từ giữ liên kết hai chiều với mã giao dịch ngân hàng, giúp đối chiếu nhanh khi cần kiểm tra lại lịch sử bán hàng.',
+      },
+    ],
+    evidenceId: 'EV-002',
+    ctaLabel: 'Xem phần mềm kế toán',
+    ctaTo: '/san-pham/phan-mem-ke-toan',
+  },
   {
     slug: 'vietqr',
     name: 'Chuẩn VietQR EMVCo',
+    category: 'gateway',
     eyebrow: 'Tiêu chuẩn mã QR quốc gia',
     headline: 'Một mã QR thống nhất cho ứng dụng ngân hàng tại Việt Nam.',
     lead: 'VietQR tuân theo tiêu chuẩn EMVCo toàn cầu do NAPAS triển khai, mã hóa trực tiếp mã BIN ngân hàng, số tài khoản, số tiền và nội dung chuyển khoản.',
@@ -289,6 +532,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
   {
     slug: 'chuyen-khoan-napas-247',
     name: 'Chuyển khoản nhanh NAPAS 247',
+    category: 'gateway',
     eyebrow: 'Thanh toán trực tiếp A2A',
     headline: 'Chuyển khoản liên ngân hàng trực tiếp, không qua ví trung gian.',
     lead: 'Hệ thống chuyển mạch NAPAS 247 cho phép tiền đi thẳng từ tài khoản ngân hàng người mua sang tài khoản người bán 24/7.',
@@ -317,6 +561,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
   {
     slug: 'qr-tai-quay',
     name: 'Thanh toán QR tại quầy',
+    category: 'counter',
     eyebrow: 'Bán hàng trực tiếp',
     headline: 'Đặt mã QR đúng tầm mắt, gọn gàng không gian quầy thu ngân.',
     lead: 'Cách bố trí mã VietQR cho quán cà phê, nhà hàng và cửa hàng bán lẻ để khách quét nhanh ngay khi tính tiền.',
@@ -345,6 +590,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
   {
     slug: 'qr-truc-tuyen',
     name: 'Thanh toán QR trực tuyến',
+    category: 'gateway',
     eyebrow: 'Bán hàng trực tuyến',
     headline: 'Đưa trải nghiệm quét mã ngân hàng lên trang đặt hàng.',
     lead: 'Hướng dẫn bố trí ảnh VietQR động trên bước thanh toán website để khách chuyển đúng mã đơn và đúng số tiền.',
@@ -373,6 +619,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
   {
     slug: 'webhook-doi-soat',
     name: 'Webhook thanh toán',
+    category: 'software',
     eyebrow: 'Dành cho kỹ sư phần mềm',
     headline: 'Nguyên lý nhận sự kiện giao dịch an toàn và chống trùng lặp.',
     lead: 'Tài liệu trình bày các nguyên tắc nền tảng khi thiết kế endpoint nhận thông báo chuyển khoản: xác thực chữ ký HMAC-SHA256 và đảm bảo idempotency.',
@@ -401,6 +648,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
   {
     slug: 'quan-ly-dong-tien',
     name: 'Quản lý dòng tiền',
+    category: 'software',
     eyebrow: 'Quy trình vận hành',
     headline: 'Đặt cú pháp chuyển khoản mạch lạc ngay từ đầu.',
     lead: 'Một quy ước mã đơn hàng tốt giúp cả người mua, nhân viên thu ngân lẫn hệ thống đối soát đọc hiểu dễ dàng không nhầm lẫn.',

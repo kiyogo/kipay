@@ -66,12 +66,16 @@ export function ProductDetailPage() {
                 />
               </div>
               {product.secondaryPhoto && (
-                <div className="hidden w-48 overflow-hidden rounded-[6px] ring-4 ring-[#F6F4EF] sm:absolute sm:right-6 sm:bottom-0 sm:block">
+                <div className="hidden w-48 overflow-hidden rounded-[6px] bg-white ring-4 ring-white sm:absolute sm:right-6 sm:bottom-0 sm:block">
                   <RealPhoto
                     id={product.secondaryPhoto}
                     alt={product.secondaryAlt ?? product.name}
                     sizes="200px"
-                    className="aspect-[16/10] w-full object-cover"
+                    className={
+                      product.secondaryPhoto.startsWith('ui-')
+                        ? 'block h-auto w-full bg-white'
+                        : 'aspect-[16/10] w-full object-cover'
+                    }
                   />
                 </div>
               )}
@@ -101,12 +105,20 @@ export function ProductDetailPage() {
               <Link
                 key={r.slug}
                 to={`/san-pham/${r.slug}`}
-                className="group block rounded-[6px] border border-[#E2E8F0] bg-white p-6 transition-colors hover:border-[#1456C6]"
+                className="group block overflow-hidden rounded-[6px] border border-[#E2E8F0] bg-white transition-colors hover:border-[#1456C6]"
               >
-                <p className="text-base font-bold text-[#111318]">
-                  {r.name}
-                </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#4F5664]">{r.eyebrow}</p>
+                <div className="overflow-hidden">
+                  <RealPhoto
+                    id={r.photo}
+                    alt={r.photoAlt}
+                    sizes="(max-width: 640px) 100vw, 30vw"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+                <div className="p-5">
+                  <p className="text-base font-bold text-[#0B1F3A]">{r.name}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{r.eyebrow}</p>
+                </div>
               </Link>
             ))}
           </div>

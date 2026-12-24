@@ -110,11 +110,13 @@ export function Layout({ children }: { children: ReactNode }) {
                   Sản phẩm
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/san-pham" className="transition-colors hover:text-white">Tổng quan</Link></li>
+                  <li><Link to="/san-pham" className="transition-colors hover:text-white">Tổng quan 14 sản phẩm</Link></li>
+                  <li><Link to="/san-pham/loa-thong-bao" className="transition-colors hover:text-white">Loa thông báo</Link></li>
+                  <li><Link to="/san-pham/cong-thanh-toan" className="transition-colors hover:text-white">Cổng thanh toán</Link></li>
+                  <li><Link to="/san-pham/may-pos" className="transition-colors hover:text-white">Máy POS</Link></li>
+                  <li><Link to="/san-pham/phan-mem-pos" className="transition-colors hover:text-white">Phần mềm POS</Link></li>
+                  <li><Link to="/san-pham/phan-mem-ke-toan" className="transition-colors hover:text-white">Phần mềm kế toán</Link></li>
                   <li><Link to="/vietqr" className="transition-colors hover:text-white">VietQR Studio</Link></li>
-                  <li><Link to="/san-pham/vietqr" className="transition-colors hover:text-white">Chuẩn VietQR</Link></li>
-                  <li><Link to="/san-pham/chuyen-khoan-napas-247" className="transition-colors hover:text-white">NAPAS 247</Link></li>
-                  <li><Link to="/cach-hoat-dong" className="transition-colors hover:text-white">Cách hoạt động</Link></li>
                 </ul>
               </div>
 

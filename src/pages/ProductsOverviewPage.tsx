@@ -1,16 +1,23 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
 import { Reveal } from '../components/Reveal';
-import { PRODUCT_PAGES } from '../data/siteCatalog';
+import { PRODUCT_CATEGORIES, PRODUCT_PAGES, type ProductCategory } from '../data/siteCatalog';
 
 export function ProductsOverviewPage() {
+  const [activeCategory, setActiveCategory] = useState<ProductCategory | 'all'>('all');
+  const visibleProducts =
+    activeCategory === 'all'
+      ? PRODUCT_PAGES
+      : PRODUCT_PAGES.filter((p) => p.category === activeCategory);
+
   return (
     <div className="bg-white pb-24">
       <SeoHead
-        title="Tổng quan sản phẩm, Chuẩn VietQR"
-        description="Tìm hiểu chuẩn VietQR EMVCo, chuyển khoản trực tiếp NAPAS 247, VietQR Studio và kiến trúc đối soát của KiPay."
+        title="Hệ sinh thái sản phẩm thanh toán | KiPay"
+        description="Khám phá 14 sản phẩm thanh toán gồm Loa thông báo, Cổng thanh toán, Máy POS, Phần mềm POS, Phần mềm kế toán, Hóa đơn điện tử và VietQR."
         path="/san-pham"
         breadcrumbs={[
           { name: 'Trang chủ', path: '/' },
@@ -26,33 +33,33 @@ export function ProductsOverviewPage() {
               <img src="/logos/vietqr-official.svg" alt="VietQR" width={82} height={26} className="h-6 w-auto" />
               <img src="/logos/napas247-official.svg" alt="NAPAS 247" width={78} height={16} className="h-3.5 w-auto" />
             </div>
-            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.08]">
-              Tối giản mọi điểm chạm thanh toán bằng chuẩn VietQR.
+            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
+              Đầy đủ sản phẩm thu tiền và quản lý cho cửa hàng hiện đại
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[#4F5664]">
-              Từ mã QR đặt tại quầy, trang đặt hàng trực tuyến đến kiến trúc xác thực Webhook cho
-              đội kỹ thuật — tất cả dựa trên chuẩn liên ngân hàng NAPAS 247 công khai.
+              Từ loa thông báo tại quầy, máy POS, cổng thanh toán trực tuyến đến phần mềm bán hàng, kế toán và hóa đơn điện tử trên cùng chuẩn VietQR và NAPAS 247.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
                 to="/vietqr"
-                className="inline-flex items-center gap-2 rounded-[6px] bg-[#111318] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#E8432E]"
+                className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-[6px] px-7 py-3.5 text-sm font-semibold"
               >
                 Mở VietQR Studio
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/cach-hoat-dong"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] hover:text-[#E8432E]"
+                className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#E2E8F0] bg-white px-5 py-3.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#1456C6]"
               >
-                Xem cách hoạt động <ArrowRight className="h-4 w-4" />
+                Xem cách hoạt động
+                <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
           </div>
 
           <div className="relative min-w-0 lg:col-span-6">
             <div className="relative py-4">
-              <div className="-rotate-[3.5deg] overflow-hidden rounded-[6px] bg-white">
+              <div className="overflow-hidden rounded-[6px] bg-white">
                 <RealPhoto
                   id="ui-fashion"
                   alt="Trang chọn phương thức thanh toán thực tế của KiPay"
@@ -61,7 +68,7 @@ export function ProductsOverviewPage() {
                   className="block h-auto w-full"
                 />
               </div>
-              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] rotate-[5deg] overflow-hidden rounded-[6px] bg-white sm:right-2">
+              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] overflow-hidden rounded-[6px] bg-white ring-4 ring-white sm:right-2">
                 <RealPhoto
                   id="ui-cafe-qr"
                   alt="Thẻ mã thanh toán VietQR thực tế của KiPay"
@@ -75,10 +82,31 @@ export function ProductsOverviewPage() {
         </div>
       </section>
 
-      {/* Open Editorial Product Rows — ZERO repetitive 3-column card spam */}
-      <section className="mx-auto mt-20 max-w-7xl px-5 sm:px-8 lg:mt-28">
-        <div className="space-y-16">
-          {PRODUCT_PAGES.map((item, idx) => (
+      {/* Pure White Category Tabs */}
+      <section className="mx-auto mt-16 max-w-7xl px-5 sm:px-8 lg:mt-24">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {PRODUCT_CATEGORIES.map((cat) => {
+            const active = cat.key === activeCategory;
+            return (
+              <button
+                key={cat.key}
+                type="button"
+                onClick={() => setActiveCategory(cat.key)}
+                className={`cursor-pointer rounded-[6px] border bg-white px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                  active
+                    ? 'border-[#1456C6] text-[#1456C6]'
+                    : 'border-[#E2E8F0] text-[#373E4C] hover:border-[#1456C6]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Open Editorial Product Rows */}
+        <div className="mt-14 space-y-16">
+          {visibleProducts.map((item, idx) => (
             <Reveal key={item.slug}>
               <article className="grid items-center gap-10 lg:grid-cols-12">
                 <div
@@ -97,8 +125,7 @@ export function ProductsOverviewPage() {
                 <div
                   className={`min-w-0 lg:col-span-7 ${idx % 2 === 1 ? 'lg:order-1 lg:pr-8' : 'lg:pl-8'}`}
                 >
-                  <p className="font-mono text-xs text-[#E8432E]">{item.eyebrow}</p>
-                  <h2 className="mt-2.5 text-2xl font-extrabold tracking-tight text-[#111318] sm:text-3xl">
+                  <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
                     {item.name}
                   </h2>
                   <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#4F5664] sm:text-base">
@@ -107,9 +134,9 @@ export function ProductsOverviewPage() {
                   <div className="mt-6">
                     <Link
                       to={`/san-pham/${item.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#111318] transition-colors hover:text-[#E8432E]"
+                      className="inline-flex items-center gap-1.5 rounded-[6px] border border-[#E2E8F0] bg-white px-4 py-2 text-sm font-semibold text-[#0B1F3A] transition-colors hover:border-[#1456C6]"
                     >
-                      Đọc chi tiết {item.name}
+                      Xem chi tiết
                       <ArrowUpRight className="h-4 w-4" />
                     </Link>
                   </div>
