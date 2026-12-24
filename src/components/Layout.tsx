@@ -7,6 +7,9 @@ import { MegaHeader } from './MegaHeader';
 export function ScrollToTop() {
   const { pathname, hash } = useLocation();
   useLayoutEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -80,9 +83,9 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-[1380px] px-5 pt-16 pb-12 sm:px-8">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <Link to="/" aria-label="KiPay Trang chủ">
+              <a href="/" aria-label="KiPay Trang chủ" className="inline-block cursor-pointer">
                 <KiPayLogo dark />
-              </Link>
+              </a>
               <div className="mt-6 flex items-center gap-4">
                 <img
                   src="/logos/vietqr-official.svg"
@@ -146,7 +149,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   KiPay
                 </p>
                 <ul className="mt-4 space-y-2.5 text-sm">
-                  <li><Link to="/ve-kipay" className="transition-colors hover:text-white">Về KiPay &amp; Nguồn</Link></li>
+                  <li><Link to="/ve-kipay" className="transition-colors hover:text-white">Về KiPay</Link></li>
                   <li><Link to="/bao-mat" className="transition-colors hover:text-white">Kiến trúc an toàn</Link></li>
                   <li><Link to="/nhan-dien-thuong-hieu" className="transition-colors hover:text-white">Thương hiệu</Link></li>
                   <li><Link to="/lien-he" className="transition-colors hover:text-white">Liên hệ</Link></li>
@@ -157,7 +160,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </div>
 
           <div className="mt-14 flex flex-col items-center justify-between gap-3 pt-8 text-xs text-[#8A909E] sm:flex-row">
-            <p>kipay.vn — Website giới thiệu thương hiệu KiPay</p>
+            <p>kipay.vn | Website giới thiệu thương hiệu KiPay</p>
             <a
               href="https://github.com/kiyogo/kipay"
               target="_blank"

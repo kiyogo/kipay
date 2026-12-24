@@ -224,9 +224,9 @@ export function MegaHeader() {
       </a>
 
       <div className="mx-auto flex h-14 max-w-[1380px] items-center justify-between gap-4 px-5 sm:px-8">
-        <Link to="/" aria-label="KiPay Trang chủ">
+        <a href="/" aria-label="KiPay Trang chủ" className="cursor-pointer">
           <KiPayLogo size="sm" />
-        </Link>
+        </a>
 
         {/* Clean 5-item Desktop Navigation */}
         <nav className="hidden items-center gap-6 lg:flex" aria-label="Điều hướng chính">
