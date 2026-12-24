@@ -110,14 +110,9 @@ export function HomePage() {
       <section className="bg-white py-18 lg:py-24">
         <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl">
-                Thiết bị và sản phẩm tại quầy
-              </h2>
-              <p className="mt-2.5 max-w-xl text-[15px] text-[#4A5568]">
-                Từ loa thông báo tích hợp mã QR, máy POS cầm tay đến máy POS để bàn, máy in hóa đơn và công cụ đối soát kế toán.
-              </p>
-            </div>
+            <h2 className="text-3xl font-bold tracking-[-0.03em] text-[#0B1F3A] sm:text-4xl">
+              Thiết bị và sản phẩm tại quầy
+            </h2>
             <Link
               to="/san-pham"
               className="kipay-link inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#1456C6]"
