@@ -226,6 +226,7 @@ export function NotFoundPage() {
         title="Không tìm thấy trang (404)"
         description="Đường dẫn bạn truy cập không tồn tại trên kipay.vn."
         path="/404"
+        noindex
       />
       <div className="mx-auto max-w-2xl px-5 text-center sm:px-8">
         <p className="font-mono text-xs font-semibold text-[#E8432E]">404</p>

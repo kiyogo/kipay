@@ -199,6 +199,7 @@ export function FaqPage() {
           { name: 'Trang chủ', path: '/' },
           { name: 'Câu hỏi thường gặp', path: '/hoi-dap' },
         ]}
+        faqItems={FAQ_LIST}
       />
 
       <div className="mx-auto max-w-4xl px-5 sm:px-8">

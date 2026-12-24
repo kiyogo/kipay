@@ -3,21 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>KiPay — Thanh toán VietQR chuẩn NAPAS 247</title>
+    <title>KiPay | Thanh toán mã QR về thẳng ngân hàng</title>
     <meta
       name="description"
-      content="KiPay (kipay.vn) — Trang giới thiệu thương hiệu thanh toán VietQR chuẩn NAPAS 247, danh bạ 78 ngân hàng Việt Nam và VietQR Studio."
+      content="KiPay giúp quán cà phê, cửa hàng bán lẻ và website bán hàng tại Việt Nam tạo mã VietQR chuẩn NAPAS 247 và nhận chuyển khoản trực tiếp về tài khoản ngân hàng."
     />
-    <meta property="og:title" content="KiPay — Thanh toán VietQR chuẩn NAPAS 247" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#1456C6" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta property="og:site_name" content="KiPay" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="KiPay | Thanh toán mã QR về thẳng ngân hàng" />
     <meta
       property="og:description"
-      content="Thanh toán VietQR trực tiếp về ngân hàng. Tra cứu 78 ngân hàng Việt Nam và thử tạo mã VietQR chuẩn công khai."
+      content="Tạo mã VietQR chuẩn NAPAS 247 trực tiếp về tài khoản ngân hàng, tra cứu 78 ngân hàng Việt Nam và trải nghiệm VietQR Studio."
     />
-    <meta property="og:type" content="website" />
     <meta property="og:url" content="https://kipay.vn/" />
     <meta property="og:image" content="https://kipay.vn/og-kipay.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="KiPay Thanh toán mã QR chuẩn VietQR và NAPAS 247" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KiPay | Thanh toán mã QR về thẳng ngân hàng" />
+    <meta
+      name="twitter:description"
+      content="Tạo mã VietQR chuẩn NAPAS 247 trực tiếp về tài khoản ngân hàng, tra cứu 78 ngân hàng Việt Nam và trải nghiệm VietQR Studio."
+    />
+    <meta name="twitter:image" content="https://kipay.vn/og-kipay.jpg" />
     <link rel="canonical" href="https://kipay.vn/" />
+    <link rel="alternate" hreflang="vi-VN" href="https://kipay.vn/" />
+    <link rel="alternate" hreflang="x-default" href="https://kipay.vn/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://img.vietqr.io" crossorigin />
+    <link rel="dns-prefetch" href="https://img.vietqr.io" />
     <link
       rel="preload"
       as="font"
@@ -36,9 +57,9 @@
       rel="preload"
       as="image"
       type="image/avif"
-      href="/images/opt/art-v5-hero-sepay-fan-1280w.avif"
-      imagesrcset="/images/opt/art-v5-hero-sepay-fan-640w.avif 640w, /images/opt/art-v5-hero-sepay-fan-1280w.avif 1280w"
-      imagesizes="(max-width: 1380px) 100vw, 1380px"
+      href="/images/opt/art-saigon-bluehour-1280w.avif"
+      imagesrcset="/images/opt/art-saigon-bluehour-640w.avif 640w, /images/opt/art-saigon-bluehour-1280w.avif 1280w"
+      imagesizes="(max-width: 1024px) 40vw, 38vw"
       fetchpriority="high"
     />
     <link
@@ -48,8 +69,40 @@
       onload="this.onload=null;this.rel='stylesheet'"
     />
     <noscript><link rel="stylesheet" href="/fonts/fonts.css" /></noscript>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kipay.vn/#organization",
+            "name": "KiPay",
+            "url": "https://kipay.vn/",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://kipay.vn/logos/kipay-logo.svg"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kipay.vn/#website",
+            "name": "KiPay",
+            "url": "https://kipay.vn/",
+            "inLanguage": "vi",
+            "publisher": {
+              "@id": "https://kipay.vn/#organization"
+            },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": "https://kipay.vn/tim-kiem?q={search_term_string}",
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
+      }
+    </script>
   </head>
-  <body class="bg-white text-[#111318] antialiased selection:bg-[#E8432E]/15 selection:text-[#111318]">
+  <body class="bg-white text-[#111318] antialiased selection:bg-[#1456C6]/15 selection:text-[#0B1F3A]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

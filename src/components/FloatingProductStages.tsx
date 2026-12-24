@@ -765,7 +765,7 @@ export function StoreFloatingVisual({
       {variant === 'cafe' && (
         <>
           {isDesktop && (
-            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[6px] bg-white">
+            <div className="pointer-events-none absolute right-[28%] bottom-[10%] z-10 w-[23%] overflow-hidden rounded-[18px] bg-white">
               <RealPhoto
                 id="ui-paid-card"
                 alt="Xác nhận thanh toán thành công Kiyo Coffee 115.000 đ"
@@ -774,8 +774,8 @@ export function StoreFloatingVisual({
               />
             </div>
           )}
-          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[6px] bg-[#0B1F3A] p-[6px] sm:w-[23%] sm:rounded-[6px] sm:p-[8px]">
-            <div className="overflow-hidden rounded-[6px] bg-white sm:rounded-[6px]">
+          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[28px] bg-[#0B1F3A] p-[6px] sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
+            <div className="overflow-hidden rounded-[22px] bg-white sm:rounded-[26px]">
               <RealPhoto
                 id="ui-cafe-mobile"
                 alt="Màn hình điện thoại thanh toán Kiyo Coffee"
@@ -788,7 +788,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'restaurant' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[6px] bg-white sm:w-[54%] sm:rounded-[6px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[16px] bg-white sm:w-[54%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-restaurant"
             alt="Trang thanh toán Bếp Phố 680.000 đ qua MB Bank VietQR"
@@ -799,7 +799,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'fashion' && (
-        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[6px] bg-white sm:w-[54%] sm:rounded-[6px]">
+        <div className="pointer-events-none absolute top-[9%] right-[4%] z-20 w-[56%] overflow-hidden rounded-[16px] bg-white sm:w-[54%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-fashion"
             alt="Trang chọn phương thức thanh toán Mộc Linen 490.000 đ"
@@ -810,7 +810,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'hotel' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[6px] bg-white sm:w-[60%] sm:rounded-[6px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[62%] overflow-hidden rounded-[16px] bg-white sm:w-[60%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-hotel"
             alt="Trang đặt cọc Làng Biển Resort 1.500.000 đ qua BIDV VietQR"
@@ -821,7 +821,7 @@ export function StoreFloatingVisual({
       )}
 
       {variant === 'ecommerce' && (
-        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[6px] bg-white sm:w-[52%] sm:rounded-[6px]">
+        <div className="pointer-events-none absolute top-[8%] right-[4%] z-20 w-[54%] overflow-hidden rounded-[16px] bg-white sm:w-[52%] sm:rounded-[18px]">
           <RealPhoto
             id="ui-ecommerce"
             alt="Trang thanh toán đơn giao nhanh Kiyo Mart 320.000 đ qua Techcombank"
