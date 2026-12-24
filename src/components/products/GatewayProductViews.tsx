@@ -171,8 +171,6 @@ export function PaymentLinkView({ product }: { product: ProductSpec }) {
 }
 
 export function QrTrucTuyenView({ product }: { product: ProductSpec }) {
-  const [device, setDevice] = useState<'desktop' | 'mobile'>('desktop');
-
   return (
     <div className="bg-white">
       <section className="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 lg:pt-18">
@@ -183,52 +181,28 @@ export function QrTrucTuyenView({ product }: { product: ProductSpec }) {
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[#4F5664]">
             {product.lead}
           </p>
-          <div className="mt-8 flex justify-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setDevice('desktop')}
-              className={`cursor-pointer rounded-[6px] border bg-white px-5 py-2 text-sm font-semibold transition-colors ${
-                device === 'desktop'
-                  ? 'border-[#1456C6] text-[#1456C6]'
-                  : 'border-[#E2E8F0] text-[#0B1F3A]'
-              }`}
-            >
-              Máy tính
-            </button>
-            <button
-              type="button"
-              onClick={() => setDevice('mobile')}
-              className={`cursor-pointer rounded-[6px] border bg-white px-5 py-2 text-sm font-semibold transition-colors ${
-                device === 'mobile'
-                  ? 'border-[#1456C6] text-[#1456C6]'
-                  : 'border-[#E2E8F0] text-[#0B1F3A]'
-              }`}
-            >
-              Điện thoại
-            </button>
-          </div>
         </div>
 
-        <div className="mt-12 flex justify-center">
-          {device === 'desktop' ? (
+        {/* Show BOTH Desktop and Mobile side-by-side simultaneously */}
+        <div className="mt-12 grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-8">
             <RealPhoto
-              key="desktop"
               id="ui-ecommerce"
               alt="Giao diện thanh toán QR trực tuyến trên máy tính"
               priority
-              sizes="(max-width: 1024px) 100vw, 960px"
-              className="animate-stage-swap pointer-events-none block h-auto w-full max-w-[960px] select-none rounded-[6px] bg-white"
+              sizes="(max-width: 1024px) 100vw, 64vw"
+              className="pointer-events-none block h-auto w-full select-none rounded-[6px] bg-white"
             />
-          ) : (
+          </div>
+          <div className="flex justify-center lg:col-span-4">
             <RealPhoto
-              key="mobile"
               id="ui-restaurant-mobile"
               alt="Giao diện thanh toán QR trực tuyến trên điện thoại"
               priority
-              sizes="320px"
-              className="animate-stage-swap pointer-events-none block h-auto w-72 select-none rounded-[20px] bg-white"
+              sizes="300px"
+              className="pointer-events-none block h-auto w-64 select-none rounded-[20px] bg-white sm:w-72"
             />
-          )}
+          </div>
         </div>
       </section>
 
@@ -267,9 +241,6 @@ const EMV_FIELDS = [
 ];
 
 export function VietQrProductView({ product }: { product: ProductSpec }) {
-  const [activeField, setActiveField] = useState(EMV_FIELDS[2].id);
-  const current = EMV_FIELDS.find((f) => f.id === activeField) ?? EMV_FIELDS[0];
-
   return (
     <div className="bg-white">
       <section className="mx-auto max-w-7xl px-5 pt-12 pb-16 sm:px-8 lg:pt-18">
@@ -301,44 +272,38 @@ export function VietQrProductView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      {/* Interactive EMVCo Payload Breakdown */}
-      <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8 lg:py-20">
+      {/* Show ALL 6 EMVCo fields directly without tabs */}
+      <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
         <h2 className="text-3xl font-extrabold tracking-tight text-[#0B1F3A]">
           Cấu trúc dữ liệu bên trong một mã VietQR
         </h2>
-        <div className="mt-8 flex flex-wrap gap-2">
-          {EMV_FIELDS.map((f) => {
-            const active = f.id === activeField;
-            return (
-              <button
-                key={f.id}
-                type="button"
-                onClick={() => setActiveField(f.id)}
-                className={`cursor-pointer rounded-[6px] border bg-white px-3.5 py-2 font-mono text-xs font-semibold transition-colors ${
-                  active
-                    ? 'border-[#1456C6] text-[#1456C6]'
-                    : 'border-[#E2E8F0] text-[#0B1F3A] hover:border-[#1456C6]'
-                }`}
-              >
-                {f.tag}
-              </button>
-            );
-          })}
-        </div>
-        <div className="mt-6 max-w-2xl">
-          <h3 className="text-xl font-bold text-[#0B1F3A]">{current.name}</h3>
-          <p className="mt-2 text-base leading-relaxed text-[#4F5664]">{current.desc}</p>
-        </div>
-
-        <div className="mt-16 space-y-12">
-          {product.sections.map((sec) => (
-            <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
-              <h2 className="text-xl font-bold text-[#0B1F3A] md:col-span-5">{sec.heading}</h2>
-              <p className="text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
-                {sec.body}
-              </p>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {EMV_FIELDS.map((f) => (
+            <div key={f.id} className="rounded-[6px] border border-[#E2E8F0] bg-white p-5">
+              <p className="font-mono text-xs font-bold text-[#1456C6]">{f.tag}</p>
+              <h3 className="mt-2 text-base font-bold text-[#0B1F3A]">{f.name}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#4F5664]">{f.desc}</p>
             </div>
           ))}
+        </div>
+
+        <div className="mt-16 grid items-center gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <RealPhoto
+              id="studio-qr-soundbox"
+              alt="Loa thông báo tích hợp mã QR chuẩn VietQR"
+              sizes="(max-width: 1024px) 100vw, 48vw"
+              className="pointer-events-none mx-auto block w-full max-w-[440px] select-none object-contain mix-blend-multiply"
+            />
+          </div>
+          <div className="space-y-8 lg:col-span-6">
+            {product.sections.map((sec) => (
+              <div key={sec.heading}>
+                <h2 className="text-xl font-bold text-[#0B1F3A]">{sec.heading}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#4F5664] sm:text-base">{sec.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

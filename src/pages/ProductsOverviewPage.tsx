@@ -17,7 +17,7 @@ export function ProductsOverviewPage() {
     <div className="bg-white pb-24">
       <SeoHead
         title="Hệ sinh thái sản phẩm thanh toán | KiPay"
-        description="Khám phá 14 sản phẩm thanh toán gồm Loa thông báo, Cổng thanh toán, Máy POS, Phần mềm POS, Phần mềm kế toán, Hóa đơn điện tử và VietQR."
+        description="Khám phá 14 sản phẩm thanh toán gồm Loa thông báo QR, Cổng thanh toán, Máy POS, Máy POS để bàn, Phần mềm kế toán, Hóa đơn điện tử và VietQR."
         path="/san-pham"
         breadcrumbs={[
           { name: 'Trang chủ', path: '/' },
@@ -37,7 +37,7 @@ export function ProductsOverviewPage() {
               Đầy đủ sản phẩm thu tiền và quản lý cho cửa hàng hiện đại
             </h1>
             <p className="mt-5 max-w-lg text-base leading-relaxed text-[#4F5664]">
-              Từ loa thông báo tại quầy, máy POS, cổng thanh toán trực tuyến đến phần mềm bán hàng, kế toán và hóa đơn điện tử trên cùng chuẩn VietQR và NAPAS 247.
+              Từ loa thông báo tích hợp mã QR, máy POS, cổng thanh toán trực tuyến đến kế toán và hóa đơn điện tử trên cùng chuẩn VietQR và NAPAS 247.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link
@@ -70,8 +70,8 @@ export function ProductsOverviewPage() {
               </div>
               <div className="col-span-4 space-y-6">
                 <RealPhoto
-                  id="studio-soundbox"
-                  alt="Loa thông báo KiPay trên nền trắng"
+                  id="studio-qr-soundbox"
+                  alt="Loa thông báo mã QR KiPay trên nền trắng"
                   priority
                   sizes="(max-width: 1024px) 32vw, 18vw"
                   className="pointer-events-none block w-full select-none object-contain mix-blend-multiply"

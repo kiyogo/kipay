@@ -502,5 +502,26 @@
     "fallback": "/images/opt/studio-webhook-cube-1280w.webp",
     "avifSrcSet": "/images/opt/studio-webhook-cube-640w.avif 640w, /images/opt/studio-webhook-cube-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/studio-webhook-cube-640w.webp 640w, /images/opt/studio-webhook-cube-1280w.webp 1280w"
+  },
+  "studio-qr-soundbox": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-qr-soundbox-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-qr-soundbox-640w.avif 640w, /images/opt/studio-qr-soundbox-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-qr-soundbox-640w.webp 640w, /images/opt/studio-qr-soundbox-1280w.webp 1280w"
+  },
+  "studio-qr-soundbox-pair": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-qr-soundbox-pair-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-qr-soundbox-pair-640w.avif 640w, /images/opt/studio-qr-soundbox-pair-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-qr-soundbox-pair-640w.webp 640w, /images/opt/studio-qr-soundbox-pair-1280w.webp 1280w"
+  },
+  "photo-vn-cafe-soundbox": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/photo-vn-cafe-soundbox-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-vn-cafe-soundbox-640w.avif 640w, /images/opt/photo-vn-cafe-soundbox-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-vn-cafe-soundbox-640w.webp 640w, /images/opt/photo-vn-cafe-soundbox-1280w.webp 1280w"
   }
 }

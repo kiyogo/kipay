@@ -114,7 +114,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   <li><Link to="/san-pham/loa-thong-bao" className="transition-colors">Loa thông báo</Link></li>
                   <li><Link to="/san-pham/cong-thanh-toan" className="transition-colors">Cổng thanh toán</Link></li>
                   <li><Link to="/san-pham/may-pos" className="transition-colors">Máy POS</Link></li>
-                  <li><Link to="/san-pham/phan-mem-pos" className="transition-colors">Phần mềm POS</Link></li>
+                  <li><Link to="/san-pham/phan-mem-pos" className="transition-colors">Máy POS để bàn</Link></li>
                   <li><Link to="/san-pham/phan-mem-ke-toan" className="transition-colors">Phần mềm kế toán</Link></li>
                   <li><Link to="/vietqr" className="transition-colors">VietQR Studio</Link></li>
                 </ul>

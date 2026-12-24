@@ -402,13 +402,12 @@ function verifyWebhook(string $rawBody, string $signature, string $secret): bool
 };
 
 export function WebhookProductView({ product }: { product: ProductSpec }) {
-  const [lang, setLang] = useState<keyof typeof HMAC_SNIPPETS>('Node.js');
-  const [copied, setCopied] = useState(false);
+  const [copiedLang, setCopiedLang] = useState<string | null>(null);
 
-  const copyCode = () => {
+  const copyCode = (lang: string) => {
     navigator.clipboard?.writeText(HMAC_SNIPPETS[lang]).catch(() => {});
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1500);
+    setCopiedLang(lang);
+    window.setTimeout(() => setCopiedLang(null), 1500);
   };
 
   return (
@@ -442,36 +441,29 @@ export function WebhookProductView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      {/* Deep Navy Engineering Code Stage */}
+      {/* Deep Navy Engineering Code Stage — ALL 4 Languages Shown Simultaneously */}
       <section className="bg-[#0B1F3A] py-20 text-white">
-        <div className="mx-auto max-w-5xl px-5 sm:px-8">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap gap-2">
-              {Object.keys(HMAC_SNIPPETS).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  onClick={() => setLang(k)}
-                  className={`cursor-pointer rounded-[6px] px-4 py-2 font-mono text-xs font-semibold transition-colors ${
-                    lang === k ? 'bg-[#1456C6] text-white' : 'bg-white/10 text-white/80'
-                  }`}
-                >
-                  {k}
-                </button>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={copyCode}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-white/10 px-4 py-2 text-xs font-semibold text-white"
-            >
-              {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
-              {copied ? 'Đã sao chép' : 'Sao chép mã'}
-            </button>
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="grid gap-6 lg:grid-cols-2">
+            {Object.entries(HMAC_SNIPPETS).map(([lang, code]) => (
+              <div key={lang} className="overflow-hidden rounded-[6px] bg-black/40 p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-mono text-xs font-bold text-white">{lang}</span>
+                  <button
+                    type="button"
+                    onClick={() => copyCode(lang)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] bg-white/10 px-3 py-1.5 text-xs font-semibold text-white"
+                  >
+                    {copiedLang === lang ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copiedLang === lang ? 'Đã sao chép' : 'Sao chép'}
+                  </button>
+                </div>
+                <pre className="mt-4 overflow-x-auto font-mono text-[12.5px] leading-relaxed text-[#E2E8F0]">
+                  <code>{code}</code>
+                </pre>
+              </div>
+            ))}
           </div>
-          <pre className="mt-6 overflow-x-auto rounded-[6px] bg-black/40 p-6 font-mono text-[13px] leading-relaxed text-[#E2E8F0]">
-            <code>{HMAC_SNIPPETS[lang]}</code>
-          </pre>
         </div>
       </section>
 

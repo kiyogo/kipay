@@ -30,8 +30,9 @@ const MEGA_MENUS: MegaGroup[] = [
       {
         heading: 'Thiết bị tại quầy',
         links: [
-          { to: '/san-pham/loa-thong-bao', label: 'Loa thông báo', desc: 'Đọc to số tiền ngay khi có chuyển khoản' },
+          { to: '/san-pham/loa-thong-bao', label: 'Loa thông báo', desc: 'Loa tích hợp mã QR đọc số tiền về' },
           { to: '/san-pham/may-pos', label: 'Máy POS', desc: 'Quẹt thẻ và hiện mã VietQR động' },
+          { to: '/san-pham/phan-mem-pos', label: 'Máy POS để bàn', desc: 'Màn hình cảm ứng tại quầy thu ngân' },
           { to: '/san-pham/standee-qr', label: 'Màn hình và bảng mã QR', desc: 'Standee để bàn và màn hình phụ' },
           { to: '/san-pham/qr-tai-quay', label: 'Thanh toán QR tại quầy', desc: 'Quán cà phê, bán lẻ, lễ tân' },
         ],
@@ -49,7 +50,6 @@ const MEGA_MENUS: MegaGroup[] = [
       {
         heading: 'Phần mềm và API',
         links: [
-          { to: '/san-pham/phan-mem-pos', label: 'Phần mềm POS bán hàng', desc: 'Quản lý bàn, hóa đơn và mã QR' },
           { to: '/san-pham/phan-mem-ke-toan', label: 'Phần mềm kế toán', desc: 'Tự phân loại thu và đối soát' },
           { to: '/san-pham/hoa-don-dien-tu', label: 'Hóa đơn điện tử', desc: 'Chứng từ gắn liền mã giao dịch' },
           { to: '/san-pham/quan-ly-dong-tien', label: 'Quản lý dòng tiền', desc: 'Quy ước cú pháp rõ theo từng quầy' },

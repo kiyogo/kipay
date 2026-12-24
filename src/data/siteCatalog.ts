@@ -407,8 +407,8 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     eyebrow: 'Thiết bị báo chuyển khoản tại quầy',
     headline: 'Nghe ngay số tiền về tài khoản mà không cần cầm điện thoại',
     lead: 'Loa thông báo đọc to chính xác số tiền ngay khi khách chuyển khoản mã VietQR thành công, giúp thu ngân và nhân viên pha chế giữ nhịp phục vụ giờ cao điểm.',
-    photo: 'studio-soundbox',
-    photoAlt: 'Loa thông báo chuyển khoản KiPay trên nền trắng',
+    photo: 'studio-qr-soundbox',
+    photoAlt: 'Loa thông báo tích hợp mã QR KiPay trên nền trắng',
     gallery: [
       { photo: 'studio-qr-standee', alt: 'Bảng mã QR để bàn KiPay' },
       { photo: 'studio-dual-screen', alt: 'Màn hình thanh toán đôi KiPay' },
@@ -499,13 +499,13 @@ export const PRODUCT_PAGES: ProductSpec[] = [
   },
   {
     slug: 'phan-mem-pos',
-    name: 'Phần mềm POS bán hàng',
-    category: 'software',
-    eyebrow: 'Quản lý bán hàng tại điểm bán',
+    name: 'Máy POS để bàn',
+    category: 'counter',
+    eyebrow: 'Thiết bị thu ngân tại quầy',
     headline: 'Gọi món, tính tiền và tạo mã QR khớp từng đơn hàng',
-    lead: 'Phần mềm POS kết nối sơ đồ bàn, giỏ hàng tại quầy, in hóa đơn và sinh mã VietQR động tức thì để toàn bộ quy trình bán hàng diễn ra trên một màn hình.',
+    lead: 'Máy POS để bàn tích hợp màn hình cảm ứng, sơ đồ bàn, in hóa đơn và sinh mã VietQR động tức thì để toàn bộ quy trình bán hàng diễn ra trên một thiết bị.',
     photo: 'studio-tablet-pos',
-    photoAlt: 'Chân đế máy tính bảng POS KiPay trên nền trắng',
+    photoAlt: 'Máy POS để bàn KiPay trên nền trắng',
     gallery: [
       { photo: 'studio-dual-screen', alt: 'Màn hình phụ quay về phía khách KiPay' },
       { photo: 'studio-receipt-printer', alt: 'Máy in hóa đơn nhiệt KiPay' },
@@ -540,7 +540,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Máy tính xách tay hiển thị báo cáo kế toán KiPay trên nền trắng',
     gallery: [
       { photo: 'studio-receipt-printer', alt: 'Máy in hóa đơn và chứng từ KiPay' },
-      { photo: 'studio-tablet-pos', alt: 'Phần mềm POS bán hàng KiPay' },
+      { photo: 'studio-tablet-pos', alt: 'Máy POS để bàn KiPay' },
       { photo: 'studio-webhook-cube', alt: 'Thiết bị đồng bộ dữ liệu Webhook KiPay' },
       { photo: 'studio-dual-screen', alt: 'Màn hình thanh toán đôi KiPay' },
     ],
@@ -636,7 +636,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Máy in hóa đơn điện tử nhiệt KiPay trên nền trắng',
     gallery: [
       { photo: 'studio-accounting-laptop', alt: 'Máy tính quản lý hóa đơn điện tử KiPay' },
-      { photo: 'studio-tablet-pos', alt: 'Phần mềm POS bán hàng KiPay' },
+      { photo: 'studio-tablet-pos', alt: 'Máy POS để bàn KiPay' },
       { photo: 'studio-pos-terminal', alt: 'Máy POS cầm tay KiPay' },
       { photo: 'studio-webhook-cube', alt: 'Thiết bị đồng bộ dữ liệu KiPay' },
     ],
