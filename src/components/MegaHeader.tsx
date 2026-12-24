@@ -177,7 +177,6 @@ const MEGA_MENUS: MegaGroup[] = [
 export function MegaHeader() {
   const [activeMenu, setActiveMenu] = useState<MenuKey>(null);
   const [renderedIndex, setRenderedIndex] = useState(0);
-  const [shouldSlide, setShouldSlide] = useState(false);
   const [panelHeight, setPanelHeight] = useState<number | undefined>(undefined);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<MenuKey>('product');
@@ -236,7 +235,6 @@ export function MegaHeader() {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
     const nextIdx = MEGA_MENUS.findIndex((m) => m.key === key);
     if (nextIdx === -1) return;
-    setShouldSlide(activeMenu !== null && activeMenu !== key);
     setRenderedIndex(nextIdx);
     setActiveMenu(key);
   };
@@ -357,117 +355,105 @@ export function MegaHeader() {
         </div>
       </div>
 
-      {/* Desktop Mega Menu Panel — persistent wrapper with continuous left/right sliding track */}
+      {/* Desktop Mega Menu Panel — static in-place switch (ZERO left/right horizontal slide!) */}
       <div
         aria-hidden={!isDesktopOpen}
         onMouseEnter={() => {
           if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
         }}
-        className={`absolute inset-x-0 top-full -mt-px z-50 hidden overflow-hidden bg-[#FFFFFF] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.16)] transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-1 before:z-10 before:h-2 before:bg-[#FFFFFF] lg:block ${
+        className={`absolute inset-x-0 top-full -mt-px z-50 hidden overflow-hidden bg-[#FFFFFF] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.16)] transition-[opacity,transform,visibility] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-1 before:z-10 before:h-2 before:bg-[#FFFFFF] lg:block ${
           isDesktopOpen
             ? 'pointer-events-auto visible translate-y-0 opacity-100'
-            : 'pointer-events-none invisible -translate-y-2 opacity-0'
+            : 'pointer-events-none invisible -translate-y-1.5 opacity-0'
         }`}
       >
         <div
-          className="overflow-hidden"
+          className="relative overflow-hidden"
           style={{
             height: panelHeight ? `${panelHeight}px` : 'auto',
-            transition: shouldSlide ? 'height 380ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
           }}
         >
-          <div
-            className="flex items-start will-change-transform"
-            style={{
-              width: `${MEGA_MENUS.length * 100}%`,
-              transform: `translate3d(-${(renderedIndex * 100) / MEGA_MENUS.length}%, 0, 0)`,
-              transition: shouldSlide
-                ? 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)'
-                : 'none',
-            }}
-          >
-            {MEGA_MENUS.map((mega, idx) => {
-              const isSlideActive = idx === renderedIndex;
-              return (
-                <div
-                  key={mega.key}
-                  ref={(el) => {
-                    panelRefs.current[idx] = el;
-                  }}
-                  aria-hidden={!isSlideActive}
-                  style={{
-                    width: `${100 / MEGA_MENUS.length}%`,
-                    opacity: isSlideActive ? 1 : 0.25,
-                    transition: 'opacity 340ms cubic-bezier(0.22, 1, 0.36, 1)',
-                  }}
-                >
-                  <div className="mx-auto grid max-w-[1380px] grid-cols-12 gap-8 px-8 py-10">
-                    <div
-                      className={
-                        mega.columns.length === 4
-                          ? 'col-span-9 grid grid-cols-4 gap-6'
-                          : mega.columns.length === 3
-                            ? 'col-span-9 grid grid-cols-3 gap-7'
-                            : 'col-span-8 grid grid-cols-2 gap-10'
-                      }
-                    >
-                      {mega.columns.map((col) => (
-                        <div key={col.heading}>
-                          <ul className="space-y-3.5">
-                            {col.links.map((link) => (
-                              <li key={link.to}>
-                                <Link
-                                  to={link.to}
-                                  tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
-                                  className="group block py-0.5"
-                                >
-                                  <span className="text-sm font-semibold text-[#0B1F3A] transition-colors">
-                                    {link.label}
+          {MEGA_MENUS.map((mega, idx) => {
+            const isSlideActive = idx === renderedIndex;
+            return (
+              <div
+                key={mega.key}
+                ref={(el) => {
+                  panelRefs.current[idx] = el;
+                }}
+                aria-hidden={!isSlideActive}
+                className={
+                  isSlideActive
+                    ? 'relative w-full opacity-100'
+                    : 'pointer-events-none invisible absolute inset-x-0 top-0 w-full opacity-0'
+                }
+              >
+                <div className="mx-auto grid max-w-[1380px] grid-cols-12 gap-8 px-8 py-10">
+                  <div
+                    className={
+                      mega.columns.length === 4
+                        ? 'col-span-9 grid grid-cols-4 gap-6'
+                        : mega.columns.length === 3
+                          ? 'col-span-9 grid grid-cols-3 gap-7'
+                          : 'col-span-8 grid grid-cols-2 gap-10'
+                    }
+                  >
+                    {mega.columns.map((col) => (
+                      <div key={col.heading}>
+                        <ul className="space-y-3.5">
+                          {col.links.map((link) => (
+                            <li key={link.to}>
+                              <Link
+                                to={link.to}
+                                tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
+                                className="group block py-0.5"
+                              >
+                                <span className="text-sm font-semibold text-[#0B1F3A] transition-colors">
+                                  {link.label}
+                                </span>
+                                {link.desc && (
+                                  <span className="mt-0.5 block text-xs text-[#6E7583]">
+                                    {link.desc}
                                   </span>
-                                  {link.desc && (
-                                    <span className="mt-0.5 block text-xs text-[#6E7583]">
-                                      {link.desc}
-                                    </span>
-                                  )}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
+                                )}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
 
-                    {/* Single Editorial Real-Photo Spotlight */}
-                    <div className={mega.columns.length >= 3 ? 'col-span-3' : 'col-span-4'}>
-                      <Link
-                        to={mega.spotlight.to}
-                        tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
-                        className="group block overflow-hidden rounded-[6px] bg-white"
-                      >
-                        <div className="overflow-hidden">
-                          <RealPhoto
-                            id={mega.spotlight.photo}
-                            alt={mega.spotlight.alt}
-                            sizes="360px"
-                            className="aspect-[16/10] w-full object-cover"
-                          />
+                  {/* Single Editorial Real-Photo Spotlight */}
+                  <div className={mega.columns.length >= 3 ? 'col-span-3' : 'col-span-4'}>
+                    <Link
+                      to={mega.spotlight.to}
+                      tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
+                      className="group block overflow-hidden rounded-[6px] bg-white"
+                    >
+                      <div className="overflow-hidden">
+                        <RealPhoto
+                          id={mega.spotlight.photo}
+                          alt={mega.spotlight.alt}
+                          sizes="360px"
+                          className="aspect-[16/10] w-full object-cover"
+                        />
+                      </div>
+                      <div className="p-5">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-sm font-bold text-[#0B1F3A] transition-colors">
+                            {mega.spotlight.title}
+                          </p>
+                          <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors" />
                         </div>
-                        <div className="p-5">
-                          <div className="flex items-center justify-between gap-2">
-                            <p className="text-sm font-bold text-[#0B1F3A] transition-colors">
-                              {mega.spotlight.title}
-                            </p>
-                            <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors" />
-                          </div>
-                          <p className="mt-1 text-xs text-[#4F5664]">{mega.spotlight.sub}</p>
-                        </div>
-                      </Link>
-                    </div>
+                        <p className="mt-1 text-xs text-[#4F5664]">{mega.spotlight.sub}</p>
+                      </div>
+                    </Link>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
