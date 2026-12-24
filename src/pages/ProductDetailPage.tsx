@@ -26,13 +26,12 @@ export function ProductDetailPage() {
         ]}
       />
 
-      {/* Editorial Product Hero */}
-      <section className="bg-white pt-10 pb-16 lg:pt-16 lg:pb-24">
+      {/* Editorial Product Hero — Frameless Floating Hardware on Pure #FFFFFF */}
+      <section className="bg-white pt-10 pb-12 lg:pt-16 lg:pb-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-
-          <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-6">
-              <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
+          <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-5">
+              <h1 className="text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
                 {product.headline}
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4F5664]">
@@ -55,91 +54,58 @@ export function ProductDetailPage() {
               </div>
             </div>
 
-            <div className="relative min-w-0 pb-8 lg:col-span-6">
-              <div className="overflow-hidden rounded-[6px] bg-white">
-                <RealPhoto
-                  id={product.photo}
-                  alt={product.photoAlt}
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className={
-                    product.photo.startsWith('ui-')
-                      ? 'block h-auto w-full bg-white'
-                      : 'aspect-[16/10] w-full object-cover'
-                  }
-                />
-              </div>
-              {product.secondaryPhoto && (
-                <div className="hidden w-48 overflow-hidden rounded-[6px] bg-white ring-4 ring-white sm:absolute sm:right-6 sm:bottom-0 sm:block">
-                  <RealPhoto
-                    id={product.secondaryPhoto}
-                    alt={product.secondaryAlt ?? product.name}
-                    sizes="200px"
-                    className={
-                      product.secondaryPhoto.startsWith('ui-')
-                        ? 'block h-auto w-full bg-white'
-                        : 'aspect-[16/10] w-full object-cover'
-                    }
-                  />
-                </div>
-              )}
+            <div className="min-w-0 lg:col-span-7">
+              <RealPhoto
+                id={product.photo}
+                alt={product.photoAlt}
+                priority
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                className="mx-auto block w-full max-w-[680px] object-contain mix-blend-multiply"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Clean Asymmetric Editorial Gallery */}
+      {/* Sculptural Asymmetric Floating Hardware Showcase — Zero Captions, Zero Borders */}
       {product.gallery.length > 0 && (
         <section className="mx-auto mt-6 max-w-7xl px-5 sm:px-8 lg:mt-10">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="grid items-center gap-y-10 gap-x-8 sm:grid-cols-2 lg:grid-cols-12">
             {product.gallery.map((item, idx) => {
-              const isUi = item.photo.startsWith('ui-');
-              const isWide =
+              const layoutClass =
                 product.gallery.length === 5
                   ? idx === 0
-                    ? 'lg:col-span-7'
+                    ? 'lg:col-span-7 lg:pr-6'
                     : idx === 1
-                      ? 'lg:col-span-5'
-                      : 'lg:col-span-4'
-                  : idx === 0 || idx === 3
-                    ? 'lg:col-span-7'
-                    : 'lg:col-span-5';
-              const isPortrait =
-                item.photo === 'photo-pos-market' ||
-                item.photo === 'photo-pos-retail' ||
-                item.photo === 'photo-pos-billing' ||
-                item.photo === 'photo-pos-counter-receipt';
-              const rowHeight =
-                product.gallery.length === 5 && idx >= 2
-                  ? 'lg:h-[290px]'
-                  : 'lg:h-[380px]';
+                      ? 'lg:col-span-5 lg:pt-20'
+                      : idx === 2
+                        ? 'lg:col-span-4 lg:-mt-4'
+                        : idx === 3
+                          ? 'lg:col-span-4 lg:pt-14'
+                          : 'lg:col-span-4 lg:-mt-6'
+                  : idx === 0
+                    ? 'lg:col-span-7 lg:pr-6'
+                    : idx === 1
+                      ? 'lg:col-span-5 lg:pt-24'
+                      : idx === 2
+                        ? 'lg:col-span-5 lg:-mt-6'
+                        : 'lg:col-span-7 lg:pl-8';
+
+              const maxW =
+                idx === 0 || idx === 3 ? 'max-w-[600px]' : 'max-w-[440px]';
 
               return (
-                <figure key={`${product.slug}-${item.photo}-${idx}`} className={`min-w-0 ${isWide}`}>
-                  <div
-                    className={`overflow-hidden rounded-[6px] bg-white ${
-                      isUi ? 'border border-[#E2E8F0]' : ''
-                    }`}
-                  >
-                    <RealPhoto
-                      id={item.photo}
-                      alt={item.alt}
-                      sizes={isWide === 'lg:col-span-7' ? '(max-width: 1024px) 100vw, 58vw' : '(max-width: 1024px) 100vw, 40vw'}
-                      className={
-                        isUi
-                          ? `block h-auto w-full bg-white p-2 object-contain ${rowHeight}`
-                          : isPortrait
-                            ? `aspect-[4/5] w-full object-cover sm:aspect-[4/3] ${rowHeight}`
-                            : `aspect-[16/10] w-full object-cover ${rowHeight}`
-                      }
-                    />
-                  </div>
-                  {item.label && (
-                    <figcaption className="mt-2.5 text-xs font-medium text-[#4F5664]">
-                      {item.label}
-                    </figcaption>
-                  )}
-                </figure>
+                <div
+                  key={`${product.slug}-${item.photo}-${idx}`}
+                  className={`min-w-0 flex justify-center ${layoutClass}`}
+                >
+                  <RealPhoto
+                    id={item.photo}
+                    alt={item.alt}
+                    sizes={idx === 0 || idx === 3 ? '(max-width: 1024px) 100vw, 54vw' : '(max-width: 1024px) 100vw, 38vw'}
+                    className={`block w-full ${maxW} object-contain mix-blend-multiply`}
+                  />
+                </div>
               );
             })}
           </div>
@@ -147,7 +113,7 @@ export function ProductDetailPage() {
       )}
 
       {/* Clean Asymmetric Long-Form Sections */}
-      <section className="mx-auto mt-16 max-w-5xl px-5 sm:px-8 lg:mt-24">
+      <section className="mx-auto mt-20 max-w-5xl px-5 sm:px-8 lg:mt-28">
         <div className="space-y-14">
           {product.sections.map((sec) => (
             <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
@@ -159,25 +125,25 @@ export function ProductDetailPage() {
           ))}
         </div>
 
-        {/* Related Navigation */}
-        <div className="mt-20 pt-12">
+        {/* Frameless Related Navigation */}
+        <div className="mt-24 pt-12">
           <p className="font-mono text-xs uppercase tracking-wider text-[#6E7583]">Xem tiếp</p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          <div className="mt-8 grid gap-10 sm:grid-cols-3">
             {related.map((r) => (
               <Link
                 key={r.slug}
                 to={`/san-pham/${r.slug}`}
-                className="group block overflow-hidden rounded-[6px] border border-[#E2E8F0] bg-white transition-colors hover:border-[#1456C6]"
+                className="group block bg-white"
               >
-                <div className="overflow-hidden">
+                <div className="flex items-center justify-center py-2">
                   <RealPhoto
                     id={r.photo}
                     alt={r.photoAlt}
                     sizes="(max-width: 640px) 100vw, 30vw"
-                    className="aspect-[16/10] w-full object-cover"
+                    className="block aspect-[4/3] w-full max-w-[260px] object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
-                <div className="p-5">
+                <div className="mt-4 text-center">
                   <p className="text-base font-bold text-[#0B1F3A]">{r.name}</p>
                   <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{r.eyebrow}</p>
                 </div>

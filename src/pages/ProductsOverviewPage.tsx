@@ -58,23 +58,30 @@ export function ProductsOverviewPage() {
           </div>
 
           <div className="relative min-w-0 lg:col-span-6">
-            <div className="relative py-4">
-              <div className="overflow-hidden rounded-[6px] bg-white">
+            <div className="grid grid-cols-12 items-center gap-4">
+              <div className="col-span-8">
                 <RealPhoto
-                  id="ui-fashion"
-                  alt="Trang chọn phương thức thanh toán thực tế của KiPay"
+                  id="studio-pos-terminal"
+                  alt="Máy POS cầm tay KiPay trên nền trắng"
                   priority
-                  sizes="(max-width: 1024px) 100vw, 46vw"
-                  className="block h-auto w-full"
+                  sizes="(max-width: 1024px) 66vw, 34vw"
+                  className="block w-full object-contain mix-blend-multiply"
                 />
               </div>
-              <div className="absolute -right-2 -bottom-4 z-10 w-[44%] overflow-hidden rounded-[6px] bg-white ring-4 ring-white sm:right-2">
+              <div className="col-span-4 space-y-6">
                 <RealPhoto
-                  id="ui-cafe-qr"
-                  alt="Thẻ mã thanh toán VietQR thực tế của KiPay"
+                  id="studio-soundbox"
+                  alt="Loa thông báo KiPay trên nền trắng"
                   priority
-                  sizes="22vw"
-                  className="block h-auto w-full"
+                  sizes="(max-width: 1024px) 32vw, 18vw"
+                  className="block w-full object-contain mix-blend-multiply"
+                />
+                <RealPhoto
+                  id="studio-qr-standee"
+                  alt="Standee mã QR KiPay trên nền trắng"
+                  priority
+                  sizes="(max-width: 1024px) 32vw, 18vw"
+                  className="block w-full object-contain mix-blend-multiply"
                 />
               </div>
             </div>
@@ -82,48 +89,22 @@ export function ProductsOverviewPage() {
         </div>
       </section>
 
-      {/* Real Equipment Photo Strip */}
+      {/* Frameless Isolated Hardware Showcase — Zero Captions, Zero Borders */}
       <section className="mx-auto mt-16 max-w-7xl px-5 sm:px-8 lg:mt-24">
-        <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
-          Thiết bị và quầy thu ngân thực tế
-        </h2>
-        <div className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid items-end gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[
-            {
-              to: '/san-pham/may-pos',
-              photo: 'photo-pos-terminal' as const,
-              alt: 'Máy POS trắng nhận thẻ ngân hàng tại quầy cà phê',
-              label: 'Máy POS cầm tay',
-            },
-            {
-              to: '/san-pham/cong-thanh-toan',
-              photo: 'photo-pos-tap-orange' as const,
-              alt: 'Chạm thẻ không tiếp xúc trên thiết bị thanh toán',
-              label: 'Chạm thẻ không tiếp xúc',
-            },
-            {
-              to: '/san-pham/phan-mem-pos',
-              photo: 'photo-pos-counter-menu' as const,
-              alt: 'Màn hình cảm ứng POS gọi món tại quầy bánh và cà phê',
-              label: 'Phần mềm POS cảm ứng',
-            },
-            {
-              to: '/san-pham/loa-thong-bao',
-              photo: 'photo-speaker-flatlay' as const,
-              alt: 'Loa thông báo để bàn nhỏ gọn tông cam cạnh máy tính',
-              label: 'Loa thông báo tại quầy',
-            },
+            { to: '/san-pham/may-pos', photo: 'studio-nfc-tap' as const, alt: 'Thẻ chạm NFC KiPay' },
+            { to: '/san-pham/phan-mem-pos', photo: 'studio-tablet-pos' as const, alt: 'Máy tính bảng POS KiPay' },
+            { to: '/san-pham/hoa-don-dien-tu', photo: 'studio-receipt-printer' as const, alt: 'Máy in hóa đơn KiPay' },
+            { to: '/san-pham/phan-mem-ke-toan', photo: 'studio-accounting-laptop' as const, alt: 'Máy tính kế toán KiPay' },
           ].map((shot) => (
-            <Link key={shot.to} to={shot.to} className="group block min-w-0">
-              <div className="overflow-hidden rounded-[6px] bg-white">
-                <RealPhoto
-                  id={shot.photo}
-                  alt={shot.alt}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-              <p className="mt-2.5 text-sm font-semibold text-[#0B1F3A]">{shot.label}</p>
+            <Link key={shot.to} to={shot.to} aria-label={shot.alt} className="group block min-w-0">
+              <RealPhoto
+                id={shot.photo}
+                alt={shot.alt}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+                className="mx-auto block aspect-[4/3] w-full max-w-[280px] object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+              />
             </Link>
           ))}
         </div>
@@ -159,16 +140,12 @@ export function ProductsOverviewPage() {
                 <div
                   className={`min-w-0 lg:col-span-5 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}
                 >
-                  <div className="overflow-hidden rounded-[6px] bg-white">
+                  <div className="flex justify-center">
                     <RealPhoto
                       id={item.photo}
                       alt={item.photoAlt}
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className={
-                        item.photo.startsWith('ui-')
-                          ? 'block h-auto w-full bg-white'
-                          : 'aspect-[16/10] w-full object-cover'
-                      }
+                      className="block w-full max-w-[440px] object-contain mix-blend-multiply"
                     />
                   </div>
                 </div>

@@ -432,5 +432,75 @@
     "fallback": "/images/opt/photo-speaker-flatlay-1280w.webp",
     "avifSrcSet": "/images/opt/photo-speaker-flatlay-640w.avif 640w, /images/opt/photo-speaker-flatlay-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/photo-speaker-flatlay-640w.webp 640w, /images/opt/photo-speaker-flatlay-1280w.webp 1280w"
+  },
+  "studio-pos-terminal": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-pos-terminal-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-pos-terminal-640w.avif 640w, /images/opt/studio-pos-terminal-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-pos-terminal-640w.webp 640w, /images/opt/studio-pos-terminal-1280w.webp 1280w"
+  },
+  "studio-soundbox": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-soundbox-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-soundbox-640w.avif 640w, /images/opt/studio-soundbox-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-soundbox-640w.webp 640w, /images/opt/studio-soundbox-1280w.webp 1280w"
+  },
+  "studio-tablet-pos": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-tablet-pos-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-tablet-pos-640w.avif 640w, /images/opt/studio-tablet-pos-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-tablet-pos-640w.webp 640w, /images/opt/studio-tablet-pos-1280w.webp 1280w"
+  },
+  "studio-receipt-printer": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-receipt-printer-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-receipt-printer-640w.avif 640w, /images/opt/studio-receipt-printer-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-receipt-printer-640w.webp 640w, /images/opt/studio-receipt-printer-1280w.webp 1280w"
+  },
+  "studio-qr-standee": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-qr-standee-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-qr-standee-640w.avif 640w, /images/opt/studio-qr-standee-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-qr-standee-640w.webp 640w, /images/opt/studio-qr-standee-1280w.webp 1280w"
+  },
+  "studio-accounting-laptop": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-accounting-laptop-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-accounting-laptop-640w.avif 640w, /images/opt/studio-accounting-laptop-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-accounting-laptop-640w.webp 640w, /images/opt/studio-accounting-laptop-1280w.webp 1280w"
+  },
+  "studio-gateway-duo": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-gateway-duo-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-gateway-duo-640w.avif 640w, /images/opt/studio-gateway-duo-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-gateway-duo-640w.webp 640w, /images/opt/studio-gateway-duo-1280w.webp 1280w"
+  },
+  "studio-nfc-tap": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-nfc-tap-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-nfc-tap-640w.avif 640w, /images/opt/studio-nfc-tap-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-nfc-tap-640w.webp 640w, /images/opt/studio-nfc-tap-1280w.webp 1280w"
+  },
+  "studio-dual-screen": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-dual-screen-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-dual-screen-640w.avif 640w, /images/opt/studio-dual-screen-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-dual-screen-640w.webp 640w, /images/opt/studio-dual-screen-1280w.webp 1280w"
+  },
+  "studio-webhook-cube": {
+    "width": 1152,
+    "height": 864,
+    "fallback": "/images/opt/studio-webhook-cube-1280w.webp",
+    "avifSrcSet": "/images/opt/studio-webhook-cube-640w.avif 640w, /images/opt/studio-webhook-cube-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/studio-webhook-cube-640w.webp 640w, /images/opt/studio-webhook-cube-1280w.webp 1280w"
   }
 }
