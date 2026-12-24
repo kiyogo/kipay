@@ -1,9 +1,63 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
-import { PRODUCT_PAGES } from '../data/siteCatalog';
+import { PRODUCT_PAGES, type ProductSpec } from '../data/siteCatalog';
+import {
+  LoaThongBaoView,
+  MayPosView,
+  QrTaiQuayView,
+  StandeeQrView,
+} from '../components/products/CounterProductViews';
+import {
+  CongThanhToanView,
+  Napas247View,
+  PaymentLinkView,
+  QrTrucTuyenView,
+  VietQrProductView,
+} from '../components/products/GatewayProductViews';
+import {
+  HoaDonDienTuView,
+  PhanMemKeToanView,
+  PhanMemPosView,
+  QuanLyDongTienView,
+  WebhookProductView,
+} from '../components/products/SoftwareProductViews';
 import { NotFoundPage } from './SystemPages';
+
+function renderBespokeProduct(product: ProductSpec) {
+  switch (product.slug) {
+    case 'loa-thong-bao':
+      return <LoaThongBaoView product={product} />;
+    case 'may-pos':
+      return <MayPosView product={product} />;
+    case 'standee-qr':
+      return <StandeeQrView product={product} />;
+    case 'qr-tai-quay':
+      return <QrTaiQuayView product={product} />;
+    case 'cong-thanh-toan':
+      return <CongThanhToanView product={product} />;
+    case 'payment-link':
+      return <PaymentLinkView product={product} />;
+    case 'qr-truc-tuyen':
+      return <QrTrucTuyenView product={product} />;
+    case 'vietqr':
+      return <VietQrProductView product={product} />;
+    case 'chuyen-khoan-napas-247':
+      return <Napas247View product={product} />;
+    case 'phan-mem-pos':
+      return <PhanMemPosView product={product} />;
+    case 'phan-mem-ke-toan':
+      return <PhanMemKeToanView product={product} />;
+    case 'hoa-don-dien-tu':
+      return <HoaDonDienTuView product={product} />;
+    case 'quan-ly-dong-tien':
+      return <QuanLyDongTienView product={product} />;
+    case 'webhook-doi-soat':
+      return <WebhookProductView product={product} />;
+    default:
+      return <MayPosView product={product} />;
+  }
+}
 
 export function ProductDetailPage() {
   const { slug } = useParams();
@@ -26,124 +80,27 @@ export function ProductDetailPage() {
         ]}
       />
 
-      {/* Editorial Product Hero — Frameless Floating Hardware on Pure #FFFFFF */}
-      <section className="bg-white pt-10 pb-12 lg:pt-16 lg:pb-16">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
-            <div className="min-w-0 lg:col-span-5">
-              <h1 className="text-4xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-5xl lg:leading-[1.08]">
-                {product.headline}
-              </h1>
-              <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4F5664]">
-                {product.lead}
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link
-                  to={product.ctaTo}
-                  className="inline-flex items-center gap-2 rounded-[6px] bg-[#1456C6] px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#F26522]"
-                >
-                  {product.ctaLabel}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+      {renderBespokeProduct(product)}
+
+      {/* Frameless Related Navigation */}
+      <section className="mx-auto mt-16 max-w-6xl px-5 pt-12 sm:px-8">
+        <div className="grid gap-10 sm:grid-cols-3">
+          {related.map((r) => (
+            <Link key={r.slug} to={`/san-pham/${r.slug}`} className="group block bg-white">
+              <div className="flex items-center justify-center py-2">
+                <RealPhoto
+                  id={r.photo}
+                  alt={r.photoAlt}
+                  sizes="(max-width: 640px) 100vw, 30vw"
+                  className="pointer-events-none block aspect-[4/3] w-full max-w-[260px] select-none object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
               </div>
-            </div>
-
-            <div className="min-w-0 lg:col-span-7">
-              <RealPhoto
-                id={product.photo}
-                alt={product.photoAlt}
-                priority
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                className="mx-auto block w-full max-w-[680px] object-contain mix-blend-multiply"
-              />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Sculptural Asymmetric Floating Hardware Showcase — Zero Captions, Zero Borders */}
-      {product.gallery.length > 0 && (
-        <section className="mx-auto mt-6 max-w-7xl px-5 sm:px-8 lg:mt-10">
-          <div className="grid items-center gap-y-10 gap-x-8 sm:grid-cols-2 lg:grid-cols-12">
-            {product.gallery.map((item, idx) => {
-              const layoutClass =
-                product.gallery.length === 5
-                  ? idx === 0
-                    ? 'lg:col-span-7 lg:pr-6'
-                    : idx === 1
-                      ? 'lg:col-span-5 lg:pt-20'
-                      : idx === 2
-                        ? 'lg:col-span-4 lg:-mt-4'
-                        : idx === 3
-                          ? 'lg:col-span-4 lg:pt-14'
-                          : 'lg:col-span-4 lg:-mt-6'
-                  : idx === 0
-                    ? 'lg:col-span-7 lg:pr-6'
-                    : idx === 1
-                      ? 'lg:col-span-5 lg:pt-24'
-                      : idx === 2
-                        ? 'lg:col-span-5 lg:-mt-6'
-                        : 'lg:col-span-7 lg:pl-8';
-
-              const maxW =
-                idx === 0 || idx === 3 ? 'max-w-[600px]' : 'max-w-[440px]';
-
-              return (
-                <div
-                  key={`${product.slug}-${item.photo}-${idx}`}
-                  className={`min-w-0 flex justify-center ${layoutClass}`}
-                >
-                  <RealPhoto
-                    id={item.photo}
-                    alt={item.alt}
-                    sizes={idx === 0 || idx === 3 ? '(max-width: 1024px) 100vw, 54vw' : '(max-width: 1024px) 100vw, 38vw'}
-                    className={`block w-full ${maxW} object-contain mix-blend-multiply`}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Clean Asymmetric Long-Form Sections */}
-      <section className="mx-auto mt-20 max-w-5xl px-5 sm:px-8 lg:mt-28">
-        <div className="space-y-14">
-          {product.sections.map((sec) => (
-            <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
-              <h2 className="text-xl font-bold text-[#111318] md:col-span-5">{sec.heading}</h2>
-              <p className="text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
-                {sec.body}
-              </p>
-            </div>
+              <div className="mt-4 text-center">
+                <p className="text-base font-bold text-[#0B1F3A]">{r.name}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{r.eyebrow}</p>
+              </div>
+            </Link>
           ))}
-        </div>
-
-        {/* Frameless Related Navigation */}
-        <div className="mt-24 pt-12">
-          <p className="font-mono text-xs uppercase tracking-wider text-[#6E7583]">Xem tiếp</p>
-          <div className="mt-8 grid gap-10 sm:grid-cols-3">
-            {related.map((r) => (
-              <Link
-                key={r.slug}
-                to={`/san-pham/${r.slug}`}
-                className="group block bg-white"
-              >
-                <div className="flex items-center justify-center py-2">
-                  <RealPhoto
-                    id={r.photo}
-                    alt={r.photoAlt}
-                    sizes="(max-width: 640px) 100vw, 30vw"
-                    className="block aspect-[4/3] w-full max-w-[260px] object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="mt-4 text-center">
-                  <p className="text-base font-bold text-[#0B1F3A]">{r.name}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-[#4F5664]">{r.eyebrow}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
     </div>

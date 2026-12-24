@@ -65,7 +65,7 @@ export function ProductsOverviewPage() {
                   alt="Máy POS cầm tay KiPay trên nền trắng"
                   priority
                   sizes="(max-width: 1024px) 66vw, 34vw"
-                  className="block w-full object-contain mix-blend-multiply"
+                  className="pointer-events-none block w-full select-none object-contain mix-blend-multiply"
                 />
               </div>
               <div className="col-span-4 space-y-6">
@@ -74,14 +74,14 @@ export function ProductsOverviewPage() {
                   alt="Loa thông báo KiPay trên nền trắng"
                   priority
                   sizes="(max-width: 1024px) 32vw, 18vw"
-                  className="block w-full object-contain mix-blend-multiply"
+                  className="pointer-events-none block w-full select-none object-contain mix-blend-multiply"
                 />
                 <RealPhoto
                   id="studio-qr-standee"
                   alt="Standee mã QR KiPay trên nền trắng"
                   priority
                   sizes="(max-width: 1024px) 32vw, 18vw"
-                  className="block w-full object-contain mix-blend-multiply"
+                  className="pointer-events-none block w-full select-none object-contain mix-blend-multiply"
                 />
               </div>
             </div>
@@ -103,7 +103,7 @@ export function ProductsOverviewPage() {
                 id={shot.photo}
                 alt={shot.alt}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
-                className="mx-auto block aspect-[4/3] w-full max-w-[280px] object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                className="pointer-events-none mx-auto block aspect-[4/3] w-full max-w-[280px] select-none object-contain mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.04]"
               />
             </Link>
           ))}
@@ -145,7 +145,7 @@ export function ProductsOverviewPage() {
                       id={item.photo}
                       alt={item.photoAlt}
                       sizes="(max-width: 1024px) 100vw, 42vw"
-                      className="block w-full max-w-[440px] object-contain mix-blend-multiply"
+                      className="pointer-events-none block w-full max-w-[440px] select-none object-contain mix-blend-multiply"
                     />
                   </div>
                 </div>
