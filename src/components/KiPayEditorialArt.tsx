@@ -192,7 +192,7 @@ export function KiPayArtisticHero() {
                 height={24}
                 className="h-6 w-auto object-contain"
               />
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-colors group-hover:bg-[#F26522]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#F26522] transition-colors group-hover:bg-[#F26522] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
@@ -214,7 +214,7 @@ export function KiPayArtisticHero() {
                 <img src="/logos/integrations/shopify.svg" alt="Shopify" width={20} height={20} className="h-5 w-5 object-contain" />
                 <img src="/logos/integrations/wordpress.svg" alt="WordPress" width={20} height={20} className="h-5 w-5 object-contain" />
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-colors group-hover:bg-[#1456C6]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#1456C6] transition-colors group-hover:bg-[#1456C6] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
@@ -236,7 +236,7 @@ export function KiPayArtisticHero() {
                 <img src="/logos/banks-opt/mb.webp" alt="MB" width={40} height={20} className="h-5 w-auto object-contain" />
                 <img src="/logos/banks-opt/bidv.webp" alt="BIDV" width={46} height={20} className="h-5 w-auto object-contain" />
               </div>
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-colors group-hover:bg-[#3A271D]">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#3A271D] transition-colors group-hover:bg-[#3A271D] group-hover:text-white">
                 <ArrowRight className="h-4 w-4" />
               </span>
             </div>
