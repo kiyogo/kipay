@@ -243,6 +243,12 @@ export const INDUSTRY_PAGES: IndustrySpec[] = [
 
 export type ProductCategory = 'counter' | 'gateway' | 'software';
 
+export interface ProductGalleryItem {
+  photo: PhotoId;
+  alt: string;
+  label?: string;
+}
+
 export interface ProductSpec {
   slug: string;
   name: string;
@@ -254,6 +260,7 @@ export interface ProductSpec {
   photoAlt: string;
   secondaryPhoto?: PhotoId;
   secondaryAlt?: string;
+  gallery: ProductGalleryItem[];
   sections: { heading: string; body: string }[];
   evidenceId: string;
   ctaLabel: string;
@@ -275,10 +282,16 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     eyebrow: 'Thiết bị báo chuyển khoản tại quầy',
     headline: 'Nghe ngay số tiền về tài khoản mà không cần cầm điện thoại',
     lead: 'Loa thông báo đọc to chính xác số tiền ngay khi khách chuyển khoản mã VietQR thành công, giúp thu ngân và nhân viên pha chế giữ nhịp phục vụ giờ cao điểm.',
-    photo: 'art-vn-cafe-counter',
-    photoAlt: 'Quầy cà phê Việt Nam sử dụng loa thông báo nhận tiền chuyển khoản',
+    photo: 'photo-speaker-flatlay',
+    photoAlt: 'Loa thông báo để bàn nhỏ gọn tông cam cạnh máy tính tại quầy',
     secondaryPhoto: 'ui-paid-card',
     secondaryAlt: 'Xác nhận thanh toán thành công 115.000 đ',
+    gallery: [
+      { photo: 'photo-speaker-desk-mini', alt: 'Loa thông báo kết nối trực tiếp cùng điện thoại tại quầy thu ngân', label: 'Kết nối qua điện thoại' },
+      { photo: 'photo-speaker-iphone', alt: 'Loa để bàn màu xám nhạt đặt gọn cạnh điện thoại trên mặt gỗ quầy', label: 'Gọn nhẹ trên mặt quầy' },
+      { photo: 'ui-paid-card', alt: 'Màn hình xác nhận thanh toán thành công trên KiPay', label: 'Khớp đúng số tiền về' },
+      { photo: 'art-vn-cafe-counter', alt: 'Quầy cà phê Việt Nam sử dụng thông báo nhận tiền chuyển khoản', label: 'Giữ nhịp giờ cao điểm' },
+    ],
     sections: [
       {
         heading: 'Xác nhận bằng âm thanh ngay khi có tiền về',
@@ -308,6 +321,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Giao diện cổng thanh toán hợp nhất KiPay',
     secondaryPhoto: 'ui-fashion',
     secondaryAlt: 'Trang chọn phương thức thanh toán Mộc Linen',
+    gallery: [
+      { photo: 'photo-pos-tap-orange', alt: 'Chạm thẻ không tiếp xúc trên thiết bị thu tiền hiện đại', label: 'Chấp nhận thẻ chạm' },
+      { photo: 'ui-fashion', alt: 'Trang chọn phương thức thanh toán Mộc Linen trên KiPay', label: 'Chọn cách trả quen dùng' },
+      { photo: 'photo-pos-terminal', alt: 'Cắm thẻ Visa vào đầu đọc thanh toán tại quầy cà phê', label: 'Hỗ trợ thẻ quốc tế' },
+      { photo: 'ui-ecommerce', alt: 'Trang thanh toán đơn hàng trực tuyến Kiyo Mart', label: 'Tối ưu đặt hàng online' },
+    ],
     sections: [
       {
         heading: 'Chủ động hiển thị phương thức khách quen dùng',
@@ -333,10 +352,17 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     eyebrow: 'Thiết bị thu tiền cầm tay',
     headline: 'Quẹt thẻ và hiện mã VietQR ngay tại bàn hoặc quầy',
     lead: 'Thiết bị POS hỗ trợ thu tiền linh hoạt bằng thẻ ngân hàng và hiển thị mã VietQR động đúng số tiền của từng hóa đơn, kèm in biên lai gọn nhẹ.',
-    photo: 'photo-checkout-smile',
-    photoAlt: 'Nhân viên thu ngân và khách hàng thanh toán tại quầy bằng máy POS',
-    secondaryPhoto: 'ui-cafe-mobile',
-    secondaryAlt: 'Màn hình thanh toán VietQR động trên thiết bị di động',
+    photo: 'photo-pos-terminal',
+    photoAlt: 'Máy POS cầm tay màu trắng nhận thẻ ngân hàng tại quầy cà phê',
+    secondaryPhoto: 'photo-pos-tap-orange',
+    secondaryAlt: 'Khách hàng chạm thẻ thanh toán trên máy POS không tiếp xúc',
+    gallery: [
+      { photo: 'photo-pos-tap-orange', alt: 'Chạm thẻ không tiếp xúc trên thiết bị POS nhỏ gọn', label: 'Chạm thẻ một chạm' },
+      { photo: 'photo-pos-cafe-card', alt: 'Khách chạm thẻ tại quầy bánh và cà phê có màn hình POS đôi', label: 'Quầy thu ngân đôi màn hình' },
+      { photo: 'photo-pos-market', alt: 'Thanh toán thẻ nhanh bằng máy POS cầm tay tại quầy thực phẩm', label: 'Cầm tay di chuyển linh hoạt' },
+      { photo: 'photo-pos-retail', alt: 'Khách chạm điện thoại thanh toán vào thiết bị POS tại quầy bếp', label: 'Hỗ trợ chạm điện thoại' },
+      { photo: 'photo-pos-billing', alt: 'Đầu đọc thẻ Visa nhỏ gọn tại bàn làm việc cửa hàng thủ công', label: 'Đầu đọc thẻ di động' },
+    ],
     sections: [
       {
         heading: 'Một thiết bị cho cả quẹt thẻ và quét mã',
@@ -362,10 +388,16 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     eyebrow: 'Quản lý bán hàng tại điểm bán',
     headline: 'Gọi món, tính tiền và tạo mã QR khớp từng đơn hàng',
     lead: 'Phần mềm POS kết nối sơ đồ bàn, giỏ hàng tại quầy, in hóa đơn và sinh mã VietQR động tức thì để toàn bộ quy trình bán hàng diễn ra trên một màn hình.',
-    photo: 'ui-restaurant',
-    photoAlt: 'Giao diện thanh toán Bếp Phố kết nối phần mềm POS bán hàng',
-    secondaryPhoto: 'photo-restaurant',
-    secondaryAlt: 'Không gian nhà hàng vận hành cùng POS',
+    photo: 'photo-pos-counter-menu',
+    photoAlt: 'Màn hình cảm ứng POS hiển thị thực đơn cà phê kèm đầu đọc thẻ bên cạnh',
+    secondaryPhoto: 'photo-pos-tablet-barista',
+    secondaryAlt: 'Nhân viên pha chế thao tác gọi món trên máy tính bảng POS',
+    gallery: [
+      { photo: 'photo-pos-tablet-menu', alt: 'Thu ngân thao tác chọn món trên màn hình POS khi khách chờ tại quầy', label: 'Gọi món trực quan trên cảm ứng' },
+      { photo: 'photo-pos-tablet-barista', alt: 'Barista dùng máy tính bảng POS ngay tại quầy pha chế', label: 'Vận hành trên máy tính bảng' },
+      { photo: 'photo-pos-counter-receipt', alt: 'Bộ màn hình POS trắng hai mặt tại quầy cà phê hiện đại', label: 'Màn hình quay về phía khách' },
+      { photo: 'ui-restaurant', alt: 'Giao diện thanh toán Bếp Phố kết nối phần mềm POS bán hàng', label: 'Mã QR khớp đúng từng bàn' },
+    ],
     sections: [
       {
         heading: 'Tạo mã thanh toán đúng bằng số tiền giỏ hàng',
@@ -393,8 +425,14 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     lead: 'Gắn từng giao dịch chuyển khoản vào đúng mã đơn, đúng chi nhánh và đúng tài khoản ngân hàng, giúp bộ phận kế toán rà soát sổ sách nhanh và minh bạch.',
     photo: 'ui-dashboard',
     photoAlt: 'Bảng tổng quan doanh thu và danh sách giao dịch KiPay',
-    secondaryPhoto: 'photo-office',
-    secondaryAlt: 'Nhân viên kế toán làm việc trên máy tính',
+    secondaryPhoto: 'photo-accounting-desk',
+    secondaryAlt: 'Máy tính bỏ túi và báo cáo sổ sách kế toán trên bàn làm việc',
+    gallery: [
+      { photo: 'photo-accounting-desk', alt: 'Sổ sách tài chính, kính đọc và máy tính bỏ túi khi rà soát số liệu', label: 'Rà soát sổ thu cuối ngày' },
+      { photo: 'photo-office', alt: 'Đội ngũ kế toán và tài chính làm việc trên máy tính', label: 'Quản lý tập trung tại văn phòng' },
+      { photo: 'photo-studio-desk', alt: 'Bàn làm việc tối giản theo dõi báo cáo giao dịch', label: 'Báo cáo rõ theo từng ca' },
+      { photo: 'photo-pos-counter-receipt', alt: 'Quầy thu ngân POS đồng bộ doanh thu thẳng về phần mềm kế toán', label: 'Đồng bộ từ từng quầy' },
+    ],
     sections: [
       {
         heading: 'Khớp tự động theo mã giao dịch duy nhất',
@@ -424,6 +462,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Trang đặt cọc phòng Làng Biển Resort qua liên kết thanh toán KiPay',
     secondaryPhoto: 'photo-hotel',
     secondaryAlt: 'Khách sạn và khu nghỉ dưỡng nhận đặt cọc từ xa',
+    gallery: [
+      { photo: 'photo-hotel', alt: 'Không gian lưu trú nhận đặt cọc từ xa qua liên kết thanh toán', label: 'Thu cọc đặt phòng nhanh' },
+      { photo: 'photo-packaging', alt: 'Đóng gói đơn hàng bán online sau khi khách chuyển khoản qua link', label: 'Chốt đơn bán trên mạng xã hội' },
+      { photo: 'art-v5-phone-sunlit', alt: 'Khách mở liên kết trên điện thoại thấy ngay mã VietQR động', label: 'Mở trên di động trong một chạm' },
+      { photo: 'ui-cafe-qr', alt: 'Mẫu thẻ mã QR hiển thị rõ tên cửa hàng và số tiền', label: 'Thông tin đơn hàng rõ ràng' },
+    ],
     sections: [
       {
         heading: 'Chốt đơn ngay trên khung trò chuyện',
@@ -453,6 +497,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Thiết kế hiển thị mã QR sắc nét cho quầy thu ngân',
     secondaryPhoto: 'ui-cafe-qr',
     secondaryAlt: 'Thẻ mã VietQR chuẩn gọn rõ logo ngân hàng',
+    gallery: [
+      { photo: 'photo-pos-counter-receipt', alt: 'Màn hình phụ quay về phía khách tại quầy thu ngân cà phê', label: 'Màn hình phụ đổi mã tự động' },
+      { photo: 'photo-boutique', alt: 'Quầy boutique thời trang tối giản phù hợp standee QR', label: 'Gọn đẹp trên quầy boutique' },
+      { photo: 'photo-saigon-cafe', alt: 'Không gian quán cà phê Việt Nam đặt bảng mã QR rõ nét', label: 'Chống lóa trong mọi ánh sáng' },
+      { photo: 'ui-cafe-qr', alt: 'Mẫu thẻ mã VietQR chuẩn logo ngân hàng từ KiPay', label: 'Đúng chuẩn VietQR công khai' },
+    ],
     sections: [
       {
         heading: 'Hiển thị đầy đủ thông tin nhận tiền để khách yên tâm',
@@ -478,10 +528,16 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     eyebrow: 'Chứng từ gắn liền giao dịch',
     headline: 'Gắn dữ liệu hóa đơn rõ ràng với từng khoản thu đã xác nhận',
     lead: 'Liên kết trực tiếp thông tin đơn hàng, số tiền, mã tham chiếu ngân hàng và biên nhận điện tử để giảm nhập liệu lặp lại cho đội ngũ bán hàng và kế toán.',
-    photo: 'photo-studio-desk',
-    photoAlt: 'Bàn làm việc quản lý hóa đơn điện tử và đối soát',
+    photo: 'photo-accounting-desk',
+    photoAlt: 'Sổ sách chứng từ và máy tính bỏ túi phục vụ quản lý hóa đơn điện tử',
     secondaryPhoto: 'ui-ecommerce',
     secondaryAlt: 'Trang xác nhận thanh toán đơn hàng Kiyo Mart',
+    gallery: [
+      { photo: 'photo-pos-counter-menu', alt: 'Màn hình tính tiền hiển thị tổng tạm tính và thuế VAT rõ ràng', label: 'Tính sẵn thuế và tổng đơn' },
+      { photo: 'ui-ecommerce', alt: 'Trang biên nhận điện tử sau khi thanh toán thành công', label: 'Biên nhận điện tử rõ mã' },
+      { photo: 'photo-studio-desk', alt: 'Bàn làm việc quản lý hóa đơn điện tử và đối soát theo ca', label: 'Theo dõi tập trung theo ca' },
+      { photo: 'photo-office', alt: 'Nhân viên kế toán đối chiếu danh sách hóa đơn điện tử', label: 'Lưu trữ có cấu trúc theo kỳ' },
+    ],
     sections: [
       {
         heading: 'Đồng bộ từ thông tin đơn hàng đã thanh toán',
@@ -511,6 +567,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Tay cầm điện thoại hiển thị mã VietQR KiPay',
     secondaryPhoto: 'photo-checkout-smile',
     secondaryAlt: 'Thanh toán QR tại quầy',
+    gallery: [
+      { photo: 'art-studio-phone-vietqr', alt: 'Cận cảnh điện thoại hiển thị mã VietQR rõ nét trong studio', label: 'Độ tương phản dễ quét' },
+      { photo: 'art-v5-phone-dark', alt: 'Hiển thị màn hình thanh toán VietQR trên nền tối', label: 'Rõ nét trên mọi màn hình' },
+      { photo: 'photo-checkout-smile', alt: 'Khách hàng thanh toán thuận tiện tại quầy thu ngân', label: 'Thao tác quen thuộc hàng ngày' },
+      { photo: 'ui-cafe-mobile', alt: 'Giao diện VietQR động trên thiết bị di động', label: 'Tự điền sẵn số tiền' },
+    ],
     sections: [
       {
         heading: 'Cấu trúc dữ liệu chứa trong mã VietQR',
@@ -540,6 +602,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Kiến trúc tòa nhà tài chính hiện đại',
     secondaryPhoto: 'photo-saigon-skyline',
     secondaryAlt: 'Hoàng hôn trung tâm tài chính Sài Gòn',
+    gallery: [
+      { photo: 'photo-saigon-skyline', alt: 'Trung tâm tài chính thành phố Hồ Chí Minh lúc hoàng hôn', label: 'Hạ tầng chuyển mạch liên ngân hàng' },
+      { photo: 'art-saigon-bluehour', alt: 'Thành phố Hồ Chí Minh lên đèn biểu trưng giao dịch 24/7', label: 'Hoạt động liên tục 24/7' },
+      { photo: 'photo-pos-retail', alt: 'Thanh toán di động nhanh trực tiếp vào tài khoản cửa hàng', label: 'Không qua ví trung gian' },
+      { photo: 'photo-team', alt: 'Đội ngũ vận hành kinh doanh kiểm tra thanh toán minh bạch', label: 'Đối chiếu rõ theo mã BIN' },
+    ],
     sections: [
       {
         heading: 'Dòng tiền trực tiếp giữa hai tài khoản',
@@ -569,6 +637,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Quầy cà phê cùng màn hình thanh toán KiPay',
     secondaryPhoto: 'photo-saigon-cafe',
     secondaryAlt: 'Quán cà phê Sài Gòn buổi tối',
+    gallery: [
+      { photo: 'photo-pos-cafe-card', alt: 'Quầy cà phê bánh ngọt tích hợp màn hình thanh toán đôi', label: 'Bố trí quầy gọn gàng' },
+      { photo: 'photo-pos-tablet-barista', alt: 'Nhân viên pha chế nhận đơn trên máy tính bảng tại quầy', label: 'Pha chế không gián đoạn' },
+      { photo: 'photo-barista-pour', alt: 'Không gian pha chế tập trung phục vụ khách hàng', label: 'Giảm thời gian chờ' },
+      { photo: 'photo-cafe-warm', alt: 'Không gian quán cà phê ấm cúng thu hút khách trẻ', label: 'Giữ thẩm mỹ không gian' },
+    ],
     sections: [
       {
         heading: 'Hiển thị rõ tên tài khoản và ngân hàng nhận',
@@ -598,6 +672,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Kho xử lý đơn hàng trực tuyến cùng màn hình thanh toán KiPay',
     secondaryPhoto: 'photo-code-laptop',
     secondaryAlt: 'Giao diện lập trình trang thanh toán',
+    gallery: [
+      { photo: 'photo-code-laptop', alt: 'Lập trình viên tích hợp ảnh VietQR động vào trang checkout', label: 'Nhúng nhanh qua URL chuẩn' },
+      { photo: 'photo-packaging', alt: 'Kho hàng đóng gói nhanh sau khi đơn được xác nhận thanh toán', label: 'Khớp đúng mã đơn hàng' },
+      { photo: 'ui-ecommerce', alt: 'Trang hoàn tất đơn hàng trực tuyến hiển thị rõ mã QR', label: 'Gọn đẹp trên web' },
+      { photo: 'ui-restaurant-mobile', alt: 'Hiển thị mã QR động rõ nét trên trình duyệt điện thoại', label: 'Dễ quét trên di động' },
+    ],
     sections: [
       {
         heading: 'Nhúng ảnh nhanh qua chuẩn Quick Link',
@@ -627,6 +707,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Màn hình API kết nối và bảng quản lý giao dịch KiPay',
     secondaryPhoto: 'photo-team',
     secondaryAlt: 'Nhóm kỹ sư phần mềm làm việc',
+    gallery: [
+      { photo: 'ui-api', alt: 'Giao diện cấu hình kết nối API và Webhook của KiPay', label: 'Cấu hình endpoint rõ ràng' },
+      { photo: 'photo-code-laptop', alt: 'Viết mã xác thực chữ ký HMAC-SHA256 trên máy tính', label: 'So sánh constant-time' },
+      { photo: 'photo-team', alt: 'Đội ngũ kỹ thuật thảo luận kiến trúc xử lý idempotency', label: 'Chống xử lý trùng lặp' },
+      { photo: 'ui-dashboard', alt: 'Màn hình tổng hợp giao dịch sau khi Webhook đối soát', label: 'Theo dõi trạng thái tức thì' },
+    ],
     sections: [
       {
         heading: 'Xác thực chữ ký mật mã học HMAC-SHA256',
@@ -656,6 +742,12 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     photoAlt: 'Trang chọn phương thức và mã QR KiPay',
     secondaryPhoto: 'photo-studio-desk',
     secondaryAlt: 'Không gian làm việc vận hành gọn gàng',
+    gallery: [
+      { photo: 'photo-supermarket', alt: 'Cửa hàng bán lẻ nhiều quầy cần phân tách doanh thu theo chi nhánh', label: 'Tách bạch theo chi nhánh' },
+      { photo: 'photo-accounting-desk', alt: 'Kiểm tra sổ thu chi theo ngày để đảm bảo dòng tiền minh bạch', label: 'Rõ ràng từng khoản thu' },
+      { photo: 'photo-pos-tablet-menu', alt: 'Nhân viên bán hàng chốt đơn kèm mã định danh cố định', label: 'Đồng nhất từ lúc gọi món' },
+      { photo: 'ui-dashboard', alt: 'Bảng tổng quan theo dõi dòng tiền các tài khoản trên KiPay', label: 'Nhìn gọn trên một bảng' },
+    ],
     sections: [
       {
         heading: 'Ưu tiên chữ không dấu, viết hoa, ngắn gọn',
