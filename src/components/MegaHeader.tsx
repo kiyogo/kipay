@@ -152,29 +152,15 @@ export function MegaHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<MenuKey>('product');
   const [scrolled, setScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const headerRef = useRef<HTMLElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const { pathname } = useLocation();
 
   useEffect(() => {
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      const y = window.scrollY;
-      setScrolled(y > 12);
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      setScrollProgress(Math.max(0, Math.min(1, y / max)));
-    };
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-    update();
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   // Close menus on route change
@@ -225,15 +211,6 @@ export function MegaHeader() {
           : 'shadow-none'
       }`}
     >
-      {/* Subtle 2px KiPay Blue->Orange scroll reading progress thread */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-0 top-0 h-[2.5px] origin-left bg-gradient-to-r from-[#1456C6] to-[#F26522] transition-opacity duration-400 ${
-          scrolled ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
-      />
-
       {/* WCAG 2.2 AA skip link */}
       <a
         href="#main-content"
