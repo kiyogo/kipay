@@ -149,10 +149,14 @@ const MEGA_MENUS: MegaGroup[] = [
 
 export function MegaHeader() {
   const [activeMenu, setActiveMenu] = useState<MenuKey>(null);
+  const [renderedIndex, setRenderedIndex] = useState(0);
+  const [shouldSlide, setShouldSlide] = useState(false);
+  const [panelHeight, setPanelHeight] = useState<number | undefined>(undefined);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileGroup, setMobileGroup] = useState<MenuKey>('product');
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const closeTimerRef = useRef<number | null>(null);
   const { pathname } = useLocation();
 
@@ -190,17 +194,39 @@ export function MegaHeader() {
     };
   }, []);
 
+  // Measure active slide height so dropdown morphs height continuously on switch
+  useEffect(() => {
+    const measure = () => {
+      const el = panelRefs.current[renderedIndex];
+      if (el) setPanelHeight(el.offsetHeight);
+    };
+    measure();
+    window.addEventListener('resize', measure, { passive: true });
+    return () => window.removeEventListener('resize', measure);
+  }, [renderedIndex, activeMenu]);
+
   const openMenu = (key: Exclude<MenuKey, null>) => {
     if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    const nextIdx = MEGA_MENUS.findIndex((m) => m.key === key);
+    if (nextIdx === -1) return;
+    setShouldSlide(activeMenu !== null && activeMenu !== key);
+    setRenderedIndex(nextIdx);
     setActiveMenu(key);
   };
 
-  const scheduleClose = () => {
-    closeTimerRef.current = window.setTimeout(() => setActiveMenu(null), 160);
+  const toggleMenu = (key: Exclude<MenuKey, null>) => {
+    if (activeMenu === key) {
+      setActiveMenu(null);
+      return;
+    }
+    openMenu(key);
   };
 
-  const currentMega = MEGA_MENUS.find((m) => m.key === activeMenu) ?? null;
+  const scheduleClose = () => {
+    closeTimerRef.current = window.setTimeout(() => setActiveMenu(null), 180);
+  };
 
+  const isDesktopOpen = activeMenu !== null;
   const menuOpen = Boolean(activeMenu || mobileOpen);
 
   return (
@@ -239,7 +265,7 @@ export function MegaHeader() {
                 type="button"
                 aria-expanded={isOpen}
                 onMouseEnter={() => openMenu(item.key)}
-                onClick={() => setActiveMenu(isOpen ? null : item.key)}
+                onClick={() => toggleMenu(item.key)}
                 className={`inline-flex cursor-pointer items-center gap-1 whitespace-nowrap py-1.5 text-[13.5px] font-medium transition-colors duration-300 ease-out ${
                   isOpen ? 'text-[#1456C6]' : 'text-[#3A271D] hover:text-[#1456C6]'
                 }`}
@@ -304,73 +330,114 @@ export function MegaHeader() {
         </div>
       </div>
 
-      {/* Desktop Mega Menu Panel — ABSOLUTE overlay so opening NEVER pushes page content down! */}
-      {currentMega && (
+      {/* Desktop Mega Menu Panel — persistent wrapper with continuous left/right sliding track */}
+      <div
+        aria-hidden={!isDesktopOpen}
+        onMouseEnter={() => {
+          if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+        }}
+        className={`absolute inset-x-0 top-full -mt-px z-50 hidden overflow-hidden bg-[#FFFFFF] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.16)] transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-1 before:z-10 before:h-2 before:bg-[#FFFFFF] lg:block ${
+          isDesktopOpen
+            ? 'pointer-events-auto visible translate-y-0 opacity-100'
+            : 'pointer-events-none invisible -translate-y-2 opacity-0'
+        }`}
+      >
         <div
-          key={currentMega.key}
-          onMouseEnter={() => {
-            if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+          className="overflow-hidden"
+          style={{
+            height: panelHeight ? `${panelHeight}px` : 'auto',
+            transition: shouldSlide ? 'height 380ms cubic-bezier(0.22, 1, 0.36, 1)' : 'none',
           }}
-          className="animate-menu-in absolute inset-x-0 top-full -mt-px z-50 hidden bg-[#FFFFFF] shadow-[0_24px_48px_-14px_rgba(0,0,0,0.16)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-1 before:h-2 before:bg-[#FFFFFF] lg:block"
         >
-          <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
-            <div className="col-span-8 grid grid-cols-2 gap-10">
-              {currentMega.columns.map((col) => (
-                <div key={col.heading}>
-                  <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#6E7583]">
-                    {col.heading}
-                  </p>
-                  <ul className="mt-4 space-y-3">
-                    {col.links.map((link) => (
-                      <li key={link.to}>
-                        <Link
-                          to={link.to}
-                          className="group block py-0.5"
-                        >
-                          <span className="text-sm font-semibold text-[#0B1F3A] transition-colors">
-                            {link.label}
-                          </span>
-                          {link.desc && (
-                            <span className="mt-0.5 block text-xs text-[#6E7583]">
-                              {link.desc}
-                            </span>
-                          )}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
+          <div
+            className="flex items-start will-change-transform"
+            style={{
+              width: `${MEGA_MENUS.length * 100}%`,
+              transform: `translate3d(-${(renderedIndex * 100) / MEGA_MENUS.length}%, 0, 0)`,
+              transition: shouldSlide
+                ? 'transform 460ms cubic-bezier(0.22, 1, 0.36, 1)'
+                : 'none',
+            }}
+          >
+            {MEGA_MENUS.map((mega, idx) => {
+              const isSlideActive = idx === renderedIndex;
+              return (
+                <div
+                  key={mega.key}
+                  ref={(el) => {
+                    panelRefs.current[idx] = el;
+                  }}
+                  aria-hidden={!isSlideActive}
+                  style={{
+                    width: `${100 / MEGA_MENUS.length}%`,
+                    opacity: isSlideActive ? 1 : 0.25,
+                    transition: 'opacity 340ms cubic-bezier(0.22, 1, 0.36, 1)',
+                  }}
+                >
+                  <div className="mx-auto grid max-w-7xl grid-cols-12 gap-10 px-8 py-10">
+                    <div className="col-span-8 grid grid-cols-2 gap-10">
+                      {mega.columns.map((col) => (
+                        <div key={col.heading}>
+                          <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#6E7583]">
+                            {col.heading}
+                          </p>
+                          <ul className="mt-4 space-y-3">
+                            {col.links.map((link) => (
+                              <li key={link.to}>
+                                <Link
+                                  to={link.to}
+                                  tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
+                                  className="group block py-0.5"
+                                >
+                                  <span className="text-sm font-semibold text-[#0B1F3A] transition-colors">
+                                    {link.label}
+                                  </span>
+                                  {link.desc && (
+                                    <span className="mt-0.5 block text-xs text-[#6E7583]">
+                                      {link.desc}
+                                    </span>
+                                  )}
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
 
-            {/* Single Editorial Real-Photo Spotlight */}
-            <div className="col-span-4">
-              <Link
-                to={currentMega.spotlight.to}
-                className="group block overflow-hidden rounded-[6px] bg-white"
-              >
-                <div className="overflow-hidden">
-                  <RealPhoto
-                    id={currentMega.spotlight.photo}
-                    alt={currentMega.spotlight.alt}
-                    sizes="360px"
-                    className="aspect-[16/10] w-full object-cover"
-                  />
-                </div>
-                <div className="p-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-bold text-[#0B1F3A] transition-colors">
-                      {currentMega.spotlight.title}
-                    </p>
-                    <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors" />
+                    {/* Single Editorial Real-Photo Spotlight */}
+                    <div className="col-span-4">
+                      <Link
+                        to={mega.spotlight.to}
+                        tabIndex={isDesktopOpen && isSlideActive ? undefined : -1}
+                        className="group block overflow-hidden rounded-[6px] bg-white"
+                      >
+                        <div className="overflow-hidden">
+                          <RealPhoto
+                            id={mega.spotlight.photo}
+                            alt={mega.spotlight.alt}
+                            sizes="360px"
+                            className="aspect-[16/10] w-full object-cover"
+                          />
+                        </div>
+                        <div className="p-5">
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-sm font-bold text-[#0B1F3A] transition-colors">
+                              {mega.spotlight.title}
+                            </p>
+                            <ArrowRight className="h-4 w-4 text-[#6E7583] transition-colors" />
+                          </div>
+                          <p className="mt-1 text-xs text-[#4F5664]">{mega.spotlight.sub}</p>
+                        </div>
+                      </Link>
+                    </div>
                   </div>
-                  <p className="mt-1 text-xs text-[#4F5664]">{currentMega.spotlight.sub}</p>
                 </div>
-              </Link>
-            </div>
+              );
+            })}
           </div>
         </div>
-      )}
+      </div>
 
       {/* Mobile Hierarchical Drawer — ABSOLUTE overlay so opening NEVER pushes page down! */}
       {mobileOpen && (
@@ -421,13 +488,13 @@ export function MegaHeader() {
 
             <div className="flex flex-col gap-1 pt-2">
               <Link to="/ve-kipay" className="px-4 py-2.5 text-base font-semibold text-[#0B1F3A]">
-                Về KiPay &amp; Nguồn dữ liệu
+                Về KiPay
               </Link>
               <Link to="/nhan-dien-thuong-hieu" className="px-4 py-2.5 text-sm font-medium text-[#4F5664]">
                 Nhận diện thương hiệu
               </Link>
               <Link to="/lien-he" className="px-4 py-2.5 text-sm font-medium text-[#4F5664]">
-                Liên hệ &amp; Góp ý
+                Liên hệ
               </Link>
             </div>
 
