@@ -45,12 +45,6 @@ export function ProductDetailPage() {
                   {product.ctaLabel}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link
-                  to="/ve-kipay"
-                  className="font-mono text-xs text-[#4F5664] underline underline-offset-4"
-                >
-                  Mã kiểm chứng: {product.evidenceId}
-                </Link>
               </div>
             </div>
 

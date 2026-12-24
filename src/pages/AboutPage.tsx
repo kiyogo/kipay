@@ -117,9 +117,8 @@ export function AboutPage() {
       </section>
 
       <section className="mx-auto mt-20 max-w-5xl px-5 sm:px-8">
-        <p className="font-mono text-xs text-[#E8432E]">Bảng nguồn kiểm chứng</p>
-        <h2 className="mt-2 text-2xl font-extrabold text-[#111318] sm:text-3xl">
-          Toàn bộ nguồn dữ liệu &amp; tài nguyên trên kipay.vn
+        <h2 className="text-2xl font-extrabold text-[#111318] sm:text-3xl">
+          Toàn bộ nguồn dữ liệu và tài nguyên trên kipay.vn
         </h2>
 
         <div className="mt-10 space-y-4">
@@ -128,14 +127,11 @@ export function AboutPage() {
               key={item.id}
               className="flex flex-col justify-between gap-4 rounded-[6px] border border-[#E2E8F0] bg-white p-6 sm:flex-row sm:items-center"
             >
-              <div className="flex items-start gap-4">
-                <span className="font-mono text-xs font-bold text-[#C93320]">{item.id}</span>
-                <div>
-                  <h3 className="text-base font-bold text-[#111318]">{item.title}</h3>
-                  <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#4F5664]">
-                    {item.detail}
-                  </p>
-                </div>
+              <div>
+                <h3 className="text-base font-bold text-[#111318]">{item.title}</h3>
+                <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#4F5664]">
+                  {item.detail}
+                </p>
               </div>
               <a
                 href={item.source}
