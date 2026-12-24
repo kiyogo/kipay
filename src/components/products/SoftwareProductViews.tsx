@@ -118,19 +118,19 @@ export function PhanMemPosView({ product }: { product: ProductSpec }) {
         <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {[
             {
-              photo: 'photo-pos-tablet-menu' as const,
-              title: 'Gọi món và trao đồ liền mạch',
-              desc: 'Nhân viên bấm món nhanh trên màn hình cảm ứng, khách nhận ly và quét mã ngay tại quầy.',
+              photo: 'art-v5-cafe-human-kipay' as const,
+              title: 'Gọi món tại quầy cà phê Việt Nam',
+              desc: 'Nhân viên chốt món xong là màn hình KiPay hiện ngay mã VietQR đúng tổng đơn hàng để khách quét.',
             },
             {
-              photo: 'photo-pos-counter-menu' as const,
-              title: 'Màn hình phụ quay về phía khách',
-              desc: 'Hiển thị rõ từng món, tổng hóa đơn và mã VietQR động để khách kiểm tra trước khi chuyển.',
+              photo: 'art-v5-restaurant-kipay' as const,
+              title: 'Màn hình thanh toán rõ từng hóa đơn',
+              desc: 'Hiển thị rõ số bàn, tổng tiền và mã QR ngân hàng kèm logo KiPay giúp khách kiểm tra nhanh.',
             },
             {
-              photo: 'photo-pos-cafe-card' as const,
-              title: 'Gọn đẹp cho quán trà và cà phê',
-              desc: 'Bố trí vừa vặn trên quầy gỗ hẹp, giữ không gian pha chế thoáng và dễ thao tác.',
+              photo: 'art-v5-shop-kipay' as const,
+              title: 'Thu tiền gọn gàng tại quầy bán lẻ',
+              desc: 'Hỗ trợ đồng thời chuyển khoản VietQR, thẻ ngân hàng và ví ngay trên cùng một giao diện.',
             },
           ].map((scene) => (
             <div key={scene.title}>
@@ -146,11 +146,13 @@ export function PhanMemPosView({ product }: { product: ProductSpec }) {
           ))}
         </div>
 
-        <div className="mt-20 space-y-12">
+        <div className="mt-20 space-y-10">
           {product.sections.map((sec) => (
-            <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
-              <h2 className="text-xl font-bold text-[#0B1F3A] md:col-span-5">{sec.heading}</h2>
-              <p className="text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
+            <div key={sec.heading} className="grid items-baseline gap-4 md:grid-cols-12 md:gap-8">
+              <h2 className="text-balance text-xl font-bold leading-snug text-[#0B1F3A] md:col-span-5">
+                {sec.heading}
+              </h2>
+              <p className="text-pretty text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
                 {sec.body}
               </p>
             </div>
@@ -381,11 +383,13 @@ export function QuanLyDongTienView({ product }: { product: ProductSpec }) {
       </section>
 
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8 lg:py-20">
-        <div className="space-y-12">
+        <div className="space-y-10">
           {product.sections.map((sec) => (
-            <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
-              <h2 className="text-xl font-bold text-[#0B1F3A] md:col-span-5">{sec.heading}</h2>
-              <p className="text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
+            <div key={sec.heading} className="grid items-baseline gap-4 md:grid-cols-12 md:gap-8">
+              <h2 className="text-balance text-xl font-bold leading-snug text-[#0B1F3A] md:col-span-5">
+                {sec.heading}
+              </h2>
+              <p className="text-pretty text-sm leading-relaxed text-[#4F5664] sm:text-base md:col-span-7">
                 {sec.body}
               </p>
             </div>

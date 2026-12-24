@@ -145,8 +145,8 @@ export function LoaThongBaoView({ product }: { product: ProductSpec }) {
                 desc: 'Nhân viên vừa pha chế vừa nghe rõ số tiền khách chuyển mà không cần mở điện thoại kiểm tra từng đơn.',
               },
               {
-                photo: 'photo-real-checkout-coffee' as const,
-                title: 'Quầy thu ngân giờ cao điểm',
+                photo: 'photo-vn-hanoi-bar' as const,
+                title: 'Quầy cà phê Việt Nam giờ cao điểm',
                 desc: 'Khách quét mã ngay trước mặt, loa đọc to chính xác số tiền giúp bàn giao ly nước nhanh hơn.',
               },
               {

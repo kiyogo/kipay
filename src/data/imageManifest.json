@@ -607,5 +607,12 @@
     "fallback": "/images/opt/photo-u-team-meeting-1280w.webp",
     "avifSrcSet": "/images/opt/photo-u-team-meeting-640w.avif 640w, /images/opt/photo-u-team-meeting-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/photo-u-team-meeting-640w.webp 640w, /images/opt/photo-u-team-meeting-1280w.webp 1280w"
+  },
+  "photo-vn-hanoi-bar": {
+    "width": 1400,
+    "height": 1008,
+    "fallback": "/images/opt/photo-vn-hanoi-bar-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-vn-hanoi-bar-640w.avif 640w, /images/opt/photo-vn-hanoi-bar-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-vn-hanoi-bar-640w.webp 640w, /images/opt/photo-vn-hanoi-bar-1280w.webp 1280w"
   }
 }

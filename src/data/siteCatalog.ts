@@ -482,7 +482,7 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     ],
     sections: [
       {
-        heading: 'Một thiết bị cho cả quẹt thẻ và quét mã',
+        heading: 'Dùng chung cho quẹt thẻ và quét mã',
         body: 'Thu ngân chỉ cần nhập số tiền hoặc chọn đơn hàng, máy hiển thị mã VietQR động ngay trên màn hình để khách quét hoặc chạm thẻ trực tiếp.',
       },
       {
@@ -514,11 +514,11 @@ export const PRODUCT_PAGES: ProductSpec[] = [
     ],
     sections: [
       {
-        heading: 'Tạo mã thanh toán đúng bằng số tiền giỏ hàng',
+        heading: 'Mã QR khớp đúng tổng giỏ hàng',
         body: 'Không cần bấm lại số tiền trên máy khác. Thu ngân xác nhận hóa đơn xong là mã VietQR động hiện ngay kèm đúng mã bàn hoặc mã bill.',
       },
       {
-        heading: 'Quản lý song song đơn tại chỗ và đơn mang đi',
+        heading: 'Tách rõ đơn tại chỗ và mang đi',
         body: 'Tách biệt rõ mã giao dịch giữa khách ăn tại bàn, mua mang về và đặt qua mạng giúp quầy pha chế lẫn bếp xử lý đúng thứ tự.',
       },
       {

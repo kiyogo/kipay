@@ -57,8 +57,8 @@ export function KiPayArtisticHero() {
 
               <div className="relative col-start-2 col-span-4 row-start-5 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
-                  id="photo-real-pos-handover"
-                  alt="Thu ngân giao cà phê qua quầy POS cảm ứng"
+                  id="photo-vn-hanoi-bar"
+                  alt="Quầy pha chế cà phê tại Hà Nội"
                   priority
                   sizes="22vw"
                   className="h-full w-full object-cover"
@@ -88,8 +88,8 @@ export function KiPayArtisticHero() {
 
               <div className="relative col-start-10 col-span-3 row-start-3 row-span-2 overflow-hidden rounded-[20px]">
                 <RealPhoto
-                  id="photo-real-checkout-coffee"
-                  alt="Thu ngân mỉm cười bên màn hình POS tại quầy"
+                  id="photo-pos-tap-orange"
+                  alt="Thanh toán chạm thẻ nhanh gọn trên máy POS"
                   priority
                   sizes="18vw"
                   className="h-full w-full object-cover"
@@ -119,10 +119,10 @@ export function KiPayArtisticHero() {
 
       {/* Main Hero Content Container */}
       <div className="relative z-10 mx-auto flex max-w-[1380px] flex-col justify-between px-5 pt-14 pb-10 sm:px-8 sm:pt-20 lg:min-h-[min(calc(100vh-56px),960px)] lg:pt-16 lg:pb-8">
-        <div className="max-w-[540px] lg:my-auto lg:pb-16">
-          <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-[-0.03em] text-[#0B1F3A] sm:text-[42px] lg:text-[42px] xl:text-[48px]">
+        <div className="max-w-[580px] lg:my-auto lg:pb-16">
+          <h1 className="text-[28px] leading-[1.14] font-extrabold tracking-[-0.03em] text-[#0B1F3A] sm:text-[40px] lg:text-[40px] xl:text-[44px]">
             <span className="block">Thanh toán nhanh gọn</span>
-            <span className="mt-2 block text-[#1456C6]">
+            <span className="mt-2 block text-[#1456C6] sm:whitespace-nowrap">
               Tiền về thẳng ngân hàng
             </span>
           </h1>
