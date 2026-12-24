@@ -50,7 +50,7 @@ const DEMO_STORES: DemoStore[] = [
     amount: 490000,
     amountText: '490.000 đ',
     orderId: 'ML_2409',
-    content: 'Áo sơ mi linen trắng · Size M',
+    content: 'Áo sơ mi linen trắng, Size M',
     transferNote: 'KPML2409',
     bankBin: '970407',
     bankShort: 'Techcombank',
@@ -84,7 +84,7 @@ const DEMO_STORES: DemoStore[] = [
     amount: 680000,
     amountText: '680.000 đ',
     orderId: 'BAN12_809',
-    content: 'Hóa đơn bữa tối Bàn 12 · 4 món chính',
+    content: 'Hóa đơn bữa tối Bàn 12, 4 món chính',
     transferNote: 'KPBAN12809',
     bankBin: '970422',
     bankShort: 'MB Bank',
@@ -101,7 +101,7 @@ const DEMO_STORES: DemoStore[] = [
     amount: 1500000,
     amountText: '1.500.000 đ',
     orderId: 'BK_302',
-    content: 'Đặt cọc Phòng hướng biển 2 đêm · P302',
+    content: 'Đặt cọc Phòng hướng biển 2 đêm, P302',
     transferNote: 'KPBK302',
     bankBin: '970418',
     bankShort: 'BIDV',
@@ -422,7 +422,7 @@ export function CheckoutFloatingStage() {
                   </div>
                   <p className="mt-3 text-sm font-bold text-[#0B1F3A]">{store.accountName}</p>
                   <div className="mt-1 flex items-center justify-center gap-2">
-                    <p className="font-mono text-xs text-[#64748B]">{store.bankShort} · {store.accountNumber}</p>
+                    <p className="font-mono text-xs text-[#64748B]">{store.bankShort} {store.accountNumber}</p>
                     <button
                       type="button"
                       onClick={copyAccount}
@@ -468,7 +468,7 @@ export function CheckoutFloatingStage() {
                       4242 •••• •••• 4242
                     </div>
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-[6px] bg-[#F7F9FC] px-4 py-3 font-mono text-sm text-[#0B1F3A]">12 · 28</div>
+                      <div className="rounded-[6px] border border-[#E2E8F0] bg-white px-4 py-3 font-mono text-sm text-[#0B1F3A]">12 / 28</div>
                       <div className="rounded-[6px] bg-[#F7F9FC] px-4 py-3 font-mono text-sm text-[#0B1F3A]">•••</div>
                     </div>
                   </div>
@@ -774,8 +774,8 @@ export function StoreFloatingVisual({
               />
             </div>
           )}
-          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[28px] bg-[#0B1F3A] p-[6px] sm:w-[23%] sm:rounded-[34px] sm:p-[8px]">
-            <div className="overflow-hidden rounded-[22px] bg-white sm:rounded-[26px]">
+          <div className="pointer-events-none absolute top-[6%] right-[4%] z-20 w-[34%] rounded-[26px] bg-[#0B1F3A] p-[4px] sm:w-[23%] sm:rounded-[30px] sm:p-[5px]">
+            <div className="overflow-hidden rounded-[22px] bg-white sm:rounded-[25px]">
               <RealPhoto
                 id="ui-cafe-mobile"
                 alt="Màn hình điện thoại thanh toán Kiyo Coffee"

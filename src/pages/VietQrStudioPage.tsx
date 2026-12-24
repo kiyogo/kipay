@@ -139,10 +139,10 @@ export function VietQrStudioPage() {
                       key={item.code}
                       type="button"
                       onClick={() => handleSelectBank(item)}
-                      className={`flex cursor-pointer items-center justify-center rounded-[6px] px-3 py-2.5 transition-all ${
+                      className={`flex cursor-pointer items-center justify-center rounded-[6px] border bg-white px-3 py-2.5 transition-colors ${
                         active
-                          ? 'bg-white ring-2 ring-[#111318]'
-                          : 'bg-white opacity-75 hover:opacity-100'
+                          ? 'border-[#1456C6]'
+                          : 'border-[#E2E8F0] opacity-80 hover:border-[#1456C6] hover:opacity-100'
                       }`}
                       title={`${item.shortName} (BIN ${item.bin})`}
                     >
@@ -159,7 +159,11 @@ export function VietQrStudioPage() {
                   aria-expanded={bankPickerOpen}
                   aria-haspopup="listbox"
                   onClick={() => setBankPickerOpen((v) => !v)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[6px] bg-[#F7F9FC] px-4 py-3 text-left transition-colors hover:bg-[#EAF2FF]"
+                  className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[6px] border bg-white px-4 py-3 text-left transition-colors ${
+                    bankPickerOpen
+                      ? 'border-[#1456C6]'
+                      : 'border-[#E2E8F0] hover:border-[#1456C6]'
+                  }`}
                 >
                   <div className="flex min-w-0 items-center gap-3">
                     <img
@@ -189,9 +193,9 @@ export function VietQrStudioPage() {
                   <div
                     role="listbox"
                     aria-label="Danh sách 78 ngân hàng Việt Nam"
-                    className="absolute right-0 left-0 z-40 mt-2 overflow-hidden rounded-[6px] bg-white shadow-[0_18px_48px_-12px_rgba(11,31,58,0.22)]"
+                    className="absolute right-0 left-0 z-40 mt-2 overflow-hidden rounded-[6px] border border-[#E2E8F0] bg-white shadow-[0_18px_48px_-12px_rgba(11,31,58,0.16)]"
                   >
-                    <div className="flex items-center gap-2 bg-[#F7F9FC] px-3.5 py-2.5">
+                    <div className="flex items-center gap-2 border-b border-[#E2E8F0] bg-white px-3.5 py-2.5">
                       <Search className="h-4 w-4 shrink-0 text-[#4A5568]" />
                       <input
                         ref={bankSearchInputRef}
@@ -199,21 +203,21 @@ export function VietQrStudioPage() {
                         value={bankSearch}
                         onChange={(e) => setBankSearch(e.target.value)}
                         placeholder="Tìm tên ngân hàng, mã VCB, MB hoặc BIN..."
-                        className="w-full bg-transparent text-sm text-[#0B1F3A] placeholder-[#6B7280] outline-none"
+                        className="w-full bg-white text-sm text-[#0B1F3A] placeholder-[#6B7280] outline-none"
                       />
                       {bankSearch && (
                         <button
                           type="button"
                           onClick={() => setBankSearch('')}
                           aria-label="Xóa tìm kiếm"
-                          className="cursor-pointer rounded-[6px] p-1 text-[#4A5568] hover:bg-white hover:text-[#0B1F3A]"
+                          className="cursor-pointer rounded-[6px] p-1 text-[#4A5568] hover:text-[#0B1F3A]"
                         >
                           <X className="h-3.5 w-3.5" />
                         </button>
                       )}
                     </div>
 
-                    <div className="max-h-72 overflow-y-auto p-1.5">
+                    <div className="max-h-72 overflow-y-auto bg-white p-1.5">
                       {filteredBanks.length === 0 ? (
                         <p className="px-3 py-6 text-center text-xs text-[#6B7280]">
                           Không tìm thấy ngân hàng phù hợp
@@ -228,10 +232,10 @@ export function VietQrStudioPage() {
                               role="option"
                               aria-selected={selected}
                               onClick={() => handleSelectBank(b)}
-                              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left transition-colors ${
+                              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[6px] border bg-white px-3 py-2.5 text-left transition-colors ${
                                 selected
-                                  ? 'bg-[#EAF2FF] text-[#1456C6]'
-                                  : 'bg-white text-[#0B1F3A] hover:bg-[#F7F9FC]'
+                                  ? 'border-[#1456C6] text-[#1456C6]'
+                                  : 'border-transparent text-[#0B1F3A] hover:border-[#E2E8F0]'
                               }`}
                             >
                               <div className="flex min-w-0 items-center gap-3">
@@ -279,10 +283,10 @@ export function VietQrStudioPage() {
                     key={key}
                     type="button"
                     onClick={() => setTemplate(key)}
-                    className={`cursor-pointer rounded-[6px] px-4 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-[6px] border bg-white px-4 py-1.5 text-xs font-semibold transition-colors ${
                       template === key
-                        ? 'bg-[#111318] text-white'
-                        : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
+                        ? 'border-[#1456C6] text-[#1456C6]'
+                        : 'border-[#E2E8F0] text-[#373E4C] hover:border-[#1456C6]'
                     }`}
                   >
                     {label}
@@ -299,10 +303,10 @@ export function VietQrStudioPage() {
                     key={val}
                     type="button"
                     onClick={() => setAmount(val)}
-                    className={`cursor-pointer rounded-[6px] px-3 py-1.5 text-center font-mono text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-[6px] border bg-white px-3 py-1.5 text-center font-mono text-xs font-semibold transition-colors ${
                       amount === val
-                        ? 'bg-[#111318] text-white'
-                        : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
+                        ? 'border-[#1456C6] text-[#1456C6]'
+                        : 'border-[#E2E8F0] text-[#373E4C] hover:border-[#1456C6]'
                     }`}
                   >
                     {formatVnd(val)}
@@ -321,7 +325,7 @@ export function VietQrStudioPage() {
                   type="text"
                   value={accountNo}
                   onChange={(e) => setAccountNo(e.target.value)}
-                  className="mt-1.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-2.5 font-mono text-sm text-[#111318] outline-none"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#E2E8F0] bg-white px-4 py-2.5 font-mono text-sm text-[#111318] outline-none transition-colors focus:border-[#1456C6]"
                 />
               </div>
               <div>
@@ -333,7 +337,7 @@ export function VietQrStudioPage() {
                   type="text"
                   value={accountName}
                   onChange={(e) => setAccountName(e.target.value)}
-                  className="mt-1.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-2.5 text-sm text-[#111318] outline-none"
+                  className="mt-1.5 w-full rounded-[6px] border border-[#E2E8F0] bg-white px-4 py-2.5 text-sm text-[#111318] outline-none transition-colors focus:border-[#1456C6]"
                 />
               </div>
             </div>
@@ -348,7 +352,7 @@ export function VietQrStudioPage() {
                 maxLength={40}
                 value={addInfo}
                 onChange={(e) => setAddInfo(e.target.value)}
-                className="mt-1.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-2.5 font-mono text-sm text-[#111318] outline-none"
+                className="mt-1.5 w-full rounded-[6px] border border-[#E2E8F0] bg-white px-4 py-2.5 font-mono text-sm text-[#111318] outline-none transition-colors focus:border-[#1456C6]"
               />
             </div>
 
@@ -367,7 +371,7 @@ export function VietQrStudioPage() {
           <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono text-xs text-[#4F5664]">
-                {bank.shortName} · BIN {bank.bin}
+                {bank.shortName} BIN {bank.bin}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {BACKDROPS.map((item) => (
@@ -375,10 +379,10 @@ export function VietQrStudioPage() {
                     key={item.key}
                     type="button"
                     onClick={() => setBackdrop(item.key)}
-                    className={`cursor-pointer rounded-[6px] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`cursor-pointer rounded-[6px] border bg-white px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                       backdrop === item.key
-                        ? 'bg-[#111318] text-white'
-                        : 'bg-[#F6F4EF] text-[#373E4C] hover:bg-[#EDE9E0]'
+                        ? 'border-[#1456C6] text-[#1456C6]'
+                        : 'border-[#E2E8F0] text-[#373E4C] hover:border-[#1456C6]'
                     }`}
                   >
                     {item.label}
@@ -389,7 +393,7 @@ export function VietQrStudioPage() {
 
             <div
               className={`relative flex min-h-[460px] items-center justify-center overflow-hidden rounded-[6px] p-6 sm:min-h-[560px] sm:p-12 ${
-                activeStage.photo ? '' : 'bg-[#F6F4EF]'
+                activeStage.photo ? '' : 'border border-[#E2E8F0] bg-white'
               }`}
             >
               {activeStage.photo && (

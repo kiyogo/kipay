@@ -110,7 +110,7 @@ export function BrandIdentityPage() {
               <div>
                 <p className="font-mono text-xs text-[#E8432E]">JetBrains Mono</p>
                 <p className="mt-1 font-mono text-xl font-semibold text-[#111318]">
-                  BIN 970436 · BFTVVNVX
+                  BIN 970436, BFTVVNVX
                 </p>
                 <p className="mt-1 text-xs text-[#4F5664]">
                   Dùng riêng cho mã BIN, mã SWIFT, chỉ mục và đoạn mã kỹ thuật.

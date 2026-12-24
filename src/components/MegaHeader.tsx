@@ -346,7 +346,7 @@ export function MegaHeader() {
             <div className="col-span-4">
               <Link
                 to={currentMega.spotlight.to}
-                className="group block overflow-hidden rounded-[6px] bg-[#F7F9FC]"
+                className="group block overflow-hidden rounded-[6px] bg-white"
               >
                 <div className="overflow-hidden">
                   <RealPhoto

@@ -156,7 +156,7 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
           Quay lại Tài liệu kỹ thuật
         </Link>
 
-        <p className="mt-6 font-mono text-xs text-[#E8432E]">RFC 2104 · HMAC-SHA256</p>
+        <p className="mt-6 font-mono text-xs text-[#E8432E]">RFC 2104, HMAC-SHA256</p>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-[#111318] sm:text-4xl">
           Kiểm tra chữ ký Webhook an toàn trên máy chủ.
         </h1>

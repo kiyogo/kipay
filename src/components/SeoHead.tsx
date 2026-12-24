@@ -58,14 +58,16 @@ export function SeoHead({ title, description, path, breadcrumbs, faqItems, noind
     upsertMeta('property', 'og:description', description);
     upsertMeta('property', 'og:type', 'website');
     upsertMeta('property', 'og:url', canonicalUrl);
-    upsertMeta('property', 'og:image', `${ORIGIN}/og-kipay.jpg`);
+    upsertMeta('property', 'og:image', `${ORIGIN}/og-kipay-v2.jpg`);
+    upsertMeta('property', 'og:image:secure_url', `${ORIGIN}/og-kipay-v2.jpg`);
+    upsertMeta('property', 'og:image:type', 'image/jpeg');
     upsertMeta('property', 'og:image:width', '1200');
     upsertMeta('property', 'og:image:height', '630');
     upsertMeta('property', 'og:image:alt', fullTitle);
     upsertMeta('name', 'twitter:card', 'summary_large_image');
     upsertMeta('name', 'twitter:title', fullTitle);
     upsertMeta('name', 'twitter:description', description);
-    upsertMeta('name', 'twitter:image', `${ORIGIN}/og-kipay.jpg`);
+    upsertMeta('name', 'twitter:image', `${ORIGIN}/og-kipay-v2.jpg`);
 
     upsertLink('canonical', canonicalUrl);
     upsertLink('alternate', canonicalUrl, { hreflang: 'vi-VN' });

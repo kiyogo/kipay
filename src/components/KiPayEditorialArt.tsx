@@ -200,7 +200,7 @@ export function KiPayArtisticHero() {
               <p className="text-[17px] font-bold text-[#3A271D] transition-colors group-hover:text-[#C84B11]">
                 Thu tiền tại quầy
               </p>
-              <p className="mt-1 font-mono text-[11px] text-[#7A523B]">Quán cà phê · Nhà hàng · Bán lẻ</p>
+              <p className="mt-1 font-mono text-[11px] text-[#7A523B]">Quán cà phê, Nhà hàng, Bán lẻ</p>
             </div>
           </Link>
 
@@ -222,7 +222,7 @@ export function KiPayArtisticHero() {
               <p className="text-[17px] font-bold text-[#0B1F3A] transition-colors group-hover:text-[#1456C6]">
                 Bán hàng trực tuyến
               </p>
-              <p className="mt-1 font-mono text-[11px] text-[#45618A]">WooCommerce · Shopify · API</p>
+              <p className="mt-1 font-mono text-[11px] text-[#45618A]">WooCommerce, Shopify, API</p>
             </div>
           </Link>
 
@@ -244,7 +244,7 @@ export function KiPayArtisticHero() {
               <p className="text-[17px] font-bold text-[#3A271D] transition-colors group-hover:text-[#1456C6]">
                 78 ngân hàng Việt Nam
               </p>
-              <p className="mt-1 font-mono text-[11px] text-[#6E5644]">Tra cứu mã BIN · SWIFT · Logo</p>
+              <p className="mt-1 font-mono text-[11px] text-[#6E5644]">Tra cứu mã BIN, SWIFT, Logo</p>
             </div>
           </Link>
 
@@ -335,8 +335,8 @@ export function KiPayQrGatewayFeature() {
                 </div>
               )}
 
-              <div className="w-[262px] shrink-0 rounded-[40px] bg-[#0B1F3A] p-[10px] sm:w-[278px]">
-                <div className="overflow-hidden rounded-[30px] bg-white">
+              <div className="w-[262px] shrink-0 rounded-[36px] bg-[#0B1F3A] p-[5px] sm:w-[278px]">
+                <div className="overflow-hidden rounded-[31px] bg-white">
                   <RealPhoto
                     id="ui-cafe-mobile"
                     alt="Màn hình điện thoại thanh toán VietQR Kiyo Coffee"
@@ -362,7 +362,7 @@ export function KiPayDashboardFeature() {
       <div className="mx-auto max-w-[1380px] px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="relative order-2 lg:order-1 lg:col-span-7">
-            <div className="relative z-10 overflow-hidden rounded-[24px] bg-[#0B1F3A] p-2 sm:p-2.5">
+            <div className="relative z-10 overflow-hidden rounded-[20px] bg-[#0B1F3A] p-[4px]">
               <div className="overflow-hidden rounded-[16px] bg-white">
                 <RealPhoto
                   id="ui-dashboard"

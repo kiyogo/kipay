@@ -44,7 +44,7 @@ export function KnowledgeHubPage() {
           </div>
           <div className="lg:col-span-5">
             <span className="font-mono text-xs text-[#E8432E]">
-              {lead.category} · {lead.readTime}
+              {lead.category}, {lead.readTime}
             </span>
             <h2 className="mt-3 text-2xl font-extrabold text-[#111318] group-hover:text-[#E8432E] sm:text-3xl">
               {lead.title}
@@ -71,7 +71,7 @@ export function KnowledgeHubPage() {
                 />
               </div>
               <p className="mt-4 font-mono text-xs text-[#6E7583]">
-                {article.category} · {article.readTime}
+                {article.category}, {article.readTime}
               </p>
               <h3 className="mt-2 text-lg font-bold text-[#111318] group-hover:text-[#E8432E]">
                 {article.title}
@@ -116,7 +116,7 @@ export function KnowledgeArticlePage() {
         </Link>
 
         <p className="mt-8 font-mono text-xs text-[#E8432E]">
-          {article.category} · {article.readTime}
+          {article.category}, {article.readTime}
         </p>
         <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#111318] sm:text-5xl lg:leading-[1.1]">
           {article.title}

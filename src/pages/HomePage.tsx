@@ -482,7 +482,7 @@ export function HomePage() {
               {QUICK_FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
-                  <div key={item.q} className="rounded-[16px] bg-[#F7F9FC] px-6 py-5">
+                  <div key={item.q} className="rounded-[6px] border border-[#E2E8F0] bg-white px-6 py-5">
                     <button
                       type="button"
                       aria-expanded={isOpen}
