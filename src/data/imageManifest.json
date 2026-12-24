@@ -523,5 +523,26 @@
     "fallback": "/images/opt/photo-vn-cafe-soundbox-1280w.webp",
     "avifSrcSet": "/images/opt/photo-vn-cafe-soundbox-640w.avif 640w, /images/opt/photo-vn-cafe-soundbox-1280w.avif 1280w",
     "webpSrcSet": "/images/opt/photo-vn-cafe-soundbox-640w.webp 640w, /images/opt/photo-vn-cafe-soundbox-1280w.webp 1280w"
+  },
+  "photo-real-checkout-coffee": {
+    "width": 1400,
+    "height": 1051,
+    "fallback": "/images/opt/photo-real-checkout-coffee-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-real-checkout-coffee-640w.avif 640w, /images/opt/photo-real-checkout-coffee-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-real-checkout-coffee-640w.webp 640w, /images/opt/photo-real-checkout-coffee-1280w.webp 1280w"
+  },
+  "photo-real-pos-handover": {
+    "width": 1400,
+    "height": 1050,
+    "fallback": "/images/opt/photo-real-pos-handover-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-real-pos-handover-640w.avif 640w, /images/opt/photo-real-pos-handover-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-real-pos-handover-640w.webp 640w, /images/opt/photo-real-pos-handover-1280w.webp 1280w"
+  },
+  "photo-real-vn-barista": {
+    "width": 1400,
+    "height": 788,
+    "fallback": "/images/opt/photo-real-vn-barista-1280w.webp",
+    "avifSrcSet": "/images/opt/photo-real-vn-barista-640w.avif 640w, /images/opt/photo-real-vn-barista-1280w.avif 1280w",
+    "webpSrcSet": "/images/opt/photo-real-vn-barista-640w.webp 640w, /images/opt/photo-real-vn-barista-1280w.webp 1280w"
   }
 }

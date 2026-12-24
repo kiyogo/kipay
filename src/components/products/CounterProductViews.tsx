@@ -46,29 +46,17 @@ export function LoaThongBaoView({ product }: { product: ProductSpec }) {
             {product.lead}
           </p>
 
-          <div className="relative mx-auto mt-10 flex max-w-[560px] items-center justify-center py-6">
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute h-[290px] w-[290px] rounded-full border transition-all duration-700 sm:h-[370px] sm:w-[370px] ${
-                playing ? 'scale-125 border-[#F26522]/45 opacity-100' : 'scale-100 border-[#1456C6]/15 opacity-70'
-              }`}
-            />
-            <span
-              aria-hidden="true"
-              className={`pointer-events-none absolute h-[360px] w-[360px] rounded-full border transition-all duration-1000 sm:h-[460px] sm:w-[460px] ${
-                playing ? 'scale-125 border-[#1456C6]/30 opacity-100' : 'scale-100 border-[#1456C6]/10 opacity-50'
-              }`}
-            />
+          <div className="mx-auto mt-10 flex max-w-[520px] items-center justify-center py-2">
             <RealPhoto
               id="studio-qr-soundbox"
               alt="Loa thông báo tích hợp mã QR KiPay trên nền trắng"
               priority
               sizes="(max-width: 768px) 90vw, 500px"
-              className="pointer-events-none relative z-10 mx-auto block w-full max-w-[460px] select-none object-contain mix-blend-multiply"
+              className="pointer-events-none mx-auto block w-full max-w-[440px] select-none object-contain mix-blend-multiply"
             />
           </div>
 
-          {/* Native Vietnamese MP3 Voice Trigger — Zero Status Badge */}
+          {/* Native Vietnamese MP3 Voice Trigger — Clean Single Border, Zero Double Ring */}
           <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2.5">
             {SOUND_CLIPS.map((clip) => {
               const active = selected === clip.amount;
@@ -77,9 +65,11 @@ export function LoaThongBaoView({ product }: { product: ProductSpec }) {
                   key={clip.amount}
                   type="button"
                   onClick={() => playVietnameseVoice(clip.amount, clip.src)}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border bg-white px-4 py-2.5 text-sm font-semibold transition-colors ${
+                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[6px] border bg-white px-4 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-0 ${
                     active
-                      ? 'border-[#1456C6] text-[#1456C6]'
+                      ? playing
+                        ? 'border-[#F26522] text-[#F26522]'
+                        : 'border-[#1456C6] text-[#1456C6]'
                       : 'border-[#E2E8F0] text-[#0B1F3A] hover:border-[#1456C6]'
                   }`}
                 >
@@ -139,6 +129,43 @@ export function LoaThongBaoView({ product }: { product: ProductSpec }) {
               sizes="(max-width: 1024px) 100vw, 48vw"
               className="pointer-events-none block aspect-[16/10] w-full select-none rounded-[6px] object-cover"
             />
+          </div>
+        </div>
+
+        {/* Real People Using QR Soundbox Across Real Shops */}
+        <div className="mt-20">
+          <h2 className="text-2xl font-extrabold tracking-tight text-[#0B1F3A] sm:text-3xl">
+            Dùng thực tế tại quán cà phê, tiệm trà và cửa hàng
+          </h2>
+          <div className="mt-8 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                photo: 'photo-real-vn-barista' as const,
+                title: 'Quầy trà sữa và đồ uống mang đi',
+                desc: 'Nhân viên vừa pha chế vừa nghe rõ số tiền khách chuyển mà không cần mở điện thoại kiểm tra từng đơn.',
+              },
+              {
+                photo: 'photo-real-checkout-coffee' as const,
+                title: 'Quầy thu ngân giờ cao điểm',
+                desc: 'Khách quét mã ngay trước mặt, loa đọc to chính xác số tiền giúp bàn giao ly nước nhanh hơn.',
+              },
+              {
+                photo: 'photo-barista-pour' as const,
+                title: 'Quán cà phê ít nhân sự',
+                desc: 'Chỉ một người vừa đứng máy pha vừa phục vụ vẫn kiểm soát đủ từng khoản thanh toán vào tài khoản.',
+              },
+            ].map((scene) => (
+              <div key={scene.title}>
+                <RealPhoto
+                  id={scene.photo}
+                  alt={scene.title}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
+                  className="pointer-events-none block aspect-[4/3] w-full select-none rounded-[6px] object-cover"
+                />
+                <h3 className="mt-4 text-lg font-bold text-[#0B1F3A]">{scene.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#4F5664]">{scene.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -231,19 +258,23 @@ export function MayPosView({ product }: { product: ProductSpec }) {
               </div>
             ))}
           </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-2">
-            <RealPhoto
-              id="photo-vn-cafe-soundbox"
-              alt="Quầy cà phê Việt Nam sử dụng thiết bị thanh toán KiPay"
-              sizes="(max-width: 640px) 100vw, 50vw"
-              className="pointer-events-none aspect-[4/3] w-full select-none rounded-[6px] object-cover"
-            />
-            <RealPhoto
-              id="photo-saigon-cafe"
-              alt="Không gian quán cà phê Việt Nam"
-              sizes="(max-width: 640px) 100vw, 50vw"
-              className="pointer-events-none aspect-[4/3] w-full select-none rounded-[6px] object-cover"
-            />
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { photo: 'photo-vn-cafe-soundbox' as const, title: 'Quét mã tại quầy Việt Nam' },
+              { photo: 'photo-real-pos-handover' as const, title: 'Thu ngân chốt đơn trực tiếp' },
+              { photo: 'photo-real-checkout-coffee' as const, title: 'Màn hình hiển thị rõ tổng tiền' },
+              { photo: 'photo-saigon-cafe' as const, title: 'Vận hành buổi tối tại Sài Gòn' },
+            ].map((item) => (
+              <div key={item.title}>
+                <RealPhoto
+                  id={item.photo}
+                  alt={item.title}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 24vw"
+                  className="pointer-events-none aspect-[4/3] w-full select-none rounded-[6px] object-cover"
+                />
+                <p className="mt-3 text-sm font-semibold text-white">{item.title}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

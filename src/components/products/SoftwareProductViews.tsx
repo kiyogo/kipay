@@ -115,6 +115,37 @@ export function PhanMemPosView({ product }: { product: ProductSpec }) {
           </div>
         </div>
 
+        <div className="mt-20 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            {
+              photo: 'photo-real-pos-handover' as const,
+              title: 'Gọi món và trao đồ liền mạch',
+              desc: 'Nhân viên bấm món nhanh trên màn hình cảm ứng, khách nhận ly và quét mã ngay tại quầy.',
+            },
+            {
+              photo: 'photo-real-checkout-coffee' as const,
+              title: 'Màn hình phụ quay về phía khách',
+              desc: 'Hiển thị rõ từng món, tổng hóa đơn và mã VietQR động để khách kiểm tra trước khi chuyển.',
+            },
+            {
+              photo: 'photo-real-vn-barista' as const,
+              title: 'Gọn đẹp cho quán trà và cà phê',
+              desc: 'Bố trí vừa vặn trên quầy gỗ hẹp, giữ không gian pha chế thoáng và dễ thao tác.',
+            },
+          ].map((scene) => (
+            <div key={scene.title}>
+              <RealPhoto
+                id={scene.photo}
+                alt={scene.title}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 31vw"
+                className="pointer-events-none block aspect-[4/3] w-full select-none rounded-[6px] object-cover"
+              />
+              <h3 className="mt-4 text-lg font-bold text-[#0B1F3A]">{scene.title}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-[#4F5664]">{scene.desc}</p>
+            </div>
+          ))}
+        </div>
+
         <div className="mt-20 space-y-12">
           {product.sections.map((sec) => (
             <div key={sec.heading} className="grid gap-4 md:grid-cols-12">
