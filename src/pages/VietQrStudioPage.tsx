@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Check, Copy } from 'lucide-react';
+import { Check, ChevronDown, Copy, Search, X } from 'lucide-react';
 import { RealPhoto, type PhotoId } from '../components/RealPhoto';
 import { SeoHead } from '../components/SeoHead';
 import { FEATURED_BANKS, REAL_BANKS, type RealBank } from '../data/realEcosystem';
@@ -42,6 +42,41 @@ export function VietQrStudioPage() {
   const [template, setTemplate] = useState<QrTemplate>('compact2');
   const [backdrop, setBackdrop] = useState<StageBackdrop>('cafe');
   const [copied, setCopied] = useState(false);
+  const [bankPickerOpen, setBankPickerOpen] = useState(false);
+  const [bankSearch, setBankSearch] = useState('');
+  const bankPickerRef = useRef<HTMLDivElement>(null);
+  const bankSearchInputRef = useRef<HTMLInputElement>(null);
+
+  const filteredBanks = useMemo(() => {
+    const q = bankSearch.trim().toLowerCase();
+    if (!q) return REAL_BANKS;
+    return REAL_BANKS.filter(
+      (b) =>
+        b.shortName.toLowerCase().includes(q) ||
+        b.name.toLowerCase().includes(q) ||
+        b.code.toLowerCase().includes(q) ||
+        b.bin.includes(q),
+    );
+  }, [bankSearch]);
+
+  useEffect(() => {
+    if (!bankPickerOpen) return;
+    window.setTimeout(() => bankSearchInputRef.current?.focus(), 40);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setBankPickerOpen(false);
+    };
+    const onOutside = (e: MouseEvent) => {
+      if (bankPickerRef.current && !bankPickerRef.current.contains(e.target as Node)) {
+        setBankPickerOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onOutside);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onOutside);
+    };
+  }, [bankPickerOpen]);
 
   useEffect(() => {
     if (!initialCode) return;
@@ -51,6 +86,8 @@ export function VietQrStudioPage() {
 
   const handleSelectBank = (next: RealBank) => {
     setBank(next);
+    setBankPickerOpen(false);
+    setBankSearch('');
     setSearchParams({ bank: next.code }, { replace: true });
   };
 
@@ -115,24 +152,116 @@ export function VietQrStudioPage() {
                 })}
               </div>
 
-              <label htmlFor="bank-select" className="sr-only">
-                Chọn từ danh sách 78 ngân hàng
-              </label>
-              <select
-                id="bank-select"
-                value={bank.code}
-                onChange={(e) => {
-                  const found = REAL_BANKS.find((b) => b.code === e.target.value);
-                  if (found) handleSelectBank(found);
-                }}
-                className="mt-3.5 w-full rounded-[6px] bg-[#F6F4EF] px-4 py-3 text-sm font-medium text-[#111318] outline-none"
-              >
-                {REAL_BANKS.map((b) => (
-                  <option key={`${b.code}-${b.bin}`} value={b.code}>
-                    {b.shortName} ({b.code}) — BIN {b.bin}
-                  </option>
-                ))}
-              </select>
+              {/* Custom Searchable Bank Picker with Official Transparent Logos */}
+              <div ref={bankPickerRef} className="relative mt-3.5">
+                <button
+                  type="button"
+                  aria-expanded={bankPickerOpen}
+                  aria-haspopup="listbox"
+                  onClick={() => setBankPickerOpen((v) => !v)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[6px] bg-[#F7F9FC] px-4 py-3 text-left transition-colors hover:bg-[#EAF2FF]"
+                >
+                  <div className="flex min-w-0 items-center gap-3">
+                    <img
+                      src={bank.logoPath}
+                      alt={bank.shortName}
+                      width={56}
+                      height={22}
+                      className="h-5 w-14 shrink-0 object-contain object-left"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-semibold text-[#0B1F3A]">
+                        {bank.shortName}
+                        <span className="ml-2 font-mono text-xs font-medium text-[#1456C6]">
+                          BIN {bank.bin}
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-[#4A5568] transition-transform duration-300 ${
+                      bankPickerOpen ? 'rotate-180 text-[#1456C6]' : ''
+                    }`}
+                  />
+                </button>
+
+                {bankPickerOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Danh sách 78 ngân hàng Việt Nam"
+                    className="absolute right-0 left-0 z-40 mt-2 overflow-hidden rounded-[6px] bg-white shadow-[0_18px_48px_-12px_rgba(11,31,58,0.22)]"
+                  >
+                    <div className="flex items-center gap-2 bg-[#F7F9FC] px-3.5 py-2.5">
+                      <Search className="h-4 w-4 shrink-0 text-[#4A5568]" />
+                      <input
+                        ref={bankSearchInputRef}
+                        type="text"
+                        value={bankSearch}
+                        onChange={(e) => setBankSearch(e.target.value)}
+                        placeholder="Tìm tên ngân hàng, mã VCB, MB hoặc BIN..."
+                        className="w-full bg-transparent text-sm text-[#0B1F3A] placeholder-[#6B7280] outline-none"
+                      />
+                      {bankSearch && (
+                        <button
+                          type="button"
+                          onClick={() => setBankSearch('')}
+                          aria-label="Xóa tìm kiếm"
+                          className="cursor-pointer rounded-[6px] p-1 text-[#4A5568] hover:bg-white hover:text-[#0B1F3A]"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="max-h-72 overflow-y-auto p-1.5">
+                      {filteredBanks.length === 0 ? (
+                        <p className="px-3 py-6 text-center text-xs text-[#6B7280]">
+                          Không tìm thấy ngân hàng phù hợp
+                        </p>
+                      ) : (
+                        filteredBanks.map((b) => {
+                          const selected = b.code === bank.code && b.bin === bank.bin;
+                          return (
+                            <button
+                              key={`${b.code}-${b.bin}`}
+                              type="button"
+                              role="option"
+                              aria-selected={selected}
+                              onClick={() => handleSelectBank(b)}
+                              className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-[6px] px-3 py-2.5 text-left transition-colors ${
+                                selected
+                                  ? 'bg-[#EAF2FF] text-[#1456C6]'
+                                  : 'bg-white text-[#0B1F3A] hover:bg-[#F7F9FC]'
+                              }`}
+                            >
+                              <div className="flex min-w-0 items-center gap-3">
+                                <img
+                                  src={b.logoPath}
+                                  alt={b.shortName}
+                                  width={52}
+                                  height={20}
+                                  loading="lazy"
+                                  className="h-5 w-13 shrink-0 object-contain object-left"
+                                />
+                                <div className="min-w-0">
+                                  <p className="truncate text-sm font-semibold">{b.shortName}</p>
+                                  <p className="truncate text-[11px] text-[#5C6675]">{b.name}</p>
+                                </div>
+                              </div>
+                              <div className="flex shrink-0 items-center gap-2">
+                                <span className="font-mono text-[11px] font-medium text-[#5C6675]">
+                                  {b.bin}
+                                </span>
+                                {selected && <Check className="h-4 w-4 text-[#1456C6]" />}
+                              </div>
+                            </button>
+                          );
+                        })
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
 
             <div className="mt-6">

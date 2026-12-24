@@ -207,12 +207,12 @@ export function MegaHeader() {
     <header
       ref={headerRef}
       onMouseLeave={scheduleClose}
-      className={`sticky top-0 z-50 transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`sticky top-0 z-50 bg-white transition-shadow duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         menuOpen
-          ? 'bg-white shadow-none'
+          ? 'shadow-none'
           : scrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
-            : 'bg-white shadow-none'
+            ? 'shadow-[0_10px_28px_-6px_rgba(0,0,0,0.14)]'
+            : 'shadow-none'
       }`}
     >
       {/* WCAG 2.2 AA skip link */}

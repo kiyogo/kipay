@@ -140,7 +140,7 @@ export function IndustryDetailPage() {
       )}
 
       {spec.layout === 'asymmetric-pair' && (
-        <section className="bg-[#F5EFE7] pt-10 pb-20 lg:pt-16 lg:pb-24">
+        <section className="bg-white pt-10 pb-20 lg:pt-16 lg:pb-24">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
             <Link
               to="/giai-phap"

@@ -161,14 +161,14 @@ export function HomePage() {
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <Link
                   to="/san-pham/qr-tai-quay"
-                  className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                  className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
                 >
                   Thanh toán tại quầy
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   to="/san-pham/qr-truc-tuyen"
-                  className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
+                  className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
                 >
                   Bán hàng trực tuyến
                 </Link>
@@ -345,7 +345,7 @@ export function HomePage() {
                       key={amt}
                       type="button"
                       onClick={() => setSelectedAmount(amt)}
-                      className={`kipay-btn-soft cursor-pointer rounded-full px-4 py-1.5 font-mono text-xs font-semibold ${
+                      className={`kipay-btn-soft cursor-pointer rounded-[6px] px-4 py-1.5 font-mono text-xs font-semibold ${
                         active
                           ? 'bg-[#0B1F3A] text-white'
                           : 'bg-[#F4EAE0] text-[#3A271D] hover:bg-[#E7D7C4]'
@@ -373,13 +373,13 @@ export function HomePage() {
                   <p className="text-2xl font-bold text-[#0B1F3A]">{currentBank.shortName}</p>
                   <p className="mt-1 max-w-xs text-xs text-[#5C6675]">{currentBank.name}</p>
                   <div className="mt-2.5 flex flex-wrap items-center gap-2 font-mono text-xs">
-                    <span className="rounded-full bg-[#EAF2FF] px-3 py-1 font-semibold text-[#1456C6]">
+                    <span className="rounded-[6px] bg-[#EAF2FF] px-3 py-1 font-semibold text-[#1456C6]">
                       {selectedAmount.toLocaleString('vi-VN')} đ
                     </span>
                     <button
                       type="button"
                       onClick={copyBin}
-                      className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-[#F4EAE0] px-3 py-1 font-semibold text-[#3A271D] transition-colors hover:bg-[#E7D7C4]"
+                      className="inline-flex cursor-pointer items-center gap-1 rounded-[6px] bg-[#F4EAE0] px-3 py-1 font-semibold text-[#3A271D] transition-colors hover:bg-[#E7D7C4]"
                     >
                       {copiedBin ? <Check className="h-3 w-3 text-[#0A6847]" /> : <Copy className="h-3 w-3" />}
                       BIN {currentBank.bin}
@@ -388,7 +388,7 @@ export function HomePage() {
                   <div className="mt-5">
                     <Link
                       to={`/vietqr?bank=${currentBank.code}&amount=${selectedAmount}`}
-                      className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                      className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
                     >
                       Tùy chỉnh mã của bạn
                       <ArrowRight className="h-4 w-4" />
@@ -423,14 +423,14 @@ export function HomePage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 to="/tai-lieu"
-                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
               >
                 Xem hướng dẫn kết nối
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/tich-hop"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white/10 px-5 py-3 text-sm font-semibold text-white hover:bg-white/22"
               >
                 Nền tảng hỗ trợ
               </Link>
@@ -534,14 +534,14 @@ export function HomePage() {
             <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/vietqr"
-                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-[6px] px-7 py-3.5 text-sm font-semibold"
               >
                 Mở trang tạo mã QR
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/ngan-hang"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-white px-6 py-3.5 text-sm font-semibold text-[#0B1F3A] hover:bg-[#EAF2FF] hover:text-[#1456C6]"
               >
                 Xem 78 ngân hàng
               </Link>

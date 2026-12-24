@@ -308,14 +308,14 @@ export function KiPayQrGatewayFeature() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/san-pham/qr-tai-quay"
-                className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                className="kipay-btn kipay-btn-blue inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
               >
                 Tìm hiểu thêm
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/vietqr"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FF] px-5 py-3 text-sm font-semibold text-[#1456C6] hover:bg-[#D5E6FF]"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-[#EAF2FF] px-5 py-3 text-sm font-semibold text-[#1456C6] hover:bg-[#D5E6FF]"
               >
                 Thử tạo mã QR
               </Link>
@@ -403,14 +403,14 @@ export function KiPayDashboardFeature() {
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
               <Link
                 to="/cach-hoat-dong"
-                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold"
+                className="kipay-btn kipay-btn-orange inline-flex items-center gap-2 rounded-[6px] px-6 py-3 text-sm font-semibold"
               >
                 Xem cách hoạt động
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 to="/san-pham/quan-ly-dong-tien"
-                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-full bg-[#FFF0E6] px-5 py-3 text-sm font-semibold text-[#C84B11] hover:bg-[#FFE0CA]"
+                className="kipay-btn-soft inline-flex items-center gap-1.5 rounded-[6px] bg-[#FFF0E6] px-5 py-3 text-sm font-semibold text-[#C84B11] hover:bg-[#FFE0CA]"
               >
                 Tổ chức mã giao dịch
               </Link>
