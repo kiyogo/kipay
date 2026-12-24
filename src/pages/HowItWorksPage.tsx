@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
 import { RealPhoto } from '../components/RealPhoto';
+import { DEMO_PLAYLISTS, DemoVideoSection } from '../components/DemoVideoPlayer';
 
 const FLOW_STAGES = [
   {
@@ -95,6 +96,8 @@ export function HowItWorksPage() {
           </div>
         ))}
       </section>
+
+      <DemoVideoSection videos={DEMO_PLAYLISTS.howItWorks} />
 
       {/* Direct Action */}
       <section className="mx-auto mt-20 max-w-5xl px-5 text-center sm:px-8">

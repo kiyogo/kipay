@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
-import { DEMO_VIDEOS, DemoVideoCard } from '../components/DemoVideoPlayer';
+import { DEMO_PLAYLISTS, DemoVideoCard } from '../components/DemoVideoPlayer';
 
 type LangKey = 'node' | 'php' | 'python' | 'go';
 
@@ -255,7 +255,7 @@ export function DocsPage() {
             </section>
 
             <section id="spec-videos">
-              <DemoVideoCard video={DEMO_VIDEOS.apiBanks} />
+              <DemoVideoCard videos={DEMO_PLAYLISTS.docs} />
             </section>
           </div>
         </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy, ExternalLink } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { DEMO_PLAYLISTS, DemoVideoSection } from '../components/DemoVideoPlayer';
 import { FEATURED_BANKS, REAL_BANKS_META } from '../data/realEcosystem';
 
 export function BinReferencePage() {
@@ -96,6 +97,8 @@ export function BinReferencePage() {
           </table>
         </div>
       </div>
+
+      <DemoVideoSection videos={DEMO_PLAYLISTS.binRef} />
     </div>
   );
 }
@@ -192,6 +195,8 @@ app.post('/webhooks/payment', express.raw({ type: 'application/json' }), (req, r
           </div>
         </div>
       </div>
+
+      <DemoVideoSection videos={DEMO_PLAYLISTS.webhookGuide} />
     </div>
   );
 }

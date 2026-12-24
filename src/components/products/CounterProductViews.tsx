@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Volume2 } from 'lucide-react';
 import { RealPhoto } from '../RealPhoto';
+import { DEMO_PLAYLISTS, DemoVideoSection } from '../DemoVideoPlayer';
 import type { ProductSpec } from '../../data/siteCatalog';
 
 const SOUND_CLIPS = [
@@ -91,6 +92,8 @@ export function LoaThongBaoView({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoSection videos={DEMO_PLAYLISTS.soundbox} />
 
       {/* Rich Vietnamese QR Soundbox Showcase — All Shown Directly */}
       <section className="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-16">
@@ -225,6 +228,8 @@ export function MayPosView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
+      <DemoVideoSection videos={DEMO_PLAYLISTS.mayPos} />
+
       {/* ALL 3 Hardware Capabilities Shown Directly — Zero Hidden Tabs */}
       <section className="mx-auto max-w-7xl space-y-20 px-5 py-12 sm:px-8 lg:py-20">
         {POS_SHOWCASES.map((item, idx) => (
@@ -323,6 +328,8 @@ export function StandeeQrView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
+      <DemoVideoSection videos={DEMO_PLAYLISTS.standeeQr} />
+
       {/* ALL 4 Live VietQR Templates Shown Simultaneously — Zero Hidden Tabs */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <h2 className="text-center text-3xl font-extrabold tracking-tight text-[#0B1F3A]">
@@ -398,6 +405,8 @@ export function QrTaiQuayView({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoSection videos={DEMO_PLAYLISTS.qrCounter} />
 
       {/* 3-Piece Counter Setup Rhythm with QR Soundbox */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">

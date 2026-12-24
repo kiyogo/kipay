@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy } from 'lucide-react';
 import { RealPhoto } from '../RealPhoto';
 import { CheckoutFloatingStage } from '../FloatingProductStages';
-import { DEMO_VIDEOS, DemoVideoSection } from '../DemoVideoPlayer';
+import { DEMO_PLAYLISTS, DemoVideoSection } from '../DemoVideoPlayer';
 import { FEATURED_BANKS } from '../../data/realEcosystem';
 import type { ProductSpec } from '../../data/siteCatalog';
 
@@ -58,7 +58,7 @@ export function CongThanhToanView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.gatewayVietqr} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.gateway} />
 
       <section className="mx-auto max-w-5xl px-5 py-18 sm:px-8 lg:py-24">
         <div className="space-y-12">
@@ -149,7 +149,7 @@ export function PaymentLinkView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.paymentLink} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.paymentLink} />
 
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -211,7 +211,7 @@ export function QrTrucTuyenView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.qrOnline} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.qrOnline} />
 
       <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8">
         <div className="space-y-12">
@@ -279,7 +279,7 @@ export function VietQrProductView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.apiBanks} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.vietqr} />
 
       {/* Show ALL 6 EMVCo fields directly without tabs */}
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
@@ -352,7 +352,7 @@ export function Napas247View({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.cashflowReconcile} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.napas247} />
 
       {/* Clean A2A Direct Transfer Flow */}
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">

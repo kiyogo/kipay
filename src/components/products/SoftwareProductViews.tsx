@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Check, Copy, Minus, Plus, Printer } from 'lucide-react';
 import { RealPhoto } from '../RealPhoto';
-import { DEMO_VIDEOS, DemoVideoSection } from '../DemoVideoPlayer';
+import { DEMO_PLAYLISTS, DemoVideoSection } from '../DemoVideoPlayer';
 import type { ProductSpec } from '../../data/siteCatalog';
 
 const MENU_ITEMS = [
@@ -52,6 +52,8 @@ export function PhanMemPosView({ product }: { product: ProductSpec }) {
       </section>
 
       {/* Live Mini Order Board -> Real Dynamic VietQR */}
+      <DemoVideoSection videos={DEMO_PLAYLISTS.phanMemPos} />
+
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
@@ -187,6 +189,8 @@ export function PhanMemKeToanView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
+      <DemoVideoSection videos={DEMO_PLAYLISTS.accounting} />
+
       {/* Clean Real Dashboard Capture + Editorial Explanation */}
       <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -260,6 +264,8 @@ export function HoaDonDienTuView({ product }: { product: ProductSpec }) {
           </div>
         </div>
       </section>
+
+      <DemoVideoSection videos={DEMO_PLAYLISTS.einvoice} />
 
       <section className="mx-auto max-w-6xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="grid items-center gap-12 lg:grid-cols-12">
@@ -383,7 +389,7 @@ export function QuanLyDongTienView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.cashflowReconcile} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.cashflow} />
 
       <section className="mx-auto max-w-5xl px-5 py-14 sm:px-8 lg:py-20">
         <div className="space-y-10">
@@ -505,7 +511,7 @@ export function WebhookProductView({ product }: { product: ProductSpec }) {
         </div>
       </section>
 
-      <DemoVideoSection video={DEMO_VIDEOS.webhookHmac} />
+      <DemoVideoSection videos={DEMO_PLAYLISTS.webhook} />
 
       <section className="mx-auto max-w-5xl px-5 py-18 sm:px-8 lg:py-22">
         <div className="grid gap-10 md:grid-cols-3">
