@@ -19,8 +19,51 @@ export function ScrollToTop() {
   return null;
 }
 
+const RIPPLE_SELECTOR = '.kipay-btn, .kipay-btn-soft, .kipay-tile';
+
+function useCursorRippleOrigin() {
+  useEffect(() => {
+    const setOrigin = (el: HTMLElement, clientX: number, clientY: number) => {
+      const rect = el.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      const maxDist = Math.hypot(
+        Math.max(x, rect.width - x),
+        Math.max(y, rect.height - y),
+      );
+      el.style.setProperty('--ripple-x', `${x.toFixed(1)}px`);
+      el.style.setProperty('--ripple-y', `${y.toFixed(1)}px`);
+      el.style.setProperty('--ripple-d', `${Math.ceil(maxDist * 2 + 16)}px`);
+    };
+
+    const onOver = (e: PointerEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(RIPPLE_SELECTOR);
+      if (!target) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && target.contains(related)) return;
+      setOrigin(target, e.clientX, e.clientY);
+    };
+
+    const onOut = (e: PointerEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(RIPPLE_SELECTOR);
+      if (!target) return;
+      const related = e.relatedTarget as Node | null;
+      if (related && target.contains(related)) return;
+      setOrigin(target, e.clientX, e.clientY);
+    };
+
+    document.addEventListener('pointerover', onOver, { passive: true });
+    document.addEventListener('pointerout', onOut, { passive: true });
+    return () => {
+      document.removeEventListener('pointerover', onOver);
+      document.removeEventListener('pointerout', onOut);
+    };
+  }, []);
+}
+
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  useCursorRippleOrigin();
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-white text-[#0B1F3A]">
